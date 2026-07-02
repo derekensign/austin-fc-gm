@@ -928,6 +928,41 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
     source: 'https://www.austinfc.com/news/austin-fc-acquires-robert-taylor-in-trade-with-inter-miami-cf',
     verified: true,
   },
+
+  // ============================================================================
+  // DANI PEREIRA TRADE TO CF MONTRÉAL (Early June 2026)
+  // Austin received GAM across 2026-2027 plus conditional GAM and a
+  // sell-on percentage. Split into per-year GAM entries below.
+  // ============================================================================
+  {
+    id: '2026-pereira-montreal-2026gam',
+    date: '2026-06-01',  // 2026 GAM allocation year
+    tradeDate: '2026-06-01',
+    type: 'GAM_TRADED_IN',
+    amount: 1_400_000,
+    conditionalAmount: 250_000,
+    conditionalTerms: 'Conditional GAM based on performance/appearance triggers',
+    amountEstimated: false,
+    description: 'GAM received (2026) from CF Montréal in Dani Pereira trade',
+    relatedPlayer: 'Dani Pereira',
+    counterparty: 'CF Montréal',
+    source: 'https://www.austinfc.com/news/',
+    notes: 'Also receives $700K in 2027 GAM. Austin retains a sell-on percentage on any future transfer.',
+    verified: true,
+  },
+  {
+    id: '2027-pereira-montreal-2027gam',
+    date: '2027-03-01',  // 2027 GAM allocation year
+    tradeDate: '2026-06-01',
+    type: 'GAM_TRADED_IN',
+    amount: 700_000,
+    amountEstimated: false,
+    description: 'GAM received (2027) from CF Montréal in Dani Pereira trade',
+    relatedPlayer: 'Dani Pereira',
+    counterparty: 'CF Montréal',
+    source: 'https://www.austinfc.com/news/',
+    verified: true,
+  },
 ];
 
 // ============================================================================

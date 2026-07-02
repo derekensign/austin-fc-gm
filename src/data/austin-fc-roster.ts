@@ -7,7 +7,13 @@
  * - Cap Hit Calculations: The North End Podcast Spreadsheet (HIGH CONFIDENCE)
  * - Transactions: Official Austin FC press releases
  * 
- * Last Updated: March 2026
+ * Last Updated: July 2, 2026
+ *
+ * SUMMER 2026 WINDOW MOVES REFLECTED HERE:
+ * - OUT: Dani Pereira (#8) — traded to CF Montréal for GAM (early June 2026)
+ * - OUT: Robert Taylor (#16) — contract buyout exercised (June 16, 2026)
+ * - IN:  Przemysław Płacheta (#77) — signed as free agent from Oxford United (July 1, 2026)
+ *        ⚠️ Salary/budget charge are ESTIMATES pending updated MLSPA data.
  * 
  * 2026 SALARY CAP:
  * - Salary Budget: $6,425,000 (up from $5.95M in 2025)
@@ -166,8 +172,8 @@ export const AUSTIN_FC_2026_INTL_SLOTS_TRADED = 2; // LA Galaxy (season-long) + 
 
 // Austin FC 2026 Transaction Usage Tracking
 export const AUSTIN_FC_2026_TRANSACTIONS = {
-  buyoutsUsed: 1,                 // Jáder Obrian (Jan 27, 2026)
-  buyoutsAvailable: 1,
+  buyoutsUsed: 2,                 // Jáder Obrian (Jan 27) + Robert Taylor (Jun 16, 2026)
+  buyoutsAvailable: 0,
   cashTransfersUsed: 1,           // Rosales ($1.5M cash from Minnesota)
   cashTransfersAvailable: 1,
   notes: [
@@ -179,6 +185,9 @@ export const AUSTIN_FC_2026_TRANSACTIONS = {
     'GAM acquired in trade with LA Galaxy (2026)',
     'GAM acquired in trade with Real Salt Lake (2026)',
     'Jorge Alastuey signed to Short-Term Agreement from Austin FC II (Mar 20, 2026)',
+    'Dani Pereira traded to CF Montréal for GAM (early June 2026)',
+    'Robert Taylor contract buyout exercised - second/final buyout for 2026 (Jun 16, 2026)',
+    'Przemysław Płacheta signed as free agent from Oxford United (Jul 1, 2026)',
   ],
 };
 
@@ -519,33 +528,9 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isGenerationAdidas: false,
     marketValue: 400_000,
   },
-  {
-    id: 13,
-    name: 'Dani Pereira',
-    firstName: 'Dani',
-    lastName: 'Pereira',
-    number: 8,
-    position: 'CM',
-    positionGroup: 'MID',
-    age: 27,
-    nationality: 'Venezuela',
-    countryCode: 'VE',
-    photo: playerImg('cq4ga5c5zr94lm3ycwws.jpg'),
-    baseSalary: 475_000,  // MLSPA via North End
-    guaranteedCompensation: 514_375,  // MLSPA via North End
-    tamApplied: 0,  // TAM amount TBD pending updated MLSPA data
-    gamApplied: 0,
-    budgetCharge: 514_375,
-    contractEnd: 'June 2028',
-    designation: 'TAM',  // Official roster lists as TAM Player
-    rosterSlot: 'Senior',
-    isInternational: false, // Green card
-    isHomegrown: false,
-    isU22: false,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 1_500_000,
-  },
+  // Dani Pereira (#8) traded to CF Montréal in early June 2026 for
+  // $1.4M (2026 GAM) + $700K (2027 GAM) + up to $250K conditional GAM,
+  // with a sell-on percentage retained. See austin-fc-allocation-money.ts.
   {
     id: 14,
     name: 'Besard Sabovic',
@@ -573,33 +558,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isGenerationAdidas: false,
     marketValue: 600_000,
   },
-  {
-    id: 15,
-    name: 'Robert Taylor',
-    firstName: 'Robert',
-    lastName: 'Taylor',
-    number: 16,
-    position: 'LW',
-    positionGroup: 'MID',  // Official roster categorizes as Midfielder
-    age: 30,
-    nationality: 'Finland',
-    countryCode: 'FI',
-    photo: playerImg('whofapu6wuq0mp5ttyut.jpg'),
-    baseSalary: 575_000,  // MLSPA via North End
-    guaranteedCompensation: 633_333,  // MLSPA via North End
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 633_333,
-    contractEnd: 'Dec 2026',
-    designation: 'Senior',
-    rosterSlot: 'Senior',
-    isInternational: false, // Green card
-    isHomegrown: false,
-    isU22: false,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 600_000,
-  },
+  // Robert Taylor (#16) removed from senior roster via contract buyout
+  // exercised June 16, 2026 (second and final buyout used for 2026).
   {
     id: 16,
     name: 'Nicolás Dubersarsky',
@@ -924,6 +884,35 @@ export const austinFCRoster: AustinFCPlayer[] = [
     marketValue: 200_000,
     acquisitionDate: 'Feb 2026',
     previousClub: 'LA Galaxy',
+  },
+  {
+    id: 27,
+    name: 'Przemysław Płacheta',
+    firstName: 'Przemysław',
+    lastName: 'Płacheta',
+    number: 77,
+    position: 'LW',
+    positionGroup: 'FWD',  // Official roster lists as Forward
+    age: 28,  // Born Mar 23, 1998
+    nationality: 'Poland',
+    countryCode: 'PL',
+    photo: playerImg('placeholder-placheta.jpg'),  // TODO: replace with official roster asset ID once published
+    baseSalary: 500_000,  // ESTIMATED — free agent signing, pending MLSPA salary guide
+    guaranteedCompensation: 500_000,  // ESTIMATED — pending MLSPA salary guide
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 500_000,  // ESTIMATED — Senior roster charge, no buydown confirmed yet
+    contractEnd: 'Dec 2029',  // Through 2028-29 season with 2029-30 option
+    designation: 'Senior',
+    rosterSlot: 'Senior',
+    isInternational: true,  // Polish; occupies an international slot
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 2_500_000,
+    acquisitionDate: 'Jul 1, 2026',
+    previousClub: 'Oxford United',
   },
 ];
 
