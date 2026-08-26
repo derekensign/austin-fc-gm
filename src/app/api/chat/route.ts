@@ -67,9 +67,9 @@ function generateRosterContext() {
   const totalSalary = austinFCRoster.reduce((sum, p) => sum + p.guaranteedCompensation, 0);
   const capSpace = MLS_2026_RULES.salaryBudget - totalBudgetCharge;
 
-  const rosterList = austinFCRoster.map(p => 
+  const rosterList = austinFCRoster.map(p =>
     `- ${p.name} (${p.position}, ${p.age}yo, ${p.nationality}${p.isInternational ? ' [INT]' : ''}): ` +
-    `Salary ${formatMoney(p.guaranteedCompensation)}, ` +
+    `Salary ${formatMoney(p.guaranteedCompensation)}${p.salaryEstimated ? ' [ESTIMATED]' : ''}, ` +
     `Budget Charge ${formatMoney(p.budgetCharge)}, ` +
     `${p.designation}${p.isDP ? ' [DP]' : ''}${p.isU22 ? ' [U22]' : ''}${p.isHomegrown ? ' [HG]' : ''}, ` +
     `Contract ends ${p.contractEnd}`
@@ -89,6 +89,12 @@ function generateRosterContext() {
   // Slots traded away in 2026 still reduce what Austin can actually use
   const intlSlotsTotal = MLS_2026_RULES.maxInternationalSlots - AUSTIN_FC_2026_INTL_SLOTS_TRADED;
 
+  // Called out explicitly so the assistant can never pass an estimate off as an MLSPA figure
+  const estimatedSalaryNames = austinFCRoster
+    .filter(p => p.salaryEstimated)
+    .map(p => p.name)
+    .join(', ');
+
   return `
 ==============================================================================
 AUSTIN FC 2026 ROSTER (ACTUAL DATA - SOURCE OF TRUTH)
@@ -98,6 +104,10 @@ after the secondary transfer window closed)
 
 CURRENT ROSTER (${austinFCRoster.length} players):
 ${rosterList}
+
+⚠️ Salaries tagged [ESTIMATED] are NOT from the MLSPA salary guide - they are our own estimate for
+players signed after the October 2025 release (${estimatedSalaryNames || 'none currently'}). Always
+say the figure is an estimate when you cite one, and never present it as a published number.
 
 OUT ON LOAN (${austinFCLoanedOut.length} players - under contract, NOT available for selection,
 NOT counted in any total below):

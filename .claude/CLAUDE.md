@@ -163,6 +163,7 @@ Hosted on Vercel with automatic deployments from main branch.
 
 ## Recent Changes
 
+- **2026-08-26:** Real MLS 2026 standings + estimated-salary asterisks. Details below.
 - **2026-08-26:** Full site update for the secondary (summer) transfer window close. Details below.
 - **2026-02-13:** Added real 2025 MLS player stats (goals, assists, minutes, appearances) from MLSSoccer.com
 - **2026-02-13:** Created Playwright scraper to fetch league-wide 2025 stats for MLS market feature
@@ -268,3 +269,57 @@ Gotchas encountered:
 ```bash
 source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/<script>.ts
 ```
+
+## MLS Standings (2026) — real data
+
+**The static fallback IS the production data path.** `src/lib/data-sources/mls-scraper.ts` needs
+Puppeteer, which is a devDependency that cannot launch on Vercel, so every deployed request falls
+through to the static snapshot. Before this change that fallback was a hand-written function named
+`getMockStandings()` frozen at **April 12, 2026** — so the live site showed four-month-old standings.
+
+Now:
+
+- `scripts/fetch-mls-standings.ts` pulls real standings from ESPN's public JSON endpoints
+  (no browser required) and writes `src/data/mls-standings-2026.ts`.
+  - Standings: `site.api.espn.com/apis/v2/sports/soccer/usa.1/standings?season=2026`
+  - Schedule:  `site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/<id>/schedule?season=2026`
+  - ESPN returns stats as a flat `{name, value}` array, not named fields — look each up by name.
+  - Entries come back in arbitrary order; sort by the `rank` stat ESPN supplies.
+  - Standings carry no form column, so last-5 form is derived by replaying each club's completed
+    fixtures. ESPN returns events newest-first, so sort ascending before slicing the tail.
+  - Note ESPN's `pointsFor`/`pointsAgainst`/`pointDifferential` are **goals**, and `ties` is draws.
+- `getMockStandings()` → `getStaticStandings()`, reading the generated file. Renamed because
+  calling real committed data "mock" is what let it rot unnoticed.
+- `transformStandings()` in `/api/data/refresh` now passes `lastFive` through as `form`
+  (it was hardcoded `''`, so the Recent Form widget never rendered).
+- `CACHE_KEY` and the scraped-result `season` were both still `2025`; now driven by
+  `MLS_STANDINGS_SEASON`.
+- `teamStats` in `src/data/roster.ts` was an **unused** export frozen at `points: 0` /
+  "Season not started". Now derived from the standings snapshot so it can't drift.
+
+Refresh with:
+
+```bash
+source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/fetch-mls-standings.ts
+```
+
+Austin FC as of Aug 26, 2026: **14th West**, 5-10-6, 21 pts, 26 GF / 40 GA (−14), form LLLWD.
+
+## Estimated-salary asterisks
+
+Three players have **no entry in the October 2025 MLSPA salary guide** because they signed after it
+published, so their salary and resulting budget charge are our own estimates: **Jorge Alastuey**
+($88,025 reserve min), **Facundo Torres** ($2.0M), **Przemysław Płacheta** ($500K).
+
+A `salaryEstimated?: boolean` flag on `AustinFCPlayer` marks them, and it is surfaced everywhere a
+figure appears so a viewer can tell a guess from a sourced number:
+
+- `src/data/roster.ts` — the derived `Player` type had no passthrough, which is what blocked the
+  flag from reaching the roster table (that page imports `roster`, not `austinFCRoster`).
+- `/roster` — amber `*` on both the cap-hit and salary cells, a legend entry, and a footnote that
+  **names the players**. The footnote list is derived by filtering `roster`, not hardcoded, so it
+  can never disagree with the asterisks actually rendered.
+- `RosterOverview` — asterisk on the salary figure only, suppressed in market-value mode.
+- `/api/chat` — tags those salaries `[ESTIMATED]` in the roster list and adds an explicit
+  instruction to say so when citing one, since the prompt otherwise tells the model the roster
+  block is the source of truth.
