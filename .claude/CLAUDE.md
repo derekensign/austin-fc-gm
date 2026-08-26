@@ -163,6 +163,7 @@ Hosted on Vercel with automatic deployments from main branch.
 
 ## Recent Changes
 
+- **2026-08-26:** Full site update for the secondary (summer) transfer window close. Details below.
 - **2026-02-13:** Added real 2025 MLS player stats (goals, assists, minutes, appearances) from MLSSoccer.com
 - **2026-02-13:** Created Playwright scraper to fetch league-wide 2025 stats for MLS market feature
 - **2026-02-13:** Updated `src/data/mls-stats.ts` with 30 top MLS players (2025 season data)
@@ -189,3 +190,81 @@ Successfully scraped and integrated 2025 MLS season stats for the MLS market fea
 - Musovski (Seattle): 15G, 14A
 
 **Note:** API-Football free plan only has 2022-2024 access, so we used web scraping for 2025 data.
+
+## August 2026 Transfer Window Update
+
+Site-wide refresh after the MLS secondary transfer window closed on **August 26, 2026**.
+All dates below were confirmed against `time[datetime]` values on austinfc.com press releases
+via `scripts/scrape-austin-fc-transactions.ts` (output: `src/data/austin-fc-transactions-scraped.json`).
+
+### Moves reflected
+
+| Date | Move | Terms |
+|---|---|---|
+| Jun 16, 2026 | Robert Taylor buyout | Second/final 2026 buyout used |
+| Jun 30, 2026 | Przemysław Płacheta IN | Free agent from Oxford United (salary ESTIMATED) |
+| Jul 1, 2026 | Intl slot → Real Salt Lake | $235K 2026 GAM; **slot returns only after the 2026 season** |
+| Jul 2, 2026 | Dani Pereira → CF Montréal | $1.4M 2026 GAM + $700K 2027 GAM + up to $250K conditional |
+| Jul 30, 2026 | Nicolás Dubersarsky LOAN | Club Atlético Tigre through Jun 2027; Tigre purchase option |
+| Jul 31, 2026 | Jorge Alastuey IN | First-team deal from Austin FC II; guaranteed 2026 + 2027 options |
+| Aug 26, 2026 | Owen Wolff → Sporting KC | **$4.5M CASH** + up to $3.1M conditional; frees a U22 slot |
+| Aug 26, 2026 | Jayden Nelson → Bolton | $1.1M guaranteed + up to $1.225M conditional; frees an intl slot |
+| Aug 26, 2026 | CJ Fodrey LOAN | Falkirk FC through Jun 2027; Austin recall option Jan 2027 |
+
+Post-window roster: **22 active + 2 out on loan**, 16 senior / 6 supplemental, 3 DP / 1 U22,
+6 international slots used of 6 available (8 base − 2 traded).
+
+### CASH vs GAM — important modeling rule
+
+Intra-MLS **cash** trades and international sale proceeds go to **ownership, not the GAM pool**.
+They cannot buy down a budget charge and cannot be traded. Tracked separately:
+
+- New `AllocationTransaction` type `TRANSFER_FEE_RECEIVED` in `src/data/austin-fc-allocation-money.ts`.
+  Safe to add because `getGAMBalanceByYear`/`getTAMBalanceByYear` early-return unless the type
+  string contains `GAM`/`TAM`.
+- New `cashFromSales2026` block on `AUSTIN_FC_2026_ALLOCATION_POSITION`
+  ($5.6M guaranteed / up to $9.925M with conditionals).
+- GAM from a **foreign** sale accrues only on a **gain**. Both the Bukari and Nelson sales were
+  at a loss versus acquisition cost, so both are booked at **$0 GAM** (documented as an
+  assumption, not a verified figure).
+
+### Loaned-out players
+
+Players on outgoing loans live in a separate `austinFCLoanedOut` export, deliberately **not** in
+`austinFCRoster`. Everything downstream (cap totals, slot counts, lineup builder, chat context,
+valuations) consumes `austinFCRoster`, so keeping loans out means all 11 consumers stay correct
+with no per-consumer filtering. The `onLoan` field carries club/league/through/recall/purchase
+details. The roster page renders them in an "Out on Loan" section below the table.
+
+### Bugs fixed along the way
+
+- `AUSTIN_FC_2026_INTL_SLOTS_TRADED` was 1; the RSL press release says the slot returns only at
+  the conclusion of the 2026 season, so it is **2** (LA Galaxy + RSL).
+- The Pereira trade GAM (+$1.4M 2026, +$700K 2027) existed as transactions but was never folded
+  into the position objects, so Free GAM was understated by $1.4M.
+- The GAM breakdown panels on `/transactions` and in `SalaryCapCard` listed only some of the
+  credits/debits, so the rows did not sum to the displayed Free GAM. Both now show intl-slot
+  trades, the Pereira trade, the Taylor debit and carryover.
+- `src/data/valuations.ts` had a hand-maintained Austin FC block two windows stale (still listed
+  Driussi, Pereira, Wolff). Austin rows are now **derived from `austinFCRoster`**; only non-Austin
+  comparables are hand-maintained.
+
+### New script
+
+`scripts/scrape-roster-photo-map.ts` — pairs each roster player with its Cloudinary headshot
+asset ID. The older `scrape-roster-images.ts` prints names and URLs as two unpaired lists.
+
+Gotchas encountered:
+- Roster link text is only "Player Page", so the player name comes from the URL slug.
+- The headshot sits outside the anchor, so the script walks up to 8 ancestor levels for an
+  `mls-atx/` img.
+- Do **not** use named arrow functions inside `page.evaluate()` — tsx/esbuild injects a `__name`
+  helper that is not defined in the browser context (`ReferenceError: __name is not defined`).
+
+### Running the scrapers
+
+`node_modules/.bin` has no tsx/ts-node, and system node is 18.x while package.json requires 22.x:
+
+```bash
+source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/<script>.ts
+```

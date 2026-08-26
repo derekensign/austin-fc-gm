@@ -7,14 +7,37 @@
  * - Cap Hit Calculations: The North End Podcast Spreadsheet (HIGH CONFIDENCE)
  * - Transactions: Official Austin FC press releases
  * 
- * Last Updated: July 2, 2026
+ * Last Updated: August 26, 2026
  *
  * SUMMER 2026 WINDOW MOVES REFLECTED HERE:
- * - OUT: Dani Pereira (#8) — traded to CF Montréal for GAM (early June 2026)
  * - OUT: Robert Taylor (#16) — contract buyout exercised (June 16, 2026)
- * - IN:  Przemysław Płacheta (#77) — signed as free agent from Oxford United (July 1, 2026)
+ * - IN:  Przemysław Płacheta (#77) — signed as free agent from Oxford United (June 30, 2026)
  *        ⚠️ Salary/budget charge are ESTIMATES pending updated MLSPA data.
- * 
+ * - OUT: Intl roster slot traded to Real Salt Lake for $235K 2026 GAM (July 1, 2026).
+ *        Austin regains the slot at the conclusion of the 2026 season.
+ * - OUT: Dani Pereira (#8) — traded to CF Montréal for $1.4M 2026 GAM, $700K 2027 GAM
+ *        and up to $250K conditional GAM, sell-on % retained (July 2, 2026)
+ * - IN:  Jorge Alastuey (#24) — first-team contract from Austin FC II, guaranteed through
+ *        the 2026 season with options for the 2027 sprint and 2027-28 full seasons
+ *        (July 31, 2026). Previously tracked only as a Short-Term Agreement.
+ * - LOAN OUT: Nicolás Dubersarsky (#20) — to Club Atlético Tigre (Argentine Primera
+ *        División) for one year, through June 2027 (July 30, 2026). Tigre holds a purchase
+ *        option and Austin retains a sell-on %. Per the club, Dubersarsky does NOT occupy a
+ *        U22 Initiative or international slot for the duration of the loan.
+ *
+ * SECONDARY (SUMMER) WINDOW CLOSE — AUGUST 26, 2026:
+ * - OUT: Owen Wolff (#33) — traded to Sporting Kansas City for $4.5M CASH plus up to
+ *        $3.1M in conditional performance incentives, Austin retains a sell-on %.
+ *        Frees a U22 Initiative slot. (Aug 26, 2026)
+ * - OUT: Jayden Nelson (#7) — transferred to Bolton Wanderers (EFL Championship).
+ *        Austin receives $1.1M guaranteed plus up to $1.225M conditional, plus a
+ *        sell-on %. Frees an international slot. (Aug 26, 2026)
+ * - LOAN OUT: CJ Fodrey (#19) — to Falkirk FC (Scottish Premiership) through June 2027,
+ *        Austin recall option in January 2027, no purchase option. (Aug 26, 2026)
+ *
+ * Loaned-out players live in `austinFCLoanedOut` (below) so every cap, slot and lineup
+ * calculation that consumes `austinFCRoster` reflects only players actually available.
+ *
  * 2026 SALARY CAP:
  * - Salary Budget: $6,425,000 (up from $5.95M in 2025)
  * - Max Cap Hit: $803,125 (DP charge)
@@ -146,6 +169,20 @@ export interface AustinFCPlayer {
   
   // True budget charge before TAM/GAM buydowns (for analytics)
   trueBudgetCharge?: number;         // Salary + amortized fee (what it would cost without buydowns)
+
+  // Outgoing loan details. Present only on players in `austinFCLoanedOut` — they remain
+  // under Austin FC contract but are unavailable for selection and (per the club's
+  // announcements) do not occupy roster/U22/international slots while away.
+  onLoan?: {
+    club: string;
+    league: string;
+    through: string;
+    recallOption?: string;      // e.g. 'January 2027'
+    hasPurchaseOption: boolean;
+    occupiesSlots: boolean;     // false when MLS/club confirm the slot is freed
+    announcedDate: string;
+    source: string;
+  };
 }
 
 // MLS 2026 Constants (from CBA via North End Podcast)
@@ -168,26 +205,37 @@ export const MLS_2026_RULES = {
 
 // International slots traded away in 2026
 // These reduce the available slots but not the base max (8)
-export const AUSTIN_FC_2026_INTL_SLOTS_TRADED = 2; // LA Galaxy (season-long) + RSL (returns July 13, 2026)
+// Both slots are out for the full 2026 season: the Real Salt Lake deal (Jul 1, 2026) states
+// Austin regains that slot only "at the conclusion of the 2026 season".
+export const AUSTIN_FC_2026_INTL_SLOTS_TRADED = 2; // LA Galaxy + Real Salt Lake (both season-long)
 
 // Austin FC 2026 Transaction Usage Tracking
 export const AUSTIN_FC_2026_TRANSACTIONS = {
   buyoutsUsed: 2,                 // Jáder Obrian (Jan 27) + Robert Taylor (Jun 16, 2026)
   buyoutsAvailable: 0,
-  cashTransfersUsed: 1,           // Rosales ($1.5M cash from Minnesota)
-  cashTransfersAvailable: 1,
+  // The cash-transfer limit is per trade window, so the primary-window Rosales deal and
+  // the secondary-window Wolff sale each consume one of that window's two slots.
+  cashTransfersUsed: 1,           // Secondary window: Wolff sale to Sporting KC ($4.5M cash)
+  cashTransfersAvailable: 1,      // Secondary window closed Aug 2026
+  cashTransfersUsedPrimaryWindow: 1, // Rosales ($1.5M cash from Minnesota, Dec 2025)
   notes: [
     'Joseph Rosales acquired via $1.5M cash transfer (Dec 2025)',
     'Jáder Obrian contract buyout exercised (Jan 27, 2026)',
     'Christian Ramirez acquired from MLS Waivers (Feb 2026)',
     'Oleksandr Svatok received Green Card - frees international slot (Mar 2026)',
     'Batuhan Arici mutually agreed contract termination with Austin FC II (2026)',
-    'GAM acquired in trade with LA Galaxy (2026)',
-    'GAM acquired in trade with Real Salt Lake (2026)',
+    'International slot traded to LA Galaxy for $240K GAM (Feb 2026)',
     'Jorge Alastuey signed to Short-Term Agreement from Austin FC II (Mar 20, 2026)',
-    'Dani Pereira traded to CF Montréal for GAM (early June 2026)',
     'Robert Taylor contract buyout exercised - second/final buyout for 2026 (Jun 16, 2026)',
-    'Przemysław Płacheta signed as free agent from Oxford United (Jul 1, 2026)',
+    'Przemysław Płacheta signed as free agent from Oxford United (Jun 30, 2026)',
+    'International slot traded to Real Salt Lake for $235K 2026 GAM, slot returns after the 2026 season (Jul 1, 2026)',
+    'Dani Pereira traded to CF Montréal for $1.4M 2026 GAM + $700K 2027 GAM + up to $250K conditional, sell-on retained (Jul 2, 2026)',
+    'Nicolás Dubersarsky loaned to Club Atlético Tigre through Jun 2027, Tigre purchase option, sell-on retained - no U22/international slot used (Jul 30, 2026)',
+    'Jorge Alastuey signed to a first-team contract from Austin FC II, guaranteed through 2026 with 2027 options (Jul 31, 2026)',
+    'Khaled El-Ahmad hired as Chief Soccer Officer & Sporting Director (Aug 25, 2026)',
+    'Jayden Nelson transferred to Bolton Wanderers for $1.1M guaranteed + up to $1.225M conditional, sell-on retained (Aug 26, 2026)',
+    'CJ Fodrey loaned to Falkirk FC through Jun 2027, recall option Jan 2027, no purchase option (Aug 26, 2026)',
+    'Owen Wolff traded to Sporting KC for $4.5M cash + up to $3.1M conditional, sell-on retained (Aug 26, 2026)',
   ],
 };
 
@@ -346,7 +394,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     age: 26,
     nationality: 'Ukraine',
     countryCode: 'UA',
-    photo: playerImg('zs3irbcdfo0vvwnaqta6.png'),
+    photo: playerImg('w63e9eh5uia35poif8xl.jpg'),
     baseSalary: 500_000,  // MLSPA Oct 2025
     guaranteedCompensation: 505_000,  // MLSPA Oct 2025
     tamApplied: 0,
@@ -528,7 +576,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isGenerationAdidas: false,
     marketValue: 400_000,
   },
-  // Dani Pereira (#8) traded to CF Montréal in early June 2026 for
+  // Dani Pereira (#8) traded to CF Montréal on July 2, 2026 for
   // $1.4M (2026 GAM) + $700K (2027 GAM) + up to $250K conditional GAM,
   // with a sell-on percentage retained. See austin-fc-allocation-money.ts.
   {
@@ -560,33 +608,9 @@ export const austinFCRoster: AustinFCPlayer[] = [
   },
   // Robert Taylor (#16) removed from senior roster via contract buyout
   // exercised June 16, 2026 (second and final buyout used for 2026).
-  {
-    id: 16,
-    name: 'Nicolás Dubersarsky',
-    firstName: 'Nicolás',
-    lastName: 'Dubersarsky',
-    number: 20,
-    position: 'CM',
-    positionGroup: 'MID',
-    age: 22,
-    nationality: 'Argentina',
-    countryCode: 'AR',
-    photo: playerImg('utfax9yd1fqcnvxebrpv.jpg'),
-    baseSalary: 275_000,  // MLSPA via North End
-    guaranteedCompensation: 297_986,  // MLSPA via North End
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 200_000, // U22 fixed charge
-    contractEnd: 'Dec 2029',
-    designation: 'U22',
-    rosterSlot: 'Senior',
-    isInternational: true,
-    isHomegrown: false,
-    isU22: true,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 2_000_000,
-  },
+  // Nicolás Dubersarsky (#20, id 16) went on loan to Club Atlético Tigre on July 30, 2026
+  // through June 2027 and occupies neither a U22 Initiative nor an international slot while
+  // away. See `austinFCLoanedOut` below.
   {
     id: 17,
     name: 'Micah Burton',
@@ -614,33 +638,10 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isGenerationAdidas: false,
     marketValue: 200_000,
   },
-  {
-    id: 18,
-    name: 'Owen Wolff',
-    firstName: 'Owen',
-    lastName: 'Wolff',
-    number: 33,
-    position: 'CM',
-    positionGroup: 'MID',
-    age: 20,
-    nationality: 'United States',
-    countryCode: 'US',
-    photo: playerImg('a476h8qyuelvuiueffqe.jpg'),
-    baseSalary: 275_000,
-    guaranteedCompensation: 350_000,
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 200_000, // U22 fixed charge
-    contractEnd: 'Dec 2028',
-    designation: 'U22',
-    rosterSlot: 'Senior',
-    isInternational: false,
-    isHomegrown: false,
-    isU22: true,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 3_000_000,
-  },
+  // Owen Wolff (#33, id 18) traded to Sporting Kansas City on Aug 26, 2026 for $4.5M cash
+  // plus up to $3.1M in conditional performance incentives; Austin retains a sell-on
+  // percentage. His departure frees a U22 Initiative slot and $200K of budget charge.
+  // Source: https://www.austinfc.com/news/austin-fc-receives-up-to-7-6-million-from-sporting-kc-in-trade-for-owen-wolff
   {
     id: 19,
     name: 'Ervin Torres',
@@ -667,6 +668,37 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 100_000,
+  },
+  {
+    id: 28,
+    name: 'Jorge Alastuey',
+    firstName: 'Jorge',
+    lastName: 'Alastuey',
+    number: 24,
+    position: 'CM',
+    positionGroup: 'MID',
+    age: 23,  // Born May 14, 2003
+    nationality: 'Spain',
+    countryCode: 'ES',
+    photo: playerImg('tt1aio3rjfwvwv2om3j4.png'),
+    baseSalary: 88_025,  // ESTIMATED: reserve minimum (supplemental roster, no MLSPA entry yet)
+    guaranteedCompensation: 88_025,  // ESTIMATED: reserve minimum
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 0, // Supplemental roster - does not count against the salary budget
+    // Guaranteed through the 2026 season; club options for the 2027 sprint season and the
+    // 2027-28 full season (per the Jul 31, 2026 press release).
+    contractEnd: 'Dec 2026',
+    designation: 'Supplemental',
+    rosterSlot: 'Supplemental',
+    isInternational: true,  // Spanish passport, listed as International on the club roster
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 300_000,
+    acquisitionDate: 'Jul 31, 2026',
+    previousClub: 'Austin FC II',
   },
   {
     id: 20,
@@ -706,44 +738,12 @@ export const austinFCRoster: AustinFCPlayer[] = [
     amortizedAnnualFee: 428_000,      // $1.5M / 3.5 years = ~$428K/year adds to cap charge
     // Note: Cash trade - fee amortized over contract, maxed out TAM buydown to $150K minimum
   },
-  {
-    id: 21,
-    name: 'Jayden Nelson',
-    firstName: 'Jayden',
-    lastName: 'Nelson',
-    number: 7,
-    position: 'RW',
-    positionGroup: 'FWD',
-    age: 22,
-    nationality: 'Canada',
-    countryCode: 'CA',
-    photo: playerImg('kai2ddm37m1lktgxmb4b.jpg'),
-    baseSalary: 360_000,  // MLSPA via North End
-    guaranteedCompensation: 414_000,  // MLSPA via North End
-    tamApplied: 0,
-    gamApplied: 0,
-    // ⚠️ NOTE: If transfer fee is amortized, true budget charge is HIGHER
-    // He's 22 - if placed in U22 slot, fee doesn't add to cap
-    budgetCharge: 414_000, // Salary only - may need U22 slot or TAM for amortized fee
-    contractEnd: 'Dec 2028',
-    designation: 'Senior', // ⚠️ Should verify if he's using a U22 slot (would exempt fee)
-    rosterSlot: 'Senior',
-    isInternational: true,
-    isHomegrown: false,
-    isU22: false, // ⚠️ If true, his $416K amortized fee wouldn't count against cap!
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 1_500_000,
-    acquisitionDate: 'Dec 18, 2025',
-    previousClub: 'Vancouver Whitecaps FC',
-    // Transfer fee info - PAID IN GAM, NOT CASH
-    // ⚠️ CRITICAL: GAM used as transfer fee does NOT count against budget charge!
-    // The $700K 2026 GAM + $550K 2027 GAM comes out of the GAM pool, not the cap
-    transferFee: 0,                   // $0 CASH fee - all paid in GAM
-    gamTransferFee: 1_250_000,        // $700K 2026 GAM + $550K 2027 GAM (already in GAM tracking)
-    contractYearsGuaranteed: 3,       // Through Dec 2028 (3 full years)
-    amortizedAnnualFee: 0,            // $0 - GAM fees don't get amortized to budget charge!
-  },
+  // Jayden Nelson (#7, id 21) transferred to Bolton Wanderers (EFL Championship) on
+  // Aug 26, 2026. Austin receives $1.1M in guaranteed compensation plus up to $1.225M in
+  // additional conditional compensation and retains a sell-on percentage. His exit frees
+  // an international slot and $414K of budget charge. Austin still owes Vancouver the
+  // $550K of 2027 GAM from the December 2025 acquisition — that obligation survives the sale.
+  // Source: https://www.austinfc.com/news/austin-fc-transfers-jayden-nelson-to-bolton-wanderers
 
   // ============ FORWARDS ============
   {
@@ -757,7 +757,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     age: 25,
     nationality: 'Uruguay',
     countryCode: 'UY',
-    photo: playerImg('owbtzevmraad5jesrefa.png'),
+    photo: playerImg('lcaq4vr21i5jecdxxdq1.jpg'),
     baseSalary: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
     guaranteedCompensation: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
     tamApplied: 0,
@@ -829,33 +829,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isGenerationAdidas: false,
     marketValue: 5_000_000,
   },
-  {
-    id: 25,
-    name: 'CJ Fodrey',
-    firstName: 'CJ',
-    lastName: 'Fodrey',
-    number: 19,
-    position: 'FW',
-    positionGroup: 'FWD',
-    age: 22,
-    nationality: 'United States',
-    countryCode: 'US',
-    photo: playerImg('jffcxwhnikqc6rc60keg.jpg'),
-    baseSalary: 113_400,  // MLSPA via North End (senior min)
-    guaranteedCompensation: 113_400,  // MLSPA via North End
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 0, // Supplemental / GA
-    contractEnd: 'Dec 2027',
-    designation: 'GA',
-    rosterSlot: 'Supplemental',
-    isInternational: false,
-    isHomegrown: false,
-    isU22: false,
-    isDP: false,
-    isGenerationAdidas: true,
-    marketValue: 300_000,
-  },
+  // CJ Fodrey (#19, id 25) is on loan at Falkirk FC through June 2027, with an Austin
+  // recall option in January 2027. See `austinFCLoanedOut` below.
   {
     id: 26,
     name: 'Christian Ramirez',
@@ -867,7 +842,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     age: 34,
     nationality: 'United States',
     countryCode: 'US',
-    photo: playerImg('dwcsguunc9yo6sujzkzr.png'),
+    photo: playerImg('bkrs1fmm2spnzoyn8jb2.jpg'),
     baseSalary: 88_025,  // Estimated: reserve minimum (waiver pickup, supplemental)
     guaranteedCompensation: 88_025,  // Estimated: reserve minimum
     tamApplied: 0,
@@ -896,7 +871,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     age: 28,  // Born Mar 23, 1998
     nationality: 'Poland',
     countryCode: 'PL',
-    photo: playerImg('placeholder-placheta.jpg'),  // TODO: replace with official roster asset ID once published
+    photo: playerImg('ma4hwcgktjwvwf9tkui3.png'),
     baseSalary: 500_000,  // ESTIMATED — free agent signing, pending MLSPA salary guide
     guaranteedCompensation: 500_000,  // ESTIMATED — pending MLSPA salary guide
     tamApplied: 0,
@@ -911,8 +886,92 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 2_500_000,
-    acquisitionDate: 'Jul 1, 2026',
+    acquisitionDate: 'Jun 30, 2026',
     previousClub: 'Oxford United',
+  },
+];
+
+/**
+ * PLAYERS OUT ON LOAN
+ *
+ * Still under Austin FC contract but unavailable for selection, so they are deliberately
+ * kept OUT of `austinFCRoster`. Everything downstream (cap totals, slot counts, lineup
+ * builder, chat context) consumes `austinFCRoster`, which keeps those numbers matching the
+ * club's published roster. Salary is retained here for return-date planning.
+ */
+export const austinFCLoanedOut: AustinFCPlayer[] = [
+  {
+    id: 16,
+    name: 'Nicolás Dubersarsky',
+    firstName: 'Nicolás',
+    lastName: 'Dubersarsky',
+    number: 20,
+    position: 'CM',
+    positionGroup: 'MID',
+    age: 22,
+    nationality: 'Argentina',
+    countryCode: 'AR',
+    photo: playerImg('utfax9yd1fqcnvxebrpv.jpg'),
+    baseSalary: 275_000,  // MLSPA via North End
+    guaranteedCompensation: 297_986,  // MLSPA via North End
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 0, // On loan - U22 slot and budget charge freed for the loan duration
+    contractEnd: 'Dec 2029',
+    designation: 'U22',
+    rosterSlot: 'Senior',
+    isInternational: false,  // Loan frees the international slot
+    isHomegrown: false,
+    isU22: false,            // Loan frees the U22 Initiative slot
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 2_000_000,
+    onLoan: {
+      club: 'Club Atlético Tigre',
+      league: 'Argentine Primera División',
+      through: 'June 2027',
+      hasPurchaseOption: true,  // Tigre holds it; Austin retains a sell-on % if exercised
+      occupiesSlots: false,     // Club confirmed: no U22 Initiative or international slot used
+      announcedDate: '2026-07-30',
+      source: 'https://www.austinfc.com/news/nico-dubersarsky-joins-club-atletico-tigre-on-loan',
+    },
+  },
+  {
+    id: 25,
+    name: 'CJ Fodrey',
+    firstName: 'CJ',
+    lastName: 'Fodrey',
+    number: 19,
+    position: 'FW',
+    positionGroup: 'FWD',
+    age: 22,
+    nationality: 'United States',
+    countryCode: 'US',
+    photo: playerImg('jffcxwhnikqc6rc60keg.jpg'),
+    baseSalary: 113_400,  // MLSPA via North End (senior min)
+    guaranteedCompensation: 113_400,  // MLSPA via North End
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 0, // Supplemental / GA - no budget charge either way
+    contractEnd: 'Dec 2027',
+    designation: 'GA',
+    rosterSlot: 'Supplemental',
+    isInternational: false,
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: true,
+    marketValue: 300_000,
+    onLoan: {
+      club: 'Falkirk FC',
+      league: 'Scottish Premiership',
+      through: 'June 2027',
+      recallOption: 'January 2027',
+      hasPurchaseOption: false,
+      occupiesSlots: false,
+      announcedDate: '2026-08-26',
+      source: 'https://www.austinfc.com/news/cj-fodrey-loaned-to-falkirk-fc',
+    },
   },
 ];
 

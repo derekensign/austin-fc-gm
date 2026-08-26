@@ -80,12 +80,12 @@ function autoFillStartingXI(formation: FormationPreset): { startingXI: number[],
       'CB': [5, 6],   // Hines-Ike, Svatok
       'LB': [20],  // Rosales
       'CDM': [12],  // Sánchez (defensive midfielder)
-      'CM': [13, 18],  // Pereira, Wolff (central)
-      'CAM': [18],  // Wolff (attacking midfielder)
+      'CM': [14, 28],  // Sabovic, Alastuey (central)
+      'CAM': [14],  // Sabovic (attacking midfielder)
       'ST': [24],  // Uzuni
-      'LW': [21],  // Nelson at left wing
+      'LW': [27],  // Płacheta at left wing
       'RW': [22],  // Facundo Torres at right wing
-      'LM': [21],  // Nelson at left midfield
+      'LM': [27],  // Płacheta at left midfield
       'RM': [22],  // Facundo Torres at right midfield
     };
 

@@ -1,4 +1,13 @@
-// Player Valuations Data - Shared between MCP server and web app
+// Player Valuations Data
+//
+// The Austin FC entries are DERIVED from `austinFCRoster` rather than hand-listed. The
+// hand-maintained copy went two transfer windows stale (it still listed Driussi, Pereira and
+// Wolff), so deriving keeps this endpoint in step with the roster automatically.
+//
+// The standalone MCP server in mcp-servers/player-valuations keeps its own hardcoded copy and
+// is not fed by this file.
+
+import { austinFCRoster } from './austin-fc-roster';
 
 export interface PlayerValuation {
   name: string;
@@ -6,10 +15,12 @@ export interface PlayerValuation {
   position: string;
   age: number;
   marketValue: number;
+  /** Highest known market value. Falls back to the current value when no peak is recorded. */
   peakValue: number;
   contract: string;
   nationality: string;
-  foot: 'Left' | 'Right' | 'Both';
+  /** Preferred foot. Not tracked on the roster, so it is absent for derived Austin FC rows. */
+  foot?: 'Left' | 'Right' | 'Both';
   isHomegrown?: boolean;
 }
 
@@ -28,35 +39,46 @@ export interface PositionMarketRate {
   max: number;
 }
 
+/**
+ * Austin FC valuations, derived from the roster so they can never drift out of sync with it.
+ * `contract` is the roster's contract-end year, e.g. 'Dec 2028' -> '2028'.
+ */
+const austinFCValuations: PlayerValuation[] = austinFCRoster.map((player) => ({
+  name: player.name,
+  team: 'Austin FC',
+  position: player.position,
+  age: player.age,
+  marketValue: player.marketValue ?? 0,
+  peakValue: player.marketValue ?? 0, // No separate peak tracked on the roster
+  contract: player.contractEnd.replace(/^\D+/, ''),
+  nationality: player.nationality,
+  isHomegrown: player.isHomegrown,
+}));
+
+/** Non-Austin comparables, maintained by hand for the market pages. */
+const leagueComparableValuations: PlayerValuation[] = [
+  { name: 'Lionel Messi', team: 'Inter Miami', position: 'RW', age: 39, marketValue: 18000000, peakValue: 180000000, contract: '2028', nationality: 'Argentina', foot: 'Left' },
+  { name: 'Riqui Puig', team: 'LA Galaxy', position: 'CM', age: 26, marketValue: 12000000, peakValue: 12000000, contract: '2027', nationality: 'Spain', foot: 'Right' },
+  { name: 'Denis Bouanga', team: 'LAFC', position: 'LW', age: 31, marketValue: 10000000, peakValue: 12000000, contract: '2027', nationality: 'Gabon', foot: 'Right' },
+  // Departed Austin FC players, kept for transfer-history lookups
+  { name: 'Owen Wolff', team: 'Sporting Kansas City', position: 'CM', age: 21, marketValue: 4000000, peakValue: 4000000, contract: '2031', nationality: 'USA', foot: 'Left', isHomegrown: true },
+  { name: 'Jayden Nelson', team: 'Bolton Wanderers', position: 'LW', age: 23, marketValue: 1200000, peakValue: 1500000, contract: '2029', nationality: 'Canada', foot: 'Right' },
+  { name: 'Dani Pereira', team: 'CF Montréal', position: 'CDM', age: 26, marketValue: 2000000, peakValue: 2500000, contract: '2028', nationality: 'Venezuela', foot: 'Right' },
+];
+
 export const playerValuations: PlayerValuation[] = [
-  // Austin FC
-  { name: 'Sebastián Driussi', team: 'Austin FC', position: 'CAM', age: 28, marketValue: 12000000, peakValue: 15000000, contract: '2027', nationality: 'Argentina', foot: 'Right' },
-  { name: 'Owen Wolff', team: 'Austin FC', position: 'CM', age: 19, marketValue: 3000000, peakValue: 3000000, contract: '2028', nationality: 'USA', foot: 'Left', isHomegrown: true },
-  { name: 'Guilherme Biro', team: 'Austin FC', position: 'LB', age: 22, marketValue: 2500000, peakValue: 2500000, contract: '2028', nationality: 'Brazil', foot: 'Left' },
-  { name: 'Emiliano Rigoni', team: 'Austin FC', position: 'RM', age: 31, marketValue: 4000000, peakValue: 8000000, contract: '2026', nationality: 'Argentina', foot: 'Left' },
-  { name: 'Maxi Urruti', team: 'Austin FC', position: 'ST', age: 33, marketValue: 1500000, peakValue: 5000000, contract: '2026', nationality: 'Argentina', foot: 'Right' },
-  { name: 'Dani Pereira', team: 'Austin FC', position: 'CDM', age: 26, marketValue: 2000000, peakValue: 2500000, contract: '2026', nationality: 'Venezuela', foot: 'Right' },
-  { name: 'Brad Stuver', team: 'Austin FC', position: 'GK', age: 34, marketValue: 800000, peakValue: 1200000, contract: '2026', nationality: 'USA', foot: 'Right' },
-  { name: 'Gyasi Zardes', team: 'Austin FC', position: 'ST', age: 33, marketValue: 1000000, peakValue: 4000000, contract: '2026', nationality: 'USA', foot: 'Right' },
-  { name: 'Julio Cascante', team: 'Austin FC', position: 'CB', age: 31, marketValue: 1200000, peakValue: 2000000, contract: '2026', nationality: 'Costa Rica', foot: 'Left' },
-  { name: 'Leo Väisänen', team: 'Austin FC', position: 'CB', age: 28, marketValue: 900000, peakValue: 1500000, contract: '2027', nationality: 'Finland', foot: 'Right' },
-  { name: 'Hector Jimenez', team: 'Austin FC', position: 'RB', age: 36, marketValue: 400000, peakValue: 1500000, contract: '2026', nationality: 'USA', foot: 'Right' },
-  { name: 'Damian Las', team: 'Austin FC', position: 'GK', age: 21, marketValue: 500000, peakValue: 500000, contract: '2027', nationality: 'Poland', foot: 'Right' },
-  { name: 'Jader Obrian', team: 'Austin FC', position: 'LW', age: 27, marketValue: 1800000, peakValue: 2500000, contract: '2027', nationality: 'Colombia', foot: 'Right' },
-  
-  // High-value MLS players
-  { name: 'Lionel Messi', team: 'Inter Miami', position: 'RW', age: 37, marketValue: 35000000, peakValue: 180000000, contract: '2025', nationality: 'Argentina', foot: 'Left' },
-  { name: 'Riqui Puig', team: 'LA Galaxy', position: 'CM', age: 25, marketValue: 12000000, peakValue: 12000000, contract: '2027', nationality: 'Spain', foot: 'Right' },
-  { name: 'Cucho Hernández', team: 'Columbus Crew', position: 'ST', age: 25, marketValue: 14000000, peakValue: 14000000, contract: '2027', nationality: 'Colombia', foot: 'Right' },
-  { name: 'Denis Bouanga', team: 'LAFC', position: 'LW', age: 29, marketValue: 10000000, peakValue: 12000000, contract: '2026', nationality: 'Gabon', foot: 'Right' },
+  ...austinFCValuations,
+  ...leagueComparableValuations,
 ];
 
 export const recentTransfers: Transfer[] = [
-  { player: 'Lionel Messi', from: 'PSG', to: 'Inter Miami', fee: 0, type: 'Free Transfer', date: '2023-07-15' },
-  { player: 'Lorenzo Insigne', from: 'Napoli', to: 'Toronto FC', fee: 0, type: 'Free Transfer', date: '2022-07-01' },
-  { player: 'Cucho Hernández', from: 'Watford', to: 'Columbus Crew', fee: 10000000, type: 'Transfer', date: '2022-07-07' },
-  { player: 'Thiago Almada', from: 'Vélez Sarsfield', to: 'Atlanta United', fee: 16000000, type: 'Transfer', date: '2022-02-01' },
-  { player: 'Sebastián Driussi', from: 'Zenit', to: 'Austin FC', fee: 7500000, type: 'Transfer', date: '2021-07-22' },
+  { player: 'Owen Wolff', from: 'Austin FC', to: 'Sporting Kansas City', fee: 4500000, type: 'Transfer', date: '2026-08-26' },
+  { player: 'Jayden Nelson', from: 'Austin FC', to: 'Bolton Wanderers', fee: 1100000, type: 'Transfer', date: '2026-08-26' },
+  { player: 'CJ Fodrey', from: 'Austin FC', to: 'Falkirk FC', fee: 0, type: 'Loan', date: '2026-08-26' },
+  { player: 'Jorge Alastuey', from: 'Austin FC II', to: 'Austin FC', fee: 0, type: 'Free Transfer', date: '2026-07-31' },
+  { player: 'Nicolás Dubersarsky', from: 'Austin FC', to: 'Club Atlético Tigre', fee: 0, type: 'Loan', date: '2026-07-30' },
+  { player: 'Dani Pereira', from: 'Austin FC', to: 'CF Montréal', fee: 2100000, type: 'Transfer', date: '2026-07-02' },
+  { player: 'Przemysław Płacheta', from: 'Oxford United', to: 'Austin FC', fee: 0, type: 'Free Transfer', date: '2026-06-30' },
 ];
 
 export const positionMarketRates: Record<string, PositionMarketRate> = {

@@ -12,7 +12,7 @@
  * VERIFIED 2025 GAM (as of Dec 10, 2024): $3,162,071
  * Source: MLS Official Publication
  * 
- * Last Updated: January 2026
+ * Last Updated: August 26, 2026 (secondary transfer window close)
  */
 
 // ============================================================================
@@ -153,7 +153,8 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     thirdDPDistribution: 0,         // $0 - using all 3 DP slots (Vazquez, Uzuni, Torres)
     bukariSaleGAM: 0,               // $0! Sold at LOSS (€5.5M vs €8M acquisition)
     laGalaxyIntlSlot: 240_000,      // +$240K from LA Galaxy international slot trade (Feb 2026)
-    rslIntlSlot: 235_000,           // +$235K from Real Salt Lake international slot trade (Feb 2026)
+    rslIntlSlot: 235_000,           // +$235K from Real Salt Lake international slot trade (Jul 1, 2026)
+    pereiraTradeGAM2026: 1_400_000, // +$1.4M from CF Montréal in the Dani Pereira trade (Jul 2, 2026)
 
     // 2026 Debits (already committed)
     nelsonTradeGAM2027: -550_000,   // Owes Vancouver $550K in 2027 GAM
@@ -161,70 +162,90 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     // Current available GAM (2026)
     // Note: deficit includes Nelson ($700K), but Taylor ($250K) is separate
     taylorTrade2026: -250_000,
-    available2026: 3_280_000 + 0 + 0 + 240_000 + 235_000 - 605_364 - 250_000, // = $2,899,636
-    
-    // Reserved for cap compliance (GAM portion only - TAM covers $2.0M first)
-    // Total buydowns needed: $2.44M (from $8.86M charge - $6.42M budget)
-    // TAM covers: $2.0M, GAM covers remainder: $0.44M
-    estimatedBuydownsNeeded: 440_000, // GAM portion after TAM exhausted
-    
+    available2026: 3_280_000 + 0 + 0 + 240_000 + 235_000 + 1_400_000 - 605_364 - 250_000, // = $4,299,636
+
+    // Reserved for cap compliance.
+    // After the August window the pre-buydown senior charge is $8.12M against a $6.425M
+    // budget, so ~$1.70M of buydowns are needed - comfortably inside the $2.125M TAM pool,
+    // which means no GAM has to be spent on compliance this year.
+    estimatedBuydownsNeeded: 0,     // GAM portion after TAM applied
+
     // Free GAM after compliance
-    freeGAM: 3_280_000 + 0 + 0 + 240_000 + 235_000 - 605_364 - 250_000 - 440_000, // = $2,459,636
+    freeGAM: 3_280_000 + 0 + 0 + 240_000 + 235_000 + 1_400_000 - 605_364 - 250_000, // = $4,299,636
   },
-  
+
   // =====================================================
-  // TAM POSITION  
+  // CASH FROM PLAYER SALES (NOT ALLOCATION MONEY)
+  // =====================================================
+  // Tracked separately on purpose: transfer cash goes to ownership, not the GAM pool, so
+  // none of it can be used to buy down a budget charge or be traded like GAM.
+  cashFromSales2026: {
+    wolffToSportingKC: 4_500_000,
+    wolffConditional: 3_100_000,
+    nelsonToBolton: 1_100_000,
+    nelsonConditional: 1_225_000,
+    guaranteedTotal: 4_500_000 + 1_100_000,          // = $5,600,000
+    maxWithConditionals: 4_500_000 + 3_100_000 + 1_100_000 + 1_225_000, // = $9,925,000
+    note: 'Both August 2026 sales retain a sell-on percentage on any future transfer.',
+  },
+
+  // =====================================================
+  // TAM POSITION
   // =====================================================
   tam: {
     annualAllocation: 2_125_000,
-    
-    // TAM is used first for buydowns (use-it-or-lose-it)
-    // Total buydowns needed: $2.44M (from $8.86M charge - $6.42M budget)
-    // TAM covers most of it
-    estimatedBuydownsUsed: 2_000_000,
-    
+
+    // TAM is used first for buydowns (use-it-or-lose-it).
+    // The Wolff ($200K U22 charge) and Nelson ($414K) departures cut the required buydown
+    // from ~$2.44M to ~$1.70M, so TAM now covers all of it on its own.
+    estimatedBuydownsUsed: 1_700_000,
+
     // Available for new signings
-    available: 2_125_000 - 2_000_000, // = $125,000
+    available: 2_125_000 - 1_700_000, // = $425,000
   },
-  
+
   // =====================================================
   // COMBINED FLEXIBILITY
   // =====================================================
   combined: {
     // For new signings (after cap compliance)
-    // GAM: $3.28M + $0.24M LA Galaxy + $0.235M RSL + $0 - $0.6M deficit - $0.25M Taylor - $0.44M buydowns = $2.46M
-    freeGAM: 2_459_636,
-    freeTAM: 125_000,
-    totalFlexibility: 2_459_636 + 125_000, // = $2,584,636
+    // GAM: $3.28M + $0.24M LA Galaxy + $0.235M RSL + $1.4M Pereira - $0.6M deficit - $0.25M Taylor = $4.30M
+    freeGAM: 4_299_636,
+    freeTAM: 425_000,
+    totalFlexibility: 4_299_636 + 425_000, // = $4,724,636
 
     // For trades
-    tradeableGAM: 2_459_636,  // GAM is tradeable
+    tradeableGAM: 4_299_636,  // GAM is tradeable
     tradeableTAM: 0,          // TAM cannot be traded
   },
-  
+
   // =====================================================
   // FUTURE OBLIGATIONS
   // =====================================================
   futureObligations: {
     '2027': {
+      // Survives the Bolton sale - Austin owes this from the original Vancouver acquisition
       nelsonGAMToVancouver: 550_000,
       taylorConditionalToMiami: 50_000,
     },
   },
-  
+
   // =====================================================
   // ASSUMPTIONS & NOTES
   // =====================================================
   assumptions: [
     'Bukari sale: $0 GAM (sold at loss - €5.5M vs €8M acquisition)',
+    'Nelson sale to Bolton: $0 GAM on the same basis ($1.25M GAM acquisition cost vs $1.1M guaranteed fee)',
+    'Wolff sale to Sporting KC: $0 GAM - intra-MLS cash trade, proceeds go to ownership',
     'Driussi sale: $0 GAM (DP not eligible to be bought down)',
     'TAM used first for buydowns before GAM',
-    'Budget charge $8.86M needs ~$2.44M buydown to fit $6.42M budget',
+    'Pre-buydown senior charge $8.12M needs ~$1.70M buydown to fit $6.425M budget',
     'Third DP distribution: $0 (using all 3 DP slots)',
     'Model A (3 DPs + 3 U22) assumed - no $2M U22 model bonus',
+    'Only 1 U22 slot is filled after the Wolff sale and the Dubersarsky loan',
   ],
-  
-  lastUpdated: '2026-01-18',
+
+  lastUpdated: '2026-08-26',
   sources: [
     'https://tacticsfreezone.substack.com/p/figuring-out-roughly-how-much-gam',
     'https://www.austinfc.com/news/',
@@ -244,22 +265,27 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     // Annual allocation per CBA
     annualAllocation: 3_921_000,
     thirdDPDistribution: 250_000,   // Estimated - depends on roster build
-    
-    // Carried over from 2026 (estimated - depends on 2026 usage)
-    estimatedCarryover: 1_259_636,   // Assuming same free GAM as projected 2026
-    
+
+    // Carried over from 2026. GAM rolls over year to year (unlike TAM), and with the
+    // secondary window closed there is little left to spend it on in 2026, so nearly all of
+    // the $4.30M of free 2026 GAM should carry.
+    estimatedCarryover: 4_299_636,
+
+    // 2027 Credits from prior trades
+    pereiraTradeGAM2027: 700_000,   // +$700K from CF Montréal in the Dani Pereira trade
+
     // 2027 Debits (already committed from previous trades)
     nelsonGAMToVancouver: -550_000,
     taylorConditionalToMiami: -50_000,
-    
+
     // Gross available (before buydowns)
-    grossAvailable: 3_921_000 + 250_000 + 1_259_636 - 550_000 - 50_000, // = $4,830,636
-    
+    grossAvailable: 3_921_000 + 250_000 + 4_299_636 + 700_000 - 550_000 - 50_000, // = $8,570,636
+
     // Estimated for cap compliance (will vary based on roster)
     estimatedBuydownsNeeded: 1_500_000,
-    
+
     // Free GAM after compliance
-    freeGAM: 3_921_000 + 250_000 + 1_259_636 - 550_000 - 50_000 - 1_500_000, // = $3,330,636
+    freeGAM: 3_921_000 + 250_000 + 4_299_636 + 700_000 - 550_000 - 50_000 - 1_500_000, // = $7,070,636
   },
   
   // =====================================================
@@ -278,26 +304,28 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
   // COMBINED FLEXIBILITY (PROJECTED)
   // =====================================================
   combined: {
-    freeGAM: 3_330_636,
+    freeGAM: 7_070_636,
     freeTAM: 525_000,
-    totalFlexibility: 3_330_636 + 525_000, // = $3,855,636
+    totalFlexibility: 7_070_636 + 525_000, // = $7,595,636
 
-    tradeableGAM: 3_330_636,
+    tradeableGAM: 7_070_636,
     tradeableTAM: 0,
   },
-  
+
   // =====================================================
   // KEY NOTES
   // =====================================================
   notes: [
     'GAM allocation increases to $3.92M in 2027 (up from $3.28M)',
     'TAM allocation decreases to $2.03M in 2027 (down from $2.13M)',
-    'Must pay $550K GAM to Vancouver (Nelson trade)',
+    'Receives $700K GAM from CF Montréal (Pereira trade)',
+    'Must pay $550K GAM to Vancouver (Nelson trade) - the Bolton sale does not cancel this',
     'Must pay $50K conditional GAM to Miami (Taylor trade)',
+    'Separate from GAM: up to $4.325M of conditional CASH from the Wolff and Nelson sales',
     'CBA expires Jan 31, 2028 - 2027 is final full year under current rules',
   ],
-  
-  lastUpdated: '2026-01-18',
+
+  lastUpdated: '2026-08-26',
 };
 
 // ============================================================================
@@ -385,7 +413,7 @@ export const MLS_ALLOCATION_RULES = {
 // TRANSACTION TYPES
 // ============================================================================
 
-export type TransactionType = 
+export type TransactionType =
   | 'GAM_RECEIVED'
   | 'GAM_SPENT'
   | 'GAM_TRADED_OUT'
@@ -396,7 +424,8 @@ export type TransactionType =
   | 'TAM_TRADED_IN'
   | 'PLAYER_SALE_GAM'      // GAM from selling player abroad
   | 'BUYDOWN'
-  | 'TRANSFER_FEE_PAID';   // Cash transfer fee paid (doesn't affect GAM)
+  | 'TRANSFER_FEE_PAID'    // Cash transfer fee paid (doesn't affect GAM)
+  | 'TRANSFER_FEE_RECEIVED'; // Cash transfer fee received (goes to ownership, NOT the GAM pool)
 
 export interface AllocationTransaction {
   id: string;
@@ -790,17 +819,18 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
     source: 'https://www.austinfc.com/news/',
     verified: true,
   },
-  // International Roster Slot Trade with Real Salt Lake (2026)
+  // International Roster Slot Trade with Real Salt Lake (July 1, 2026)
   {
     id: '2026-rsl-intl-slot',
-    date: '2026-02-03',
+    date: '2026-07-01',
+    tradeDate: '2026-07-01',
     type: 'GAM_TRADED_IN',
     amount: 235_000,
     amountEstimated: false,
-    description: 'GAM received from Real Salt Lake in exchange for 2026 international roster slot (returns at secondary window)',
+    description: 'GAM received from Real Salt Lake in exchange for a 2026 international roster slot',
     counterparty: 'Real Salt Lake',
-    source: 'https://www.austinfc.com/news/',
-    notes: 'International slot returns to Austin FC when secondary transfer window opens July 13, 2026.',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-international-slot-to-real-salt-lake',
+    notes: 'Press release: Austin regains the international roster slot "at the conclusion of the 2026 season", so the slot is out for the rest of 2026.',
     verified: true,
   },
   {
@@ -930,14 +960,14 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
   },
 
   // ============================================================================
-  // DANI PEREIRA TRADE TO CF MONTRÉAL (Early June 2026)
+  // DANI PEREIRA TRADE TO CF MONTRÉAL (July 2, 2026)
   // Austin received GAM across 2026-2027 plus conditional GAM and a
   // sell-on percentage. Split into per-year GAM entries below.
   // ============================================================================
   {
     id: '2026-pereira-montreal-2026gam',
-    date: '2026-06-01',  // 2026 GAM allocation year
-    tradeDate: '2026-06-01',
+    date: '2026-07-02',  // 2026 GAM allocation year
+    tradeDate: '2026-07-02',
     type: 'GAM_TRADED_IN',
     amount: 1_400_000,
     conditionalAmount: 250_000,
@@ -946,21 +976,68 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
     description: 'GAM received (2026) from CF Montréal in Dani Pereira trade',
     relatedPlayer: 'Dani Pereira',
     counterparty: 'CF Montréal',
-    source: 'https://www.austinfc.com/news/',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-dani-pereira-to-cf-montreal-for-up-to-2-35-million-in-general-allocation-money',
     notes: 'Also receives $700K in 2027 GAM. Austin retains a sell-on percentage on any future transfer.',
     verified: true,
   },
   {
     id: '2027-pereira-montreal-2027gam',
     date: '2027-03-01',  // 2027 GAM allocation year
-    tradeDate: '2026-06-01',
+    tradeDate: '2026-07-02',
     type: 'GAM_TRADED_IN',
     amount: 700_000,
     amountEstimated: false,
     description: 'GAM received (2027) from CF Montréal in Dani Pereira trade',
     relatedPlayer: 'Dani Pereira',
     counterparty: 'CF Montréal',
-    source: 'https://www.austinfc.com/news/',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-dani-pereira-to-cf-montreal-for-up-to-2-35-million-in-general-allocation-money',
+    verified: true,
+  },
+
+  // ============================================================================
+  // SECONDARY WINDOW CLOSE - AUGUST 2026
+  //
+  // Both August sales brought in CASH, not allocation money, so neither one adds to the
+  // GAM pool. That distinction matters: $5.6M of guaranteed proceeds does nothing for cap
+  // compliance, which still has to be solved with TAM/GAM.
+  // ============================================================================
+  {
+    id: '2026-wolff-sporting-kc-cash',
+    date: '2026-08-26',
+    tradeDate: '2026-08-26',
+    type: 'TRANSFER_FEE_RECEIVED',
+    amount: 4_500_000,
+    conditionalAmount: 3_100_000,
+    conditionalTerms: 'Performance-based incentives (up to $3.1M), plus a retained sell-on percentage',
+    amountEstimated: false,
+    description: 'Cash received from Sporting Kansas City in Owen Wolff trade',
+    relatedPlayer: 'Owen Wolff',
+    counterparty: 'Sporting Kansas City',
+    source: 'https://www.austinfc.com/news/austin-fc-receives-up-to-7-6-million-from-sporting-kc-in-trade-for-owen-wolff',
+    notes:
+      'Sporting KC announced this as a cash trade, so the $4.5M goes to ownership rather than ' +
+      'the GAM pool. Wolff also vacates a U22 Initiative slot and $200K of budget charge. ' +
+      'Wolff signed through June 2031 with Sporting KC.',
+    verified: true,
+  },
+  {
+    id: '2026-nelson-bolton-cash',
+    date: '2026-08-26',
+    tradeDate: '2026-08-26',
+    type: 'TRANSFER_FEE_RECEIVED',
+    amount: 1_100_000,
+    conditionalAmount: 1_225_000,
+    conditionalTerms: 'Additional compensation if certain conditions are met, plus a retained sell-on percentage',
+    amountEstimated: false,
+    description: 'Transfer fee received from Bolton Wanderers for Jayden Nelson',
+    relatedPlayer: 'Jayden Nelson',
+    counterparty: 'Bolton Wanderers (EFL Championship)',
+    source: 'https://www.austinfc.com/news/austin-fc-transfers-jayden-nelson-to-bolton-wanderers',
+    notes:
+      'Outbound international sales can generate GAM, but only on a gain. Nelson cost $1.25M ' +
+      'in GAM in December 2025 and the guaranteed fee is $1.1M, so this is booked at $0 GAM - ' +
+      'the same treatment as the Osman Bukari sale. Conditionals (up to $2.325M total) could ' +
+      'flip that. Austin still owes Vancouver $550K in 2027 GAM from the original acquisition.',
     verified: true,
   },
 ];
@@ -973,6 +1050,30 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
 // ============================================================================
 
 export const AUSTIN_FC_TRANSFER_HISTORY = {
+  // 2026/27 Season - through the Aug 26, 2026 secondary window close
+  // Fees are Transfermarkt's EUR valuations; USD figures come from the club's releases.
+  '2026-27': {
+    arrivals: [
+      { player: 'Przemysław Płacheta', fee: 0, feeEUR: 0, from: 'Oxford United', type: 'Free' },
+      { player: 'Jorge Alastuey', fee: 0, feeEUR: 0, from: 'Austin FC II', type: 'Internal promotion' },
+    ],
+    departures: [
+      // Wolff: intra-MLS CASH trade, so no GAM generated despite the size of the fee
+      { player: 'Owen Wolff', fee: 4_500_000, feeEUR: 3_850_000, to: 'Sporting Kansas City', type: 'MLS trade (CASH)', gam: 0 },
+      { player: 'Dani Pereira', fee: 1_400_000, feeEUR: 1_840_000, to: 'CF Montréal', type: 'MLS trade (GAM)', gam: 1_400_000 },
+      // Nelson: sold below his $1.25M GAM acquisition cost, so $0 GAM generated
+      { player: 'Jayden Nelson', fee: 1_100_000, feeEUR: 944_000, to: 'Bolton Wanderers', type: 'International', gam: 0 },
+      { player: 'Nicolás Dubersarsky', fee: 0, feeEUR: 0, to: 'Club Atlético Tigre', type: 'Loan (through Jun 2027)' },
+      { player: 'CJ Fodrey', fee: 0, feeEUR: 0, to: 'Falkirk FC', type: 'Loan (through Jun 2027)' },
+      { player: 'Robert Taylor', fee: 0, feeEUR: 0, to: 'Without Club', type: 'Contract buyout' },
+    ],
+    netTransferRecord: '+€6.63m',
+    estimatedGAMFromSales: 1_400_000,  // Pereira only - Wolff was cash, Nelson was a loss
+    note:
+      'Guaranteed cash in: $4.5M (Wolff) + $1.1M (Nelson) = $5.6M, with up to $4.325M more in ' +
+      'conditionals. Only the Pereira trade added GAM.',
+  },
+
   // 2025/26 Season
   '2025-26': {
     arrivals: [

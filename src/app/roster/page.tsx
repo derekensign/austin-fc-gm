@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Search, ArrowUpDown, Globe, Star, Users, DollarSign, Trophy, Calendar } from 'lucide-react';
 import { roster, salaryCap, getDPs, getU22Players, getInternationalPlayers } from '@/data/roster';
-import { formatSalary } from '@/data/austin-fc-roster';
+import { austinFCLoanedOut, formatSalary } from '@/data/austin-fc-roster';
 
 type SortField = 'name' | 'position' | 'salary' | 'budgetCharge' | 'age' | 'marketValue';
 type SortOrder = 'asc' | 'desc';
@@ -128,6 +128,7 @@ export default function RosterPage() {
         </h1>
         <p className="text-white/60 text-sm mt-1">
           {roster.length} players • {dps.length} DPs • {u22s.length} U22s • {internationals.length} International slots
+          {austinFCLoanedOut.length > 0 && ` • ${austinFCLoanedOut.length} out on loan`}
         </p>
       </motion.div>
 
@@ -397,6 +398,64 @@ export default function RosterPage() {
           </div>
         )}
       </motion.div>
+
+      {/* Out on Loan - under contract but excluded from every cap/slot total above */}
+      {austinFCLoanedOut.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="mt-6 p-4 rounded-xl bg-[var(--obsidian-light)] border border-[var(--obsidian-lighter)]"
+        >
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60 mb-3">
+            Out on Loan ({austinFCLoanedOut.length})
+          </h3>
+          <p className="text-[11px] text-white/40 mb-3">
+            Still under Austin FC contract but unavailable for selection. Excluded from the squad,
+            cap and slot totals above.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {austinFCLoanedOut.map((player) => (
+              <div
+                key={player.id}
+                className="flex items-center gap-3 p-3 rounded-lg bg-[var(--obsidian)]/50 border border-[var(--obsidian-lighter)]"
+              >
+                {player.photo ? (
+                  <img
+                    src={player.photo}
+                    alt={player.name}
+                    className="w-10 h-10 rounded-full object-cover bg-[var(--obsidian)] opacity-60"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-[var(--obsidian)] flex items-center justify-center font-display text-white/60 text-sm">
+                    {player.number || '?'}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <p className="font-medium text-white truncate">{player.name}</p>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${positionColors[player.position] || 'bg-white/10 text-white'}`}>
+                      {player.position}
+                    </span>
+                  </div>
+                  {player.onLoan && (
+                    <p className="text-xs text-white/50 truncate">
+                      {player.onLoan.club} ({player.onLoan.league}) · through {player.onLoan.through}
+                    </p>
+                  )}
+                  <p className="text-[11px] text-white/30">
+                    {player.onLoan?.recallOption
+                      ? `Recall option ${player.onLoan.recallOption}`
+                      : player.onLoan?.hasPurchaseOption
+                        ? 'Purchase option held by loan club'
+                        : 'No recall or purchase option'}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
 
       {/* Legend */}
       <motion.div

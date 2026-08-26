@@ -36,7 +36,10 @@ function TransactionCard({ transaction }: { transaction: AllocationTransaction }
   const isAnnualAllocation = transaction.id.includes('-annual');
   if (isAnnualAllocation) return null;
   
-  const typeLabel = isGAM ? 'GAM' : isTAM ? 'TAM' : 'Allocation';
+  // Cash transfer fees are paid to ownership, not into the allocation pools, so they get their
+  // own label instead of being lumped in with GAM/TAM as generic "Allocation".
+  const isCash = transaction.type === 'TRANSFER_FEE_RECEIVED';
+  const typeLabel = isGAM ? 'GAM' : isTAM ? 'TAM' : isCash ? 'CASH' : 'Allocation';
   const directionLabel = isIncoming ? 'Received' : 'Spent';
   
   return (
@@ -68,7 +71,11 @@ function TransactionCard({ transaction }: { transaction: AllocationTransaction }
                 {isIncoming ? '+' : '-'}{transaction.amount ? formatSalary(transaction.amount) : 'Undisclosed'}
               </span>
               <span className={`text-xs px-2 py-0.5 rounded ${
-                isGAM ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'
+                isGAM
+                  ? 'bg-purple-500/20 text-purple-400'
+                  : isCash
+                    ? 'bg-emerald-500/20 text-emerald-400'
+                    : 'bg-blue-500/20 text-blue-400'
               }`}>
                 {typeLabel}
               </span>
@@ -101,7 +108,8 @@ function TransactionCard({ transaction }: { transaction: AllocationTransaction }
                 })}
               </div>
               <div className="text-[10px] text-white/30 mt-0.5">
-                {new Date(transaction.date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric' })} GAM
+                {new Date(transaction.date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric' })}{' '}
+                {isCash ? 'cash' : 'GAM'}
               </div>
             </>
           ) : (
@@ -278,16 +286,35 @@ export default function TransactionsPage() {
                 <span className="text-white/50">Annual + Distributions</span>
                 <span className="text-green-400">+{formatSalary(allocPosition.gam.annualAllocation + allocPosition.gam.thirdDPDistribution)}</span>
               </div>
+              <div className="flex justify-between">
+                <span className="text-white/50">Intl Slot Trades</span>
+                <span className="text-green-400">+{formatSalary(allocPosition.gam.laGalaxyIntlSlot + allocPosition.gam.rslIntlSlot)}</span>
+              </div>
+              {allocPosition.gam.pereiraTradeGAM2026 !== 0 && (
+                <div className="flex justify-between">
+                  <span className="text-white/50">Pereira Trade</span>
+                  <span className="text-green-400">+{formatSalary(allocPosition.gam.pereiraTradeGAM2026)}</span>
+                </div>
+              )}
               {allocPosition.gam.rolledOverDeficit !== 0 && (
                 <div className="flex justify-between">
-                  <span className="text-white/50">Nelson/Rosales Trades</span>
+                  <span className="text-white/50">Carryover (Nelson Trade)</span>
                   <span className="text-red-400">{formatSalary(allocPosition.gam.rolledOverDeficit)}</span>
                 </div>
               )}
-              <div className="flex justify-between">
-                <span className="text-white/50">Reserved for Cap</span>
-                <span className="text-amber-400">-{formatSalary(allocPosition.gam.estimatedBuydownsNeeded)}</span>
-              </div>
+              {allocPosition.gam.taylorTrade2026 !== 0 && (
+                <div className="flex justify-between">
+                  <span className="text-white/50">Taylor Trade</span>
+                  <span className="text-red-400">{formatSalary(allocPosition.gam.taylorTrade2026)}</span>
+                </div>
+              )}
+              {/* Only worth a row when TAM alone can't cover the buydowns */}
+              {allocPosition.gam.estimatedBuydownsNeeded > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-white/50">Reserved for Cap</span>
+                  <span className="text-amber-400">-{formatSalary(allocPosition.gam.estimatedBuydownsNeeded)}</span>
+                </div>
+              )}
               <div className="flex justify-between pt-1 border-t border-white/10 font-medium">
                 <span className="text-white/70">Free GAM</span>
                 <span className="text-purple-400 font-display">{formatSalary(allocPosition.gam.freeGAM)}</span>

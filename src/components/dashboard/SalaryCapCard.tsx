@@ -236,17 +236,29 @@ export function SalaryCapCard() {
                         <span className="text-green-400">+{formatSalary(allocPosition.gam.thirdDPDistribution)}</span>
                       </div>
                     )}
-                    {/* Rolled Over from 2025 (includes Taylor trade deficit) */}
+                    {/* GAM bought in by trading away international roster slots */}
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/50">Intl Slot Trades</span>
+                      <span className="text-green-400">+{formatSalary(allocPosition.gam.laGalaxyIntlSlot + allocPosition.gam.rslIntlSlot)}</span>
+                    </div>
+                    {/* Pereira sale to CF Montréal (Jul 2026) */}
+                    {allocPosition.gam.pereiraTradeGAM2026 !== 0 && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-white/50">Pereira Trade</span>
+                        <span className="text-green-400">+{formatSalary(allocPosition.gam.pereiraTradeGAM2026)}</span>
+                      </div>
+                    )}
+                    {/* Taylor trade GAM owed to Inter Miami in 2026 */}
                     {allocPosition.gam.taylorTrade2026 !== 0 && (
                       <div className="flex items-center justify-between">
-                        <span className="text-white/50">Rolled Over (2025)</span>
+                        <span className="text-white/50">Taylor Trade</span>
                         <span className="text-red-400">{formatSalary(allocPosition.gam.taylorTrade2026)}</span>
                       </div>
                     )}
-                    {/* Nelson Trade (2026 commitment) */}
+                    {/* 2025 carryover, net of the Nelson acquisition GAM */}
                     {allocPosition.gam.rolledOverDeficit !== 0 && (
                       <div className="flex items-center justify-between">
-                        <span className="text-white/50">Nelson Trade</span>
+                        <span className="text-white/50">Carryover (Nelson Trade)</span>
                         <span className="text-red-400">{formatSalary(allocPosition.gam.rolledOverDeficit)}</span>
                       </div>
                     )}
