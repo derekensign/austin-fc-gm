@@ -127,7 +127,12 @@ export interface AustinFCPlayer {
   // Salary (from MLSPA)
   baseSalary: number;
   guaranteedCompensation: number;  // What player actually earns
-  
+
+  // True when the salary/budget charge above is an ESTIMATE rather than an MLSPA figure —
+  // typically a recent signing with no entry in the published salary guide yet. Surfaced in
+  // the UI with an asterisk so viewers can tell guessed numbers from sourced ones.
+  salaryEstimated?: boolean;
+
   // Cap Mechanisms
   tamApplied: number;              // TAM used to buy down
   gamApplied: number;              // GAM used to buy down
@@ -683,6 +688,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     photo: playerImg('tt1aio3rjfwvwv2om3j4.png'),
     baseSalary: 88_025,  // ESTIMATED: reserve minimum (supplemental roster, no MLSPA entry yet)
     guaranteedCompensation: 88_025,  // ESTIMATED: reserve minimum
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental roster - does not count against the salary budget
@@ -760,6 +766,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     photo: playerImg('lcaq4vr21i5jecdxxdq1.jpg'),
     baseSalary: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
     guaranteedCompensation: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 803_125, // 2026 DP max cap charge
@@ -874,6 +881,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     photo: playerImg('ma4hwcgktjwvwf9tkui3.png'),
     baseSalary: 500_000,  // ESTIMATED — free agent signing, pending MLSPA salary guide
     guaranteedCompensation: 500_000,  // ESTIMATED — pending MLSPA salary guide
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 500_000,  // ESTIMATED — Senior roster charge, no buydown confirmed yet
