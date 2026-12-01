@@ -1,0 +1,4101 @@
+{
+  "source": "@mlsstat.bsky.social",
+  "season": "2026",
+  "generatedAt": "2026-04-25T04:10:46.786Z",
+  "teamCount": 30,
+  "matchCount": 129,
+  "teams": [
+    {
+      "team": "Vancouver Whitecaps FC",
+      "matchesPlayed": 8,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1,
+      "goalsForPerMatch": 2.75,
+      "goalsAgainstPerMatch": 0.5,
+      "xgForPerMatch": 2.7575,
+      "xgAgainstPerMatch": 0.54625,
+      "xgDiffPerMatch": 2.2112499999999997,
+      "passesIntoFinalThirdPerMatch": 42.375,
+      "passesInFinalThirdPerMatch": 97.125,
+      "passesIntoBoxPerMatch": 13.75,
+      "interceptionsPerMatch": 6.75,
+      "challengesPerMatch": 6,
+      "clearancesPerMatch": 15.5,
+      "recoveriesPerMatch": 44.75,
+      "blockedPassesPerMatch": 7.625,
+      "tacklesPerMatch": 18,
+      "avgFieldTiltPct": 70,
+      "avgDefActionHeightMeters": 44.1,
+      "shotsPerMatch": 13,
+      "shotsOnTargetPerMatch": 8,
+      "shotsAgainstPerMatch": 10,
+      "shotsOnTargetAgainstPerMatch": 4,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 0,
+      "wgcfGoodShotsTotal": 4,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 7,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 0,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "San Jose Earthquakes",
+      "matchesPlayed": 9,
+      "wins": 8,
+      "draws": 0,
+      "losses": 1,
+      "goalsForPerMatch": 2.4444444444444446,
+      "goalsAgainstPerMatch": 0.4444444444444444,
+      "xgForPerMatch": 2.238888888888889,
+      "xgAgainstPerMatch": 0.7433333333333334,
+      "xgDiffPerMatch": 1.4955555555555557,
+      "passesIntoFinalThirdPerMatch": 33.44444444444444,
+      "passesInFinalThirdPerMatch": 77.44444444444444,
+      "passesIntoBoxPerMatch": 13.333333333333334,
+      "interceptionsPerMatch": 7,
+      "challengesPerMatch": 4.777777777777778,
+      "clearancesPerMatch": 23.444444444444443,
+      "recoveriesPerMatch": 43.22222222222222,
+      "blockedPassesPerMatch": 7.111111111111111,
+      "tacklesPerMatch": 15,
+      "avgFieldTiltPct": 44.666666666666664,
+      "avgDefActionHeightMeters": 42.276666666666664,
+      "shotsPerMatch": 12,
+      "shotsOnTargetPerMatch": 7.333333333333333,
+      "shotsAgainstPerMatch": 9.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 4,
+      "wgcfGreatShotsTotal": 8,
+      "wgcfGreatGoalsTotal": 6,
+      "wgcfGoodShotsTotal": 7,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 9,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 12,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Nashville SC",
+      "matchesPlayed": 8,
+      "wins": 6,
+      "draws": 1,
+      "losses": 1,
+      "goalsForPerMatch": 2.125,
+      "goalsAgainstPerMatch": 0.5,
+      "xgForPerMatch": 1.6337499999999998,
+      "xgAgainstPerMatch": 0.9150000000000001,
+      "xgDiffPerMatch": 0.7187500000000001,
+      "passesIntoFinalThirdPerMatch": 35.375,
+      "passesInFinalThirdPerMatch": 76.375,
+      "passesIntoBoxPerMatch": 9.5,
+      "interceptionsPerMatch": 6.75,
+      "challengesPerMatch": 5,
+      "clearancesPerMatch": 21.75,
+      "recoveriesPerMatch": 35.75,
+      "blockedPassesPerMatch": 5.625,
+      "tacklesPerMatch": 15.125,
+      "avgFieldTiltPct": 47,
+      "avgDefActionHeightMeters": 36.875,
+      "shotsPerMatch": 11.666666666666666,
+      "shotsOnTargetPerMatch": 8,
+      "shotsAgainstPerMatch": 8.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 4.666666666666667,
+      "wgcfGreatShotsTotal": 7,
+      "wgcfGreatGoalsTotal": 5,
+      "wgcfGoodShotsTotal": 8,
+      "wgcfGoodGoalsTotal": 2,
+      "wgcfAvgShotsTotal": 15,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 5,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Real Salt Lake",
+      "matchesPlayed": 8,
+      "wins": 5,
+      "draws": 1,
+      "losses": 2,
+      "goalsForPerMatch": 2,
+      "goalsAgainstPerMatch": 1.5,
+      "xgForPerMatch": 1.785,
+      "xgAgainstPerMatch": 1.205,
+      "xgDiffPerMatch": 0.5800000000000001,
+      "passesIntoFinalThirdPerMatch": 36.5,
+      "passesInFinalThirdPerMatch": 75.25,
+      "passesIntoBoxPerMatch": 12.25,
+      "interceptionsPerMatch": 8,
+      "challengesPerMatch": 5.875,
+      "clearancesPerMatch": 28.5,
+      "recoveriesPerMatch": 43.5,
+      "blockedPassesPerMatch": 7.75,
+      "tacklesPerMatch": 14.5,
+      "avgFieldTiltPct": 30.333333333333332,
+      "avgDefActionHeightMeters": 36.77666666666667,
+      "shotsPerMatch": 11.666666666666666,
+      "shotsOnTargetPerMatch": 6.666666666666667,
+      "shotsAgainstPerMatch": 15,
+      "shotsOnTargetAgainstPerMatch": 9.333333333333334,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 2,
+      "wgcfGoodShotsTotal": 6,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 11,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 14,
+      "wgcfPoorGoalsTotal": 2
+    },
+    {
+      "team": "Chicago Fire FC",
+      "matchesPlayed": 8,
+      "wins": 4,
+      "draws": 2,
+      "losses": 2,
+      "goalsForPerMatch": 1.5,
+      "goalsAgainstPerMatch": 1,
+      "xgForPerMatch": 1.80125,
+      "xgAgainstPerMatch": 1.3975,
+      "xgDiffPerMatch": 0.4037499999999998,
+      "passesIntoFinalThirdPerMatch": 27.375,
+      "passesInFinalThirdPerMatch": 65.5,
+      "passesIntoBoxPerMatch": 9.25,
+      "interceptionsPerMatch": 8.25,
+      "challengesPerMatch": 5.375,
+      "clearancesPerMatch": 28.875,
+      "recoveriesPerMatch": 42.125,
+      "blockedPassesPerMatch": 8.625,
+      "tacklesPerMatch": 16.125,
+      "avgFieldTiltPct": 55,
+      "avgDefActionHeightMeters": 39.653333333333336,
+      "shotsPerMatch": 10,
+      "shotsOnTargetPerMatch": 7.333333333333333,
+      "shotsAgainstPerMatch": 9,
+      "shotsOnTargetAgainstPerMatch": 7,
+      "wgcfGreatShotsTotal": 5,
+      "wgcfGreatGoalsTotal": 3,
+      "wgcfGoodShotsTotal": 5,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 10,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 10,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Colorado Rapids",
+      "matchesPlayed": 9,
+      "wins": 4,
+      "draws": 1,
+      "losses": 4,
+      "goalsForPerMatch": 2.3333333333333335,
+      "goalsAgainstPerMatch": 1.6666666666666667,
+      "xgForPerMatch": 1.6166666666666667,
+      "xgAgainstPerMatch": 1.248888888888889,
+      "xgDiffPerMatch": 0.36777777777777776,
+      "passesIntoFinalThirdPerMatch": 31.22222222222222,
+      "passesInFinalThirdPerMatch": 65.44444444444444,
+      "passesIntoBoxPerMatch": 8,
+      "interceptionsPerMatch": 10.333333333333334,
+      "challengesPerMatch": 5.444444444444445,
+      "clearancesPerMatch": 20.555555555555557,
+      "recoveriesPerMatch": 37,
+      "blockedPassesPerMatch": 8.444444444444445,
+      "tacklesPerMatch": 15.222222222222221,
+      "avgFieldTiltPct": 55,
+      "avgDefActionHeightMeters": 34.504999999999995,
+      "shotsPerMatch": 16,
+      "shotsOnTargetPerMatch": 9.5,
+      "shotsAgainstPerMatch": 13.5,
+      "shotsOnTargetAgainstPerMatch": 8,
+      "wgcfGreatShotsTotal": 5,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 6,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 3,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 18,
+      "wgcfPoorGoalsTotal": 1
+    },
+    {
+      "team": "LA Galaxy",
+      "matchesPlayed": 9,
+      "wins": 2,
+      "draws": 3,
+      "losses": 4,
+      "goalsForPerMatch": 1.4444444444444444,
+      "goalsAgainstPerMatch": 1.6666666666666667,
+      "xgForPerMatch": 1.4166666666666665,
+      "xgAgainstPerMatch": 1.0599999999999998,
+      "xgDiffPerMatch": 0.35666666666666663,
+      "passesIntoFinalThirdPerMatch": 36.888888888888886,
+      "passesInFinalThirdPerMatch": 91.66666666666667,
+      "passesIntoBoxPerMatch": 12,
+      "interceptionsPerMatch": 8.777777777777779,
+      "challengesPerMatch": 6.444444444444445,
+      "clearancesPerMatch": 23.22222222222222,
+      "recoveriesPerMatch": 36.333333333333336,
+      "blockedPassesPerMatch": 7.111111111111111,
+      "tacklesPerMatch": 14.666666666666666,
+      "avgFieldTiltPct": 56,
+      "avgDefActionHeightMeters": 45.26,
+      "shotsPerMatch": 11,
+      "shotsOnTargetPerMatch": 9,
+      "shotsAgainstPerMatch": 7,
+      "shotsOnTargetAgainstPerMatch": 2.5,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 2,
+      "wgcfGoodShotsTotal": 4,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 10,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 6,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Los Angeles FC",
+      "matchesPlayed": 9,
+      "wins": 5,
+      "draws": 2,
+      "losses": 2,
+      "goalsForPerMatch": 1.7777777777777777,
+      "goalsAgainstPerMatch": 0.6666666666666666,
+      "xgForPerMatch": 1.3577777777777778,
+      "xgAgainstPerMatch": 1.0077777777777779,
+      "xgDiffPerMatch": 0.35000000000000003,
+      "passesIntoFinalThirdPerMatch": 36.888888888888886,
+      "passesInFinalThirdPerMatch": 86.33333333333333,
+      "passesIntoBoxPerMatch": 9.777777777777779,
+      "interceptionsPerMatch": 8.222222222222221,
+      "challengesPerMatch": 7.222222222222222,
+      "clearancesPerMatch": 21.555555555555557,
+      "recoveriesPerMatch": 40.44444444444444,
+      "blockedPassesPerMatch": 7.111111111111111,
+      "tacklesPerMatch": 16.555555555555557,
+      "avgFieldTiltPct": 50.5,
+      "avgDefActionHeightMeters": 42.425,
+      "shotsPerMatch": 16.5,
+      "shotsOnTargetPerMatch": 10.5,
+      "shotsAgainstPerMatch": 12,
+      "shotsOnTargetAgainstPerMatch": 9,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 3,
+      "wgcfGoodShotsTotal": 5,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 12,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 12,
+      "wgcfPoorGoalsTotal": 2
+    },
+    {
+      "team": "FC Dallas",
+      "matchesPlayed": 9,
+      "wins": 3,
+      "draws": 4,
+      "losses": 2,
+      "goalsForPerMatch": 1.8888888888888888,
+      "goalsAgainstPerMatch": 1.4444444444444444,
+      "xgForPerMatch": 1.4588888888888887,
+      "xgAgainstPerMatch": 1.1155555555555554,
+      "xgDiffPerMatch": 0.3433333333333334,
+      "passesIntoFinalThirdPerMatch": 32.55555555555556,
+      "passesInFinalThirdPerMatch": 78,
+      "passesIntoBoxPerMatch": 11.666666666666666,
+      "interceptionsPerMatch": 9.777777777777779,
+      "challengesPerMatch": 6.444444444444445,
+      "clearancesPerMatch": 27.88888888888889,
+      "recoveriesPerMatch": 44.111111111111114,
+      "blockedPassesPerMatch": 8.333333333333334,
+      "tacklesPerMatch": 13.88888888888889,
+      "avgFieldTiltPct": 50.5,
+      "avgDefActionHeightMeters": 36.13,
+      "shotsPerMatch": 10,
+      "shotsOnTargetPerMatch": 7,
+      "shotsAgainstPerMatch": 9,
+      "shotsOnTargetAgainstPerMatch": 4.5,
+      "wgcfGreatShotsTotal": 6,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 4,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 3,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 7,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "New York City FC",
+      "matchesPlayed": 9,
+      "wins": 3,
+      "draws": 3,
+      "losses": 3,
+      "goalsForPerMatch": 2.111111111111111,
+      "goalsAgainstPerMatch": 1.6666666666666667,
+      "xgForPerMatch": 1.59,
+      "xgAgainstPerMatch": 1.3266666666666667,
+      "xgDiffPerMatch": 0.26333333333333336,
+      "passesIntoFinalThirdPerMatch": 36.111111111111114,
+      "passesInFinalThirdPerMatch": 92.11111111111111,
+      "passesIntoBoxPerMatch": 12.222222222222221,
+      "interceptionsPerMatch": 8,
+      "challengesPerMatch": 6.888888888888889,
+      "clearancesPerMatch": 20.88888888888889,
+      "recoveriesPerMatch": 46.44444444444444,
+      "blockedPassesPerMatch": 8.555555555555555,
+      "tacklesPerMatch": 18.88888888888889,
+      "avgFieldTiltPct": 27.333333333333332,
+      "avgDefActionHeightMeters": 33.70666666666667,
+      "shotsPerMatch": 12,
+      "shotsOnTargetPerMatch": 7.666666666666667,
+      "shotsAgainstPerMatch": 9.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 6,
+      "wgcfGreatShotsTotal": 7,
+      "wgcfGreatGoalsTotal": 5,
+      "wgcfGoodShotsTotal": 4,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 7,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 18,
+      "wgcfPoorGoalsTotal": 1
+    },
+    {
+      "team": "FC Cincinnati",
+      "matchesPlayed": 9,
+      "wins": 2,
+      "draws": 3,
+      "losses": 4,
+      "goalsForPerMatch": 1.8888888888888888,
+      "goalsAgainstPerMatch": 2.5555555555555554,
+      "xgForPerMatch": 1.6111111111111112,
+      "xgAgainstPerMatch": 1.3844444444444446,
+      "xgDiffPerMatch": 0.22666666666666668,
+      "passesIntoFinalThirdPerMatch": 32.888888888888886,
+      "passesInFinalThirdPerMatch": 66.77777777777777,
+      "passesIntoBoxPerMatch": 13.88888888888889,
+      "interceptionsPerMatch": 9.11111111111111,
+      "challengesPerMatch": 7.222222222222222,
+      "clearancesPerMatch": 25.333333333333332,
+      "recoveriesPerMatch": 45,
+      "blockedPassesPerMatch": 7.888888888888889,
+      "tacklesPerMatch": 16.333333333333332,
+      "avgFieldTiltPct": 55.5,
+      "avgDefActionHeightMeters": 42.765,
+      "shotsPerMatch": 11.5,
+      "shotsOnTargetPerMatch": 7,
+      "shotsAgainstPerMatch": 9.5,
+      "shotsOnTargetAgainstPerMatch": 7.5,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 5,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 12,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 2,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Charlotte FC",
+      "matchesPlayed": 9,
+      "wins": 4,
+      "draws": 2,
+      "losses": 3,
+      "goalsForPerMatch": 1.7777777777777777,
+      "goalsAgainstPerMatch": 1.5555555555555556,
+      "xgForPerMatch": 1.5477777777777777,
+      "xgAgainstPerMatch": 1.3733333333333333,
+      "xgDiffPerMatch": 0.17444444444444449,
+      "passesIntoFinalThirdPerMatch": 39,
+      "passesInFinalThirdPerMatch": 94,
+      "passesIntoBoxPerMatch": 13.11111111111111,
+      "interceptionsPerMatch": 7.111111111111111,
+      "challengesPerMatch": 4.666666666666667,
+      "clearancesPerMatch": 23.77777777777778,
+      "recoveriesPerMatch": 34.44444444444444,
+      "blockedPassesPerMatch": 6.444444444444445,
+      "tacklesPerMatch": 11,
+      "avgFieldTiltPct": 64.66666666666667,
+      "avgDefActionHeightMeters": 38.70333333333333,
+      "shotsPerMatch": 17,
+      "shotsOnTargetPerMatch": 11.666666666666666,
+      "shotsAgainstPerMatch": 9.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 5.666666666666667,
+      "wgcfGreatShotsTotal": 5,
+      "wgcfGreatGoalsTotal": 2,
+      "wgcfGoodShotsTotal": 17,
+      "wgcfGoodGoalsTotal": 2,
+      "wgcfAvgShotsTotal": 29,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 0,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Inter Miami CF",
+      "matchesPlayed": 9,
+      "wins": 5,
+      "draws": 3,
+      "losses": 1,
+      "goalsForPerMatch": 2,
+      "goalsAgainstPerMatch": 1.5555555555555556,
+      "xgForPerMatch": 1.6144444444444446,
+      "xgAgainstPerMatch": 1.451111111111111,
+      "xgDiffPerMatch": 0.16333333333333336,
+      "passesIntoFinalThirdPerMatch": 36.333333333333336,
+      "passesInFinalThirdPerMatch": 89.33333333333333,
+      "passesIntoBoxPerMatch": 12.444444444444445,
+      "interceptionsPerMatch": 8.444444444444445,
+      "challengesPerMatch": 5.888888888888889,
+      "clearancesPerMatch": 15.88888888888889,
+      "recoveriesPerMatch": 41.888888888888886,
+      "blockedPassesPerMatch": 7.222222222222222,
+      "tacklesPerMatch": 14.11111111111111,
+      "avgFieldTiltPct": 72.66666666666667,
+      "avgDefActionHeightMeters": 41.553333333333335,
+      "shotsPerMatch": 11.666666666666666,
+      "shotsOnTargetPerMatch": 8.666666666666666,
+      "shotsAgainstPerMatch": 13.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 8.666666666666666,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 0,
+      "wgcfGoodShotsTotal": 5,
+      "wgcfGoodGoalsTotal": 2,
+      "wgcfAvgShotsTotal": 12,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 14,
+      "wgcfPoorGoalsTotal": 3
+    },
+    {
+      "team": "Columbus Crew",
+      "matchesPlayed": 9,
+      "wins": 2,
+      "draws": 3,
+      "losses": 4,
+      "goalsForPerMatch": 1.3333333333333333,
+      "goalsAgainstPerMatch": 1.4444444444444444,
+      "xgForPerMatch": 1.2144444444444444,
+      "xgAgainstPerMatch": 1.088888888888889,
+      "xgDiffPerMatch": 0.12555555555555553,
+      "passesIntoFinalThirdPerMatch": 41.44444444444444,
+      "passesInFinalThirdPerMatch": 117.55555555555556,
+      "passesIntoBoxPerMatch": 12.555555555555555,
+      "interceptionsPerMatch": 9.11111111111111,
+      "challengesPerMatch": 4.222222222222222,
+      "clearancesPerMatch": 19.88888888888889,
+      "recoveriesPerMatch": 45,
+      "blockedPassesPerMatch": 7.111111111111111,
+      "tacklesPerMatch": 17.444444444444443,
+      "avgFieldTiltPct": 71,
+      "avgDefActionHeightMeters": 41.61,
+      "shotsPerMatch": 12.666666666666666,
+      "shotsOnTargetPerMatch": 9.333333333333334,
+      "shotsAgainstPerMatch": 9,
+      "shotsOnTargetAgainstPerMatch": 6,
+      "wgcfGreatShotsTotal": 6,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 12,
+      "wgcfGoodGoalsTotal": 2,
+      "wgcfAvgShotsTotal": 18,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 2,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Seattle Sounders FC",
+      "matchesPlayed": 7,
+      "wins": 5,
+      "draws": 1,
+      "losses": 1,
+      "goalsForPerMatch": 1.4285714285714286,
+      "goalsAgainstPerMatch": 0.42857142857142855,
+      "xgForPerMatch": 1.0042857142857142,
+      "xgAgainstPerMatch": 0.95,
+      "xgDiffPerMatch": 0.054285714285714305,
+      "passesIntoFinalThirdPerMatch": 33.714285714285715,
+      "passesInFinalThirdPerMatch": 85.28571428571429,
+      "passesIntoBoxPerMatch": 9.571428571428571,
+      "interceptionsPerMatch": 9.142857142857142,
+      "challengesPerMatch": 5.857142857142857,
+      "clearancesPerMatch": 30,
+      "recoveriesPerMatch": 43.142857142857146,
+      "blockedPassesPerMatch": 5.857142857142857,
+      "tacklesPerMatch": 16.571428571428573,
+      "avgFieldTiltPct": 57.5,
+      "avgDefActionHeightMeters": 50.31,
+      "shotsPerMatch": 15.5,
+      "shotsOnTargetPerMatch": 10,
+      "shotsAgainstPerMatch": 10.5,
+      "shotsOnTargetAgainstPerMatch": 7,
+      "wgcfGreatShotsTotal": 3,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 2,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 6,
+      "wgcfAvgGoalsTotal": 2,
+      "wgcfPoorShotsTotal": 20,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "D.C. United",
+      "matchesPlayed": 9,
+      "wins": 2,
+      "draws": 3,
+      "losses": 4,
+      "goalsForPerMatch": 0.8888888888888888,
+      "goalsAgainstPerMatch": 1.4444444444444444,
+      "xgForPerMatch": 1.1388888888888888,
+      "xgAgainstPerMatch": 1.1555555555555557,
+      "xgDiffPerMatch": -0.016666666666666656,
+      "passesIntoFinalThirdPerMatch": 26.333333333333332,
+      "passesInFinalThirdPerMatch": 56.666666666666664,
+      "passesIntoBoxPerMatch": 10,
+      "interceptionsPerMatch": 13.11111111111111,
+      "challengesPerMatch": 6.666666666666667,
+      "clearancesPerMatch": 28.555555555555557,
+      "recoveriesPerMatch": 45.55555555555556,
+      "blockedPassesPerMatch": 8.555555555555555,
+      "tacklesPerMatch": 20.666666666666668,
+      "avgFieldTiltPct": 45.333333333333336,
+      "avgDefActionHeightMeters": 36.953333333333326,
+      "shotsPerMatch": 9.666666666666666,
+      "shotsOnTargetPerMatch": 4.666666666666667,
+      "shotsAgainstPerMatch": 12.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 9.333333333333334,
+      "wgcfGreatShotsTotal": 1,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 8,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 12,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 8,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Toronto FC",
+      "matchesPlayed": 9,
+      "wins": 3,
+      "draws": 4,
+      "losses": 2,
+      "goalsForPerMatch": 1.7777777777777777,
+      "goalsAgainstPerMatch": 1.8888888888888888,
+      "xgForPerMatch": 1.2122222222222225,
+      "xgAgainstPerMatch": 1.2366666666666668,
+      "xgDiffPerMatch": -0.024444444444444505,
+      "passesIntoFinalThirdPerMatch": 32,
+      "passesInFinalThirdPerMatch": 72.33333333333333,
+      "passesIntoBoxPerMatch": 13.222222222222221,
+      "interceptionsPerMatch": 9.444444444444445,
+      "challengesPerMatch": 5.666666666666667,
+      "clearancesPerMatch": 23.77777777777778,
+      "recoveriesPerMatch": 43,
+      "blockedPassesPerMatch": 6.666666666666667,
+      "tacklesPerMatch": 16.444444444444443,
+      "avgFieldTiltPct": 59,
+      "avgDefActionHeightMeters": 39.93,
+      "shotsPerMatch": 12,
+      "shotsOnTargetPerMatch": 8,
+      "shotsAgainstPerMatch": 13,
+      "shotsOnTargetAgainstPerMatch": 9,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 3,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 7,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 0,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "St. Louis City SC",
+      "matchesPlayed": 8,
+      "wins": 1,
+      "draws": 3,
+      "losses": 4,
+      "goalsForPerMatch": 0.875,
+      "goalsAgainstPerMatch": 1.625,
+      "xgForPerMatch": 0.9925,
+      "xgAgainstPerMatch": 1.07375,
+      "xgDiffPerMatch": -0.08124999999999995,
+      "passesIntoFinalThirdPerMatch": 35.875,
+      "passesInFinalThirdPerMatch": 95.875,
+      "passesIntoBoxPerMatch": 11.375,
+      "interceptionsPerMatch": 10.375,
+      "challengesPerMatch": 4.75,
+      "clearancesPerMatch": 21.75,
+      "recoveriesPerMatch": 41.625,
+      "blockedPassesPerMatch": 7.25,
+      "tacklesPerMatch": 15.125,
+      "avgFieldTiltPct": 44,
+      "avgDefActionHeightMeters": 42.31,
+      "shotsPerMatch": 7,
+      "shotsOnTargetPerMatch": 3,
+      "shotsAgainstPerMatch": 16,
+      "shotsOnTargetAgainstPerMatch": 9.5,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 0,
+      "wgcfGoodShotsTotal": 3,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 5,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 4,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Minnesota United FC",
+      "matchesPlayed": 9,
+      "wins": 5,
+      "draws": 2,
+      "losses": 2,
+      "goalsForPerMatch": 1.2222222222222223,
+      "goalsAgainstPerMatch": 1.4444444444444444,
+      "xgForPerMatch": 1.48,
+      "xgAgainstPerMatch": 1.6766666666666667,
+      "xgDiffPerMatch": -0.19666666666666663,
+      "passesIntoFinalThirdPerMatch": 25.11111111111111,
+      "passesInFinalThirdPerMatch": 63.77777777777778,
+      "passesIntoBoxPerMatch": 11,
+      "interceptionsPerMatch": 9.333333333333334,
+      "challengesPerMatch": 6.444444444444445,
+      "clearancesPerMatch": 31.333333333333332,
+      "recoveriesPerMatch": 45.333333333333336,
+      "blockedPassesPerMatch": 9.222222222222221,
+      "tacklesPerMatch": 15.777777777777779,
+      "avgFieldTiltPct": 40.333333333333336,
+      "avgDefActionHeightMeters": 35.535000000000004,
+      "shotsPerMatch": 13.666666666666666,
+      "shotsOnTargetPerMatch": 8.333333333333334,
+      "shotsAgainstPerMatch": 12.666666666666666,
+      "shotsOnTargetAgainstPerMatch": 9,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 3,
+      "wgcfGoodShotsTotal": 9,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 20,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 8,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Houston Dynamo FC",
+      "matchesPlayed": 8,
+      "wins": 4,
+      "draws": 0,
+      "losses": 4,
+      "goalsForPerMatch": 1.5,
+      "goalsAgainstPerMatch": 2,
+      "xgForPerMatch": 1.2774999999999999,
+      "xgAgainstPerMatch": 1.5074999999999998,
+      "xgDiffPerMatch": -0.22999999999999998,
+      "passesIntoFinalThirdPerMatch": 26.625,
+      "passesInFinalThirdPerMatch": 64.875,
+      "passesIntoBoxPerMatch": 10.125,
+      "interceptionsPerMatch": 9.5,
+      "challengesPerMatch": 7.5,
+      "clearancesPerMatch": 26.625,
+      "recoveriesPerMatch": 34.875,
+      "blockedPassesPerMatch": 7.875,
+      "tacklesPerMatch": 15,
+      "avgFieldTiltPct": 21,
+      "avgDefActionHeightMeters": 37.445,
+      "shotsPerMatch": 11,
+      "shotsOnTargetPerMatch": 7.5,
+      "shotsAgainstPerMatch": 12,
+      "shotsOnTargetAgainstPerMatch": 7,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 3,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 11,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 6,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "San Diego FC",
+      "matchesPlayed": 9,
+      "wins": 3,
+      "draws": 2,
+      "losses": 4,
+      "goalsForPerMatch": 1.7777777777777777,
+      "goalsAgainstPerMatch": 1.6666666666666667,
+      "xgForPerMatch": 1.5144444444444445,
+      "xgAgainstPerMatch": 1.7466666666666664,
+      "xgDiffPerMatch": -0.23222222222222216,
+      "passesIntoFinalThirdPerMatch": 42.77777777777778,
+      "passesInFinalThirdPerMatch": 98.88888888888889,
+      "passesIntoBoxPerMatch": 13.333333333333334,
+      "interceptionsPerMatch": 8.666666666666666,
+      "challengesPerMatch": 5.666666666666667,
+      "clearancesPerMatch": 12.777777777777779,
+      "recoveriesPerMatch": 43.44444444444444,
+      "blockedPassesPerMatch": 7,
+      "tacklesPerMatch": 12.333333333333334,
+      "avgFieldTiltPct": 67.66666666666667,
+      "avgDefActionHeightMeters": 45.92333333333334,
+      "shotsPerMatch": 12,
+      "shotsOnTargetPerMatch": 8.666666666666666,
+      "shotsAgainstPerMatch": 5.666666666666667,
+      "shotsOnTargetAgainstPerMatch": 4,
+      "wgcfGreatShotsTotal": 5,
+      "wgcfGreatGoalsTotal": 2,
+      "wgcfGoodShotsTotal": 7,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 12,
+      "wgcfAvgGoalsTotal": 2,
+      "wgcfPoorShotsTotal": 12,
+      "wgcfPoorGoalsTotal": 3
+    },
+    {
+      "team": "Atlanta United FC",
+      "matchesPlayed": 9,
+      "wins": 1,
+      "draws": 1,
+      "losses": 7,
+      "goalsForPerMatch": 0.7777777777777778,
+      "goalsAgainstPerMatch": 1.7777777777777777,
+      "xgForPerMatch": 1.3755555555555554,
+      "xgAgainstPerMatch": 1.6344444444444444,
+      "xgDiffPerMatch": -0.25888888888888884,
+      "passesIntoFinalThirdPerMatch": 34.22222222222222,
+      "passesInFinalThirdPerMatch": 83.44444444444444,
+      "passesIntoBoxPerMatch": 9.444444444444445,
+      "interceptionsPerMatch": 9.666666666666666,
+      "challengesPerMatch": 4.555555555555555,
+      "clearancesPerMatch": 22.333333333333332,
+      "recoveriesPerMatch": 39.666666666666664,
+      "blockedPassesPerMatch": 5.222222222222222,
+      "tacklesPerMatch": 16.11111111111111,
+      "avgFieldTiltPct": 59.666666666666664,
+      "avgDefActionHeightMeters": 38.29666666666667,
+      "shotsPerMatch": 9,
+      "shotsOnTargetPerMatch": 6.333333333333333,
+      "shotsAgainstPerMatch": 10.666666666666666,
+      "shotsOnTargetAgainstPerMatch": 5.666666666666667,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 6,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 6,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 22,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Philadelphia Union",
+      "matchesPlayed": 9,
+      "wins": 1,
+      "draws": 2,
+      "losses": 6,
+      "goalsForPerMatch": 1,
+      "goalsAgainstPerMatch": 1.6666666666666667,
+      "xgForPerMatch": 1.2433333333333334,
+      "xgAgainstPerMatch": 1.5822222222222224,
+      "xgDiffPerMatch": -0.33888888888888896,
+      "passesIntoFinalThirdPerMatch": 40.888888888888886,
+      "passesInFinalThirdPerMatch": 78.33333333333333,
+      "passesIntoBoxPerMatch": 14.333333333333334,
+      "interceptionsPerMatch": 11.666666666666666,
+      "challengesPerMatch": 7.555555555555555,
+      "clearancesPerMatch": 21.555555555555557,
+      "recoveriesPerMatch": 47.333333333333336,
+      "blockedPassesPerMatch": 11,
+      "tacklesPerMatch": 16.88888888888889,
+      "avgFieldTiltPct": 60.333333333333336,
+      "avgDefActionHeightMeters": 46.91,
+      "shotsPerMatch": 13.333333333333334,
+      "shotsOnTargetPerMatch": 7.666666666666667,
+      "shotsAgainstPerMatch": 9.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 6.333333333333333,
+      "wgcfGreatShotsTotal": 1,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 7,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 21,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 11,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "CF Montréal",
+      "matchesPlayed": 8,
+      "wins": 2,
+      "draws": 0,
+      "losses": 6,
+      "goalsForPerMatch": 1.5,
+      "goalsAgainstPerMatch": 2.5,
+      "xgForPerMatch": 1.3312499999999998,
+      "xgAgainstPerMatch": 1.6900000000000002,
+      "xgDiffPerMatch": -0.3587500000000002,
+      "passesIntoFinalThirdPerMatch": 28.875,
+      "passesInFinalThirdPerMatch": 66.125,
+      "passesIntoBoxPerMatch": 9.5,
+      "interceptionsPerMatch": 11.5,
+      "challengesPerMatch": 3.375,
+      "clearancesPerMatch": 24.25,
+      "recoveriesPerMatch": 40.75,
+      "blockedPassesPerMatch": 8.125,
+      "tacklesPerMatch": 15.75,
+      "avgFieldTiltPct": 38.5,
+      "avgDefActionHeightMeters": 41.81,
+      "shotsPerMatch": 5,
+      "shotsOnTargetPerMatch": 4.5,
+      "shotsAgainstPerMatch": 14,
+      "shotsOnTargetAgainstPerMatch": 11.5,
+      "wgcfGreatShotsTotal": 3,
+      "wgcfGreatGoalsTotal": 0,
+      "wgcfGoodShotsTotal": 3,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 0,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 4,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "New England Revolution",
+      "matchesPlayed": 8,
+      "wins": 5,
+      "draws": 0,
+      "losses": 3,
+      "goalsForPerMatch": 2,
+      "goalsAgainstPerMatch": 1.375,
+      "xgForPerMatch": 1.15375,
+      "xgAgainstPerMatch": 1.5675,
+      "xgDiffPerMatch": -0.41375000000000006,
+      "passesIntoFinalThirdPerMatch": 28,
+      "passesInFinalThirdPerMatch": 73,
+      "passesIntoBoxPerMatch": 7.375,
+      "interceptionsPerMatch": 9.5,
+      "challengesPerMatch": 6.125,
+      "clearancesPerMatch": 32.375,
+      "recoveriesPerMatch": 38.625,
+      "blockedPassesPerMatch": 6.375,
+      "tacklesPerMatch": 13.875,
+      "avgFieldTiltPct": 39,
+      "avgDefActionHeightMeters": 36.365,
+      "shotsPerMatch": 4.5,
+      "shotsOnTargetPerMatch": 2.5,
+      "shotsAgainstPerMatch": 13,
+      "shotsOnTargetAgainstPerMatch": 10,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 0,
+      "wgcfGoodShotsTotal": 1,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 2,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 4,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "New York Red Bulls",
+      "matchesPlayed": 9,
+      "wins": 3,
+      "draws": 3,
+      "losses": 3,
+      "goalsForPerMatch": 1.7777777777777777,
+      "goalsAgainstPerMatch": 2.5555555555555554,
+      "xgForPerMatch": 1.651111111111111,
+      "xgAgainstPerMatch": 2.1444444444444444,
+      "xgDiffPerMatch": -0.4933333333333333,
+      "passesIntoFinalThirdPerMatch": 47.666666666666664,
+      "passesInFinalThirdPerMatch": 113.77777777777777,
+      "passesIntoBoxPerMatch": 12.444444444444445,
+      "interceptionsPerMatch": 8.11111111111111,
+      "challengesPerMatch": 8.555555555555555,
+      "clearancesPerMatch": 20.444444444444443,
+      "recoveriesPerMatch": 45.55555555555556,
+      "blockedPassesPerMatch": 8.222222222222221,
+      "tacklesPerMatch": 14.333333333333334,
+      "avgFieldTiltPct": 76.5,
+      "avgDefActionHeightMeters": 45.11,
+      "shotsPerMatch": 17,
+      "shotsOnTargetPerMatch": 12,
+      "shotsAgainstPerMatch": 11,
+      "shotsOnTargetAgainstPerMatch": 8.5,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 3,
+      "wgcfGoodShotsTotal": 7,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 6,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 17,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Portland Timbers FC",
+      "matchesPlayed": 8,
+      "wins": 2,
+      "draws": 1,
+      "losses": 5,
+      "goalsForPerMatch": 1.375,
+      "goalsAgainstPerMatch": 2.25,
+      "xgForPerMatch": 1.1087500000000001,
+      "xgAgainstPerMatch": 1.96375,
+      "xgDiffPerMatch": -0.855,
+      "passesIntoFinalThirdPerMatch": 34.75,
+      "passesInFinalThirdPerMatch": 76.125,
+      "passesIntoBoxPerMatch": 8.125,
+      "interceptionsPerMatch": 10.625,
+      "challengesPerMatch": 6.375,
+      "clearancesPerMatch": 28.375,
+      "recoveriesPerMatch": 43.125,
+      "blockedPassesPerMatch": 5.875,
+      "tacklesPerMatch": 15.125,
+      "avgFieldTiltPct": 33.5,
+      "avgDefActionHeightMeters": 37.644999999999996,
+      "shotsPerMatch": 12,
+      "shotsOnTargetPerMatch": 6.5,
+      "shotsAgainstPerMatch": 20,
+      "shotsOnTargetAgainstPerMatch": 12,
+      "wgcfGreatShotsTotal": 4,
+      "wgcfGreatGoalsTotal": 2,
+      "wgcfGoodShotsTotal": 5,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 15,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 0,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Orlando City SC",
+      "matchesPlayed": 9,
+      "wins": 2,
+      "draws": 1,
+      "losses": 6,
+      "goalsForPerMatch": 1.1111111111111112,
+      "goalsAgainstPerMatch": 2.888888888888889,
+      "xgForPerMatch": 1.1055555555555554,
+      "xgAgainstPerMatch": 2.1466666666666665,
+      "xgDiffPerMatch": -1.041111111111111,
+      "passesIntoFinalThirdPerMatch": 30.77777777777778,
+      "passesInFinalThirdPerMatch": 55.77777777777778,
+      "passesIntoBoxPerMatch": 9.222222222222221,
+      "interceptionsPerMatch": 7.666666666666667,
+      "challengesPerMatch": 7,
+      "clearancesPerMatch": 24.88888888888889,
+      "recoveriesPerMatch": 36.111111111111114,
+      "blockedPassesPerMatch": 5.666666666666667,
+      "tacklesPerMatch": 12.777777777777779,
+      "avgFieldTiltPct": 43.666666666666664,
+      "avgDefActionHeightMeters": 43.63,
+      "shotsPerMatch": 10.333333333333334,
+      "shotsOnTargetPerMatch": 7.333333333333333,
+      "shotsAgainstPerMatch": 16.666666666666668,
+      "shotsOnTargetAgainstPerMatch": 12,
+      "wgcfGreatShotsTotal": 3,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 6,
+      "wgcfGoodGoalsTotal": 2,
+      "wgcfAvgShotsTotal": 15,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 7,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Austin FC",
+      "matchesPlayed": 9,
+      "wins": 1,
+      "draws": 4,
+      "losses": 4,
+      "goalsForPerMatch": 1.3333333333333333,
+      "goalsAgainstPerMatch": 2.111111111111111,
+      "xgForPerMatch": 1.04,
+      "xgAgainstPerMatch": 2.2622222222222224,
+      "xgDiffPerMatch": -1.2222222222222223,
+      "passesIntoFinalThirdPerMatch": 26.666666666666668,
+      "passesInFinalThirdPerMatch": 57.333333333333336,
+      "passesIntoBoxPerMatch": 8.555555555555555,
+      "interceptionsPerMatch": 7.888888888888889,
+      "challengesPerMatch": 6,
+      "clearancesPerMatch": 25.555555555555557,
+      "recoveriesPerMatch": 32,
+      "blockedPassesPerMatch": 5.888888888888889,
+      "tacklesPerMatch": 12.777777777777779,
+      "avgFieldTiltPct": 41.333333333333336,
+      "avgDefActionHeightMeters": 34.56666666666666,
+      "shotsPerMatch": 11.333333333333334,
+      "shotsOnTargetPerMatch": 7.666666666666667,
+      "shotsAgainstPerMatch": 14.333333333333334,
+      "shotsOnTargetAgainstPerMatch": 10.333333333333334,
+      "wgcfGreatShotsTotal": 2,
+      "wgcfGreatGoalsTotal": 2,
+      "wgcfGoodShotsTotal": 2,
+      "wgcfGoodGoalsTotal": 0,
+      "wgcfAvgShotsTotal": 10,
+      "wgcfAvgGoalsTotal": 1,
+      "wgcfPoorShotsTotal": 19,
+      "wgcfPoorGoalsTotal": 0
+    },
+    {
+      "team": "Sporting Kansas City",
+      "matchesPlayed": 8,
+      "wins": 1,
+      "draws": 1,
+      "losses": 6,
+      "goalsForPerMatch": 0.875,
+      "goalsAgainstPerMatch": 2.5,
+      "xgForPerMatch": 0.65625,
+      "xgAgainstPerMatch": 2.72625,
+      "xgDiffPerMatch": -2.07,
+      "passesIntoFinalThirdPerMatch": 27.5,
+      "passesInFinalThirdPerMatch": 62.625,
+      "passesIntoBoxPerMatch": 7.375,
+      "interceptionsPerMatch": 8.875,
+      "challengesPerMatch": 5.875,
+      "clearancesPerMatch": 29.125,
+      "recoveriesPerMatch": 41.75,
+      "blockedPassesPerMatch": 7.125,
+      "tacklesPerMatch": 17,
+      "avgFieldTiltPct": 34.333333333333336,
+      "avgDefActionHeightMeters": 38.06333333333333,
+      "shotsPerMatch": 6.666666666666667,
+      "shotsOnTargetPerMatch": 4.666666666666667,
+      "shotsAgainstPerMatch": 14,
+      "shotsOnTargetAgainstPerMatch": 9.666666666666666,
+      "wgcfGreatShotsTotal": 5,
+      "wgcfGreatGoalsTotal": 1,
+      "wgcfGoodShotsTotal": 8,
+      "wgcfGoodGoalsTotal": 1,
+      "wgcfAvgShotsTotal": 4,
+      "wgcfAvgGoalsTotal": 0,
+      "wgcfPoorShotsTotal": 3,
+      "wgcfPoorGoalsTotal": 0
+    }
+  ],
+  "rankings": [
+    {
+      "metric": "xgForPerMatch",
+      "description": "xG per match (attack)",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Vancouver Whitecaps FC",
+          "value": 2.7575
+        },
+        {
+          "rank": 2,
+          "team": "San Jose Earthquakes",
+          "value": 2.238888888888889
+        },
+        {
+          "rank": 3,
+          "team": "Chicago Fire FC",
+          "value": 1.80125
+        },
+        {
+          "rank": 4,
+          "team": "Real Salt Lake",
+          "value": 1.785
+        },
+        {
+          "rank": 5,
+          "team": "New York Red Bulls",
+          "value": 1.651111111111111
+        },
+        {
+          "rank": 6,
+          "team": "Nashville SC",
+          "value": 1.6337499999999998
+        },
+        {
+          "rank": 7,
+          "team": "Colorado Rapids",
+          "value": 1.6166666666666667
+        },
+        {
+          "rank": 8,
+          "team": "Inter Miami CF",
+          "value": 1.6144444444444446
+        },
+        {
+          "rank": 9,
+          "team": "FC Cincinnati",
+          "value": 1.6111111111111112
+        },
+        {
+          "rank": 10,
+          "team": "New York City FC",
+          "value": 1.59
+        },
+        {
+          "rank": 11,
+          "team": "Charlotte FC",
+          "value": 1.5477777777777777
+        },
+        {
+          "rank": 12,
+          "team": "San Diego FC",
+          "value": 1.5144444444444445
+        },
+        {
+          "rank": 13,
+          "team": "Minnesota United FC",
+          "value": 1.48
+        },
+        {
+          "rank": 14,
+          "team": "FC Dallas",
+          "value": 1.4588888888888887
+        },
+        {
+          "rank": 15,
+          "team": "LA Galaxy",
+          "value": 1.4166666666666665
+        },
+        {
+          "rank": 16,
+          "team": "Atlanta United FC",
+          "value": 1.3755555555555554
+        },
+        {
+          "rank": 17,
+          "team": "Los Angeles FC",
+          "value": 1.3577777777777778
+        },
+        {
+          "rank": 18,
+          "team": "CF Montréal",
+          "value": 1.3312499999999998
+        },
+        {
+          "rank": 19,
+          "team": "Houston Dynamo FC",
+          "value": 1.2774999999999999
+        },
+        {
+          "rank": 20,
+          "team": "Philadelphia Union",
+          "value": 1.2433333333333334
+        },
+        {
+          "rank": 21,
+          "team": "Columbus Crew",
+          "value": 1.2144444444444444
+        },
+        {
+          "rank": 22,
+          "team": "Toronto FC",
+          "value": 1.2122222222222225
+        },
+        {
+          "rank": 23,
+          "team": "New England Revolution",
+          "value": 1.15375
+        },
+        {
+          "rank": 24,
+          "team": "D.C. United",
+          "value": 1.1388888888888888
+        },
+        {
+          "rank": 25,
+          "team": "Portland Timbers FC",
+          "value": 1.1087500000000001
+        },
+        {
+          "rank": 26,
+          "team": "Orlando City SC",
+          "value": 1.1055555555555554
+        },
+        {
+          "rank": 27,
+          "team": "Austin FC",
+          "value": 1.04
+        },
+        {
+          "rank": 28,
+          "team": "Seattle Sounders FC",
+          "value": 1.0042857142857142
+        },
+        {
+          "rank": 29,
+          "team": "St. Louis City SC",
+          "value": 0.9925
+        },
+        {
+          "rank": 30,
+          "team": "Sporting Kansas City",
+          "value": 0.65625
+        }
+      ],
+      "austinRank": 27,
+      "austinValue": 1.04,
+      "leagueMean": 1.4309854497354497
+    },
+    {
+      "metric": "xgAgainstPerMatch",
+      "description": "xG against per match (defense)",
+      "direction": "lower-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Vancouver Whitecaps FC",
+          "value": 0.54625
+        },
+        {
+          "rank": 2,
+          "team": "San Jose Earthquakes",
+          "value": 0.7433333333333334
+        },
+        {
+          "rank": 3,
+          "team": "Nashville SC",
+          "value": 0.9150000000000001
+        },
+        {
+          "rank": 4,
+          "team": "Seattle Sounders FC",
+          "value": 0.95
+        },
+        {
+          "rank": 5,
+          "team": "Los Angeles FC",
+          "value": 1.0077777777777779
+        },
+        {
+          "rank": 6,
+          "team": "LA Galaxy",
+          "value": 1.0599999999999998
+        },
+        {
+          "rank": 7,
+          "team": "St. Louis City SC",
+          "value": 1.07375
+        },
+        {
+          "rank": 8,
+          "team": "Columbus Crew",
+          "value": 1.088888888888889
+        },
+        {
+          "rank": 9,
+          "team": "FC Dallas",
+          "value": 1.1155555555555554
+        },
+        {
+          "rank": 10,
+          "team": "D.C. United",
+          "value": 1.1555555555555557
+        },
+        {
+          "rank": 11,
+          "team": "Real Salt Lake",
+          "value": 1.205
+        },
+        {
+          "rank": 12,
+          "team": "Toronto FC",
+          "value": 1.2366666666666668
+        },
+        {
+          "rank": 13,
+          "team": "Colorado Rapids",
+          "value": 1.248888888888889
+        },
+        {
+          "rank": 14,
+          "team": "New York City FC",
+          "value": 1.3266666666666667
+        },
+        {
+          "rank": 15,
+          "team": "Charlotte FC",
+          "value": 1.3733333333333333
+        },
+        {
+          "rank": 16,
+          "team": "FC Cincinnati",
+          "value": 1.3844444444444446
+        },
+        {
+          "rank": 17,
+          "team": "Chicago Fire FC",
+          "value": 1.3975
+        },
+        {
+          "rank": 18,
+          "team": "Inter Miami CF",
+          "value": 1.451111111111111
+        },
+        {
+          "rank": 19,
+          "team": "Houston Dynamo FC",
+          "value": 1.5074999999999998
+        },
+        {
+          "rank": 20,
+          "team": "New England Revolution",
+          "value": 1.5675
+        },
+        {
+          "rank": 21,
+          "team": "Philadelphia Union",
+          "value": 1.5822222222222224
+        },
+        {
+          "rank": 22,
+          "team": "Atlanta United FC",
+          "value": 1.6344444444444444
+        },
+        {
+          "rank": 23,
+          "team": "Minnesota United FC",
+          "value": 1.6766666666666667
+        },
+        {
+          "rank": 24,
+          "team": "CF Montréal",
+          "value": 1.6900000000000002
+        },
+        {
+          "rank": 25,
+          "team": "San Diego FC",
+          "value": 1.7466666666666664
+        },
+        {
+          "rank": 26,
+          "team": "Portland Timbers FC",
+          "value": 1.96375
+        },
+        {
+          "rank": 27,
+          "team": "New York Red Bulls",
+          "value": 2.1444444444444444
+        },
+        {
+          "rank": 28,
+          "team": "Orlando City SC",
+          "value": 2.1466666666666665
+        },
+        {
+          "rank": 29,
+          "team": "Austin FC",
+          "value": 2.2622222222222224
+        },
+        {
+          "rank": 30,
+          "team": "Sporting Kansas City",
+          "value": 2.72625
+        }
+      ],
+      "austinRank": 29,
+      "austinValue": 2.2622222222222224,
+      "leagueMean": 1.430935185185185
+    },
+    {
+      "metric": "xgDiffPerMatch",
+      "description": "xG differential per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Vancouver Whitecaps FC",
+          "value": 2.2112499999999997
+        },
+        {
+          "rank": 2,
+          "team": "San Jose Earthquakes",
+          "value": 1.4955555555555557
+        },
+        {
+          "rank": 3,
+          "team": "Nashville SC",
+          "value": 0.7187500000000001
+        },
+        {
+          "rank": 4,
+          "team": "Real Salt Lake",
+          "value": 0.5800000000000001
+        },
+        {
+          "rank": 5,
+          "team": "Chicago Fire FC",
+          "value": 0.4037499999999998
+        },
+        {
+          "rank": 6,
+          "team": "Colorado Rapids",
+          "value": 0.36777777777777776
+        },
+        {
+          "rank": 7,
+          "team": "LA Galaxy",
+          "value": 0.35666666666666663
+        },
+        {
+          "rank": 8,
+          "team": "Los Angeles FC",
+          "value": 0.35000000000000003
+        },
+        {
+          "rank": 9,
+          "team": "FC Dallas",
+          "value": 0.3433333333333334
+        },
+        {
+          "rank": 10,
+          "team": "New York City FC",
+          "value": 0.26333333333333336
+        },
+        {
+          "rank": 11,
+          "team": "FC Cincinnati",
+          "value": 0.22666666666666668
+        },
+        {
+          "rank": 12,
+          "team": "Charlotte FC",
+          "value": 0.17444444444444449
+        },
+        {
+          "rank": 13,
+          "team": "Inter Miami CF",
+          "value": 0.16333333333333336
+        },
+        {
+          "rank": 14,
+          "team": "Columbus Crew",
+          "value": 0.12555555555555553
+        },
+        {
+          "rank": 15,
+          "team": "Seattle Sounders FC",
+          "value": 0.054285714285714305
+        },
+        {
+          "rank": 16,
+          "team": "D.C. United",
+          "value": -0.016666666666666656
+        },
+        {
+          "rank": 17,
+          "team": "Toronto FC",
+          "value": -0.024444444444444505
+        },
+        {
+          "rank": 18,
+          "team": "St. Louis City SC",
+          "value": -0.08124999999999995
+        },
+        {
+          "rank": 19,
+          "team": "Minnesota United FC",
+          "value": -0.19666666666666663
+        },
+        {
+          "rank": 20,
+          "team": "Houston Dynamo FC",
+          "value": -0.22999999999999998
+        },
+        {
+          "rank": 21,
+          "team": "San Diego FC",
+          "value": -0.23222222222222216
+        },
+        {
+          "rank": 22,
+          "team": "Atlanta United FC",
+          "value": -0.25888888888888884
+        },
+        {
+          "rank": 23,
+          "team": "Philadelphia Union",
+          "value": -0.33888888888888896
+        },
+        {
+          "rank": 24,
+          "team": "CF Montréal",
+          "value": -0.3587500000000002
+        },
+        {
+          "rank": 25,
+          "team": "New England Revolution",
+          "value": -0.41375000000000006
+        },
+        {
+          "rank": 26,
+          "team": "New York Red Bulls",
+          "value": -0.4933333333333333
+        },
+        {
+          "rank": 27,
+          "team": "Portland Timbers FC",
+          "value": -0.855
+        },
+        {
+          "rank": 28,
+          "team": "Orlando City SC",
+          "value": -1.041111111111111
+        },
+        {
+          "rank": 29,
+          "team": "Austin FC",
+          "value": -1.2222222222222223
+        },
+        {
+          "rank": 30,
+          "team": "Sporting Kansas City",
+          "value": -2.07
+        }
+      ],
+      "austinRank": 29,
+      "austinValue": -1.2222222222222223,
+      "leagueMean": 0.000050264550264496795
+    },
+    {
+      "metric": "goalsForPerMatch",
+      "description": "Goals per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Vancouver Whitecaps FC",
+          "value": 2.75
+        },
+        {
+          "rank": 2,
+          "team": "San Jose Earthquakes",
+          "value": 2.4444444444444446
+        },
+        {
+          "rank": 3,
+          "team": "Colorado Rapids",
+          "value": 2.3333333333333335
+        },
+        {
+          "rank": 4,
+          "team": "Nashville SC",
+          "value": 2.125
+        },
+        {
+          "rank": 5,
+          "team": "New York City FC",
+          "value": 2.111111111111111
+        },
+        {
+          "rank": 6,
+          "team": "Real Salt Lake",
+          "value": 2
+        },
+        {
+          "rank": 7,
+          "team": "Inter Miami CF",
+          "value": 2
+        },
+        {
+          "rank": 8,
+          "team": "New England Revolution",
+          "value": 2
+        },
+        {
+          "rank": 9,
+          "team": "FC Dallas",
+          "value": 1.8888888888888888
+        },
+        {
+          "rank": 10,
+          "team": "FC Cincinnati",
+          "value": 1.8888888888888888
+        },
+        {
+          "rank": 11,
+          "team": "Los Angeles FC",
+          "value": 1.7777777777777777
+        },
+        {
+          "rank": 12,
+          "team": "Charlotte FC",
+          "value": 1.7777777777777777
+        },
+        {
+          "rank": 13,
+          "team": "Toronto FC",
+          "value": 1.7777777777777777
+        },
+        {
+          "rank": 14,
+          "team": "San Diego FC",
+          "value": 1.7777777777777777
+        },
+        {
+          "rank": 15,
+          "team": "New York Red Bulls",
+          "value": 1.7777777777777777
+        },
+        {
+          "rank": 16,
+          "team": "Chicago Fire FC",
+          "value": 1.5
+        },
+        {
+          "rank": 17,
+          "team": "Houston Dynamo FC",
+          "value": 1.5
+        },
+        {
+          "rank": 18,
+          "team": "CF Montréal",
+          "value": 1.5
+        },
+        {
+          "rank": 19,
+          "team": "LA Galaxy",
+          "value": 1.4444444444444444
+        },
+        {
+          "rank": 20,
+          "team": "Seattle Sounders FC",
+          "value": 1.4285714285714286
+        },
+        {
+          "rank": 21,
+          "team": "Portland Timbers FC",
+          "value": 1.375
+        },
+        {
+          "rank": 22,
+          "team": "Columbus Crew",
+          "value": 1.3333333333333333
+        },
+        {
+          "rank": 23,
+          "team": "Austin FC",
+          "value": 1.3333333333333333
+        },
+        {
+          "rank": 24,
+          "team": "Minnesota United FC",
+          "value": 1.2222222222222223
+        },
+        {
+          "rank": 25,
+          "team": "Orlando City SC",
+          "value": 1.1111111111111112
+        },
+        {
+          "rank": 26,
+          "team": "Philadelphia Union",
+          "value": 1
+        },
+        {
+          "rank": 27,
+          "team": "D.C. United",
+          "value": 0.8888888888888888
+        },
+        {
+          "rank": 28,
+          "team": "St. Louis City SC",
+          "value": 0.875
+        },
+        {
+          "rank": 29,
+          "team": "Sporting Kansas City",
+          "value": 0.875
+        },
+        {
+          "rank": 30,
+          "team": "Atlanta United FC",
+          "value": 0.7777777777777778
+        }
+      ],
+      "austinRank": 23,
+      "austinValue": 1.3333333333333333,
+      "leagueMean": 1.61984126984127
+    },
+    {
+      "metric": "goalsAgainstPerMatch",
+      "description": "Goals against per match",
+      "direction": "lower-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Seattle Sounders FC",
+          "value": 0.42857142857142855
+        },
+        {
+          "rank": 2,
+          "team": "San Jose Earthquakes",
+          "value": 0.4444444444444444
+        },
+        {
+          "rank": 3,
+          "team": "Vancouver Whitecaps FC",
+          "value": 0.5
+        },
+        {
+          "rank": 4,
+          "team": "Nashville SC",
+          "value": 0.5
+        },
+        {
+          "rank": 5,
+          "team": "Los Angeles FC",
+          "value": 0.6666666666666666
+        },
+        {
+          "rank": 6,
+          "team": "Chicago Fire FC",
+          "value": 1
+        },
+        {
+          "rank": 7,
+          "team": "New England Revolution",
+          "value": 1.375
+        },
+        {
+          "rank": 8,
+          "team": "FC Dallas",
+          "value": 1.4444444444444444
+        },
+        {
+          "rank": 9,
+          "team": "Columbus Crew",
+          "value": 1.4444444444444444
+        },
+        {
+          "rank": 10,
+          "team": "D.C. United",
+          "value": 1.4444444444444444
+        },
+        {
+          "rank": 11,
+          "team": "Minnesota United FC",
+          "value": 1.4444444444444444
+        },
+        {
+          "rank": 12,
+          "team": "Real Salt Lake",
+          "value": 1.5
+        },
+        {
+          "rank": 13,
+          "team": "Charlotte FC",
+          "value": 1.5555555555555556
+        },
+        {
+          "rank": 14,
+          "team": "Inter Miami CF",
+          "value": 1.5555555555555556
+        },
+        {
+          "rank": 15,
+          "team": "St. Louis City SC",
+          "value": 1.625
+        },
+        {
+          "rank": 16,
+          "team": "Colorado Rapids",
+          "value": 1.6666666666666667
+        },
+        {
+          "rank": 17,
+          "team": "LA Galaxy",
+          "value": 1.6666666666666667
+        },
+        {
+          "rank": 18,
+          "team": "New York City FC",
+          "value": 1.6666666666666667
+        },
+        {
+          "rank": 19,
+          "team": "San Diego FC",
+          "value": 1.6666666666666667
+        },
+        {
+          "rank": 20,
+          "team": "Philadelphia Union",
+          "value": 1.6666666666666667
+        },
+        {
+          "rank": 21,
+          "team": "Atlanta United FC",
+          "value": 1.7777777777777777
+        },
+        {
+          "rank": 22,
+          "team": "Toronto FC",
+          "value": 1.8888888888888888
+        },
+        {
+          "rank": 23,
+          "team": "Houston Dynamo FC",
+          "value": 2
+        },
+        {
+          "rank": 24,
+          "team": "Austin FC",
+          "value": 2.111111111111111
+        },
+        {
+          "rank": 25,
+          "team": "Portland Timbers FC",
+          "value": 2.25
+        },
+        {
+          "rank": 26,
+          "team": "CF Montréal",
+          "value": 2.5
+        },
+        {
+          "rank": 27,
+          "team": "Sporting Kansas City",
+          "value": 2.5
+        },
+        {
+          "rank": 28,
+          "team": "FC Cincinnati",
+          "value": 2.5555555555555554
+        },
+        {
+          "rank": 29,
+          "team": "New York Red Bulls",
+          "value": 2.5555555555555554
+        },
+        {
+          "rank": 30,
+          "team": "Orlando City SC",
+          "value": 2.888888888888889
+        }
+      ],
+      "austinRank": 24,
+      "austinValue": 2.111111111111111,
+      "leagueMean": 1.609656084656085
+    },
+    {
+      "metric": "passesIntoFinalThirdPerMatch",
+      "description": "Passes into final 1/3 per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "New York Red Bulls",
+          "value": 47.666666666666664
+        },
+        {
+          "rank": 2,
+          "team": "San Diego FC",
+          "value": 42.77777777777778
+        },
+        {
+          "rank": 3,
+          "team": "Vancouver Whitecaps FC",
+          "value": 42.375
+        },
+        {
+          "rank": 4,
+          "team": "Columbus Crew",
+          "value": 41.44444444444444
+        },
+        {
+          "rank": 5,
+          "team": "Philadelphia Union",
+          "value": 40.888888888888886
+        },
+        {
+          "rank": 6,
+          "team": "Charlotte FC",
+          "value": 39
+        },
+        {
+          "rank": 7,
+          "team": "LA Galaxy",
+          "value": 36.888888888888886
+        },
+        {
+          "rank": 8,
+          "team": "Los Angeles FC",
+          "value": 36.888888888888886
+        },
+        {
+          "rank": 9,
+          "team": "Real Salt Lake",
+          "value": 36.5
+        },
+        {
+          "rank": 10,
+          "team": "Inter Miami CF",
+          "value": 36.333333333333336
+        },
+        {
+          "rank": 11,
+          "team": "New York City FC",
+          "value": 36.111111111111114
+        },
+        {
+          "rank": 12,
+          "team": "St. Louis City SC",
+          "value": 35.875
+        },
+        {
+          "rank": 13,
+          "team": "Nashville SC",
+          "value": 35.375
+        },
+        {
+          "rank": 14,
+          "team": "Portland Timbers FC",
+          "value": 34.75
+        },
+        {
+          "rank": 15,
+          "team": "Atlanta United FC",
+          "value": 34.22222222222222
+        },
+        {
+          "rank": 16,
+          "team": "Seattle Sounders FC",
+          "value": 33.714285714285715
+        },
+        {
+          "rank": 17,
+          "team": "San Jose Earthquakes",
+          "value": 33.44444444444444
+        },
+        {
+          "rank": 18,
+          "team": "FC Cincinnati",
+          "value": 32.888888888888886
+        },
+        {
+          "rank": 19,
+          "team": "FC Dallas",
+          "value": 32.55555555555556
+        },
+        {
+          "rank": 20,
+          "team": "Toronto FC",
+          "value": 32
+        },
+        {
+          "rank": 21,
+          "team": "Colorado Rapids",
+          "value": 31.22222222222222
+        },
+        {
+          "rank": 22,
+          "team": "Orlando City SC",
+          "value": 30.77777777777778
+        },
+        {
+          "rank": 23,
+          "team": "CF Montréal",
+          "value": 28.875
+        },
+        {
+          "rank": 24,
+          "team": "New England Revolution",
+          "value": 28
+        },
+        {
+          "rank": 25,
+          "team": "Sporting Kansas City",
+          "value": 27.5
+        },
+        {
+          "rank": 26,
+          "team": "Chicago Fire FC",
+          "value": 27.375
+        },
+        {
+          "rank": 27,
+          "team": "Austin FC",
+          "value": 26.666666666666668
+        },
+        {
+          "rank": 28,
+          "team": "Houston Dynamo FC",
+          "value": 26.625
+        },
+        {
+          "rank": 29,
+          "team": "D.C. United",
+          "value": 26.333333333333332
+        },
+        {
+          "rank": 30,
+          "team": "Minnesota United FC",
+          "value": 25.11111111111111
+        }
+      ],
+      "austinRank": 27,
+      "austinValue": 26.666666666666668,
+      "leagueMean": 34.006216931216926
+    },
+    {
+      "metric": "passesInFinalThirdPerMatch",
+      "description": "Passes in final 1/3 per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Columbus Crew",
+          "value": 117.55555555555556
+        },
+        {
+          "rank": 2,
+          "team": "New York Red Bulls",
+          "value": 113.77777777777777
+        },
+        {
+          "rank": 3,
+          "team": "San Diego FC",
+          "value": 98.88888888888889
+        },
+        {
+          "rank": 4,
+          "team": "Vancouver Whitecaps FC",
+          "value": 97.125
+        },
+        {
+          "rank": 5,
+          "team": "St. Louis City SC",
+          "value": 95.875
+        },
+        {
+          "rank": 6,
+          "team": "Charlotte FC",
+          "value": 94
+        },
+        {
+          "rank": 7,
+          "team": "New York City FC",
+          "value": 92.11111111111111
+        },
+        {
+          "rank": 8,
+          "team": "LA Galaxy",
+          "value": 91.66666666666667
+        },
+        {
+          "rank": 9,
+          "team": "Inter Miami CF",
+          "value": 89.33333333333333
+        },
+        {
+          "rank": 10,
+          "team": "Los Angeles FC",
+          "value": 86.33333333333333
+        },
+        {
+          "rank": 11,
+          "team": "Seattle Sounders FC",
+          "value": 85.28571428571429
+        },
+        {
+          "rank": 12,
+          "team": "Atlanta United FC",
+          "value": 83.44444444444444
+        },
+        {
+          "rank": 13,
+          "team": "Philadelphia Union",
+          "value": 78.33333333333333
+        },
+        {
+          "rank": 14,
+          "team": "FC Dallas",
+          "value": 78
+        },
+        {
+          "rank": 15,
+          "team": "San Jose Earthquakes",
+          "value": 77.44444444444444
+        },
+        {
+          "rank": 16,
+          "team": "Nashville SC",
+          "value": 76.375
+        },
+        {
+          "rank": 17,
+          "team": "Portland Timbers FC",
+          "value": 76.125
+        },
+        {
+          "rank": 18,
+          "team": "Real Salt Lake",
+          "value": 75.25
+        },
+        {
+          "rank": 19,
+          "team": "New England Revolution",
+          "value": 73
+        },
+        {
+          "rank": 20,
+          "team": "Toronto FC",
+          "value": 72.33333333333333
+        },
+        {
+          "rank": 21,
+          "team": "FC Cincinnati",
+          "value": 66.77777777777777
+        },
+        {
+          "rank": 22,
+          "team": "CF Montréal",
+          "value": 66.125
+        },
+        {
+          "rank": 23,
+          "team": "Chicago Fire FC",
+          "value": 65.5
+        },
+        {
+          "rank": 24,
+          "team": "Colorado Rapids",
+          "value": 65.44444444444444
+        },
+        {
+          "rank": 25,
+          "team": "Houston Dynamo FC",
+          "value": 64.875
+        },
+        {
+          "rank": 26,
+          "team": "Minnesota United FC",
+          "value": 63.77777777777778
+        },
+        {
+          "rank": 27,
+          "team": "Sporting Kansas City",
+          "value": 62.625
+        },
+        {
+          "rank": 28,
+          "team": "Austin FC",
+          "value": 57.333333333333336
+        },
+        {
+          "rank": 29,
+          "team": "D.C. United",
+          "value": 56.666666666666664
+        },
+        {
+          "rank": 30,
+          "team": "Orlando City SC",
+          "value": 55.77777777777778
+        }
+      ],
+      "austinRank": 28,
+      "austinValue": 57.333333333333336,
+      "leagueMean": 79.23869047619046
+    },
+    {
+      "metric": "passesIntoBoxPerMatch",
+      "description": "Passes into opp. box per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Philadelphia Union",
+          "value": 14.333333333333334
+        },
+        {
+          "rank": 2,
+          "team": "FC Cincinnati",
+          "value": 13.88888888888889
+        },
+        {
+          "rank": 3,
+          "team": "Vancouver Whitecaps FC",
+          "value": 13.75
+        },
+        {
+          "rank": 4,
+          "team": "San Jose Earthquakes",
+          "value": 13.333333333333334
+        },
+        {
+          "rank": 5,
+          "team": "San Diego FC",
+          "value": 13.333333333333334
+        },
+        {
+          "rank": 6,
+          "team": "Toronto FC",
+          "value": 13.222222222222221
+        },
+        {
+          "rank": 7,
+          "team": "Charlotte FC",
+          "value": 13.11111111111111
+        },
+        {
+          "rank": 8,
+          "team": "Columbus Crew",
+          "value": 12.555555555555555
+        },
+        {
+          "rank": 9,
+          "team": "Inter Miami CF",
+          "value": 12.444444444444445
+        },
+        {
+          "rank": 10,
+          "team": "New York Red Bulls",
+          "value": 12.444444444444445
+        },
+        {
+          "rank": 11,
+          "team": "Real Salt Lake",
+          "value": 12.25
+        },
+        {
+          "rank": 12,
+          "team": "New York City FC",
+          "value": 12.222222222222221
+        },
+        {
+          "rank": 13,
+          "team": "LA Galaxy",
+          "value": 12
+        },
+        {
+          "rank": 14,
+          "team": "FC Dallas",
+          "value": 11.666666666666666
+        },
+        {
+          "rank": 15,
+          "team": "St. Louis City SC",
+          "value": 11.375
+        },
+        {
+          "rank": 16,
+          "team": "Minnesota United FC",
+          "value": 11
+        },
+        {
+          "rank": 17,
+          "team": "Houston Dynamo FC",
+          "value": 10.125
+        },
+        {
+          "rank": 18,
+          "team": "D.C. United",
+          "value": 10
+        },
+        {
+          "rank": 19,
+          "team": "Los Angeles FC",
+          "value": 9.777777777777779
+        },
+        {
+          "rank": 20,
+          "team": "Seattle Sounders FC",
+          "value": 9.571428571428571
+        },
+        {
+          "rank": 21,
+          "team": "Nashville SC",
+          "value": 9.5
+        },
+        {
+          "rank": 22,
+          "team": "CF Montréal",
+          "value": 9.5
+        },
+        {
+          "rank": 23,
+          "team": "Atlanta United FC",
+          "value": 9.444444444444445
+        },
+        {
+          "rank": 24,
+          "team": "Chicago Fire FC",
+          "value": 9.25
+        },
+        {
+          "rank": 25,
+          "team": "Orlando City SC",
+          "value": 9.222222222222221
+        },
+        {
+          "rank": 26,
+          "team": "Austin FC",
+          "value": 8.555555555555555
+        },
+        {
+          "rank": 27,
+          "team": "Portland Timbers FC",
+          "value": 8.125
+        },
+        {
+          "rank": 28,
+          "team": "Colorado Rapids",
+          "value": 8
+        },
+        {
+          "rank": 29,
+          "team": "New England Revolution",
+          "value": 7.375
+        },
+        {
+          "rank": 30,
+          "team": "Sporting Kansas City",
+          "value": 7.375
+        }
+      ],
+      "austinRank": 26,
+      "austinValue": 8.555555555555555,
+      "leagueMean": 10.958399470899472
+    },
+    {
+      "metric": "interceptionsPerMatch",
+      "description": "Interceptions per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "D.C. United",
+          "value": 13.11111111111111
+        },
+        {
+          "rank": 2,
+          "team": "Philadelphia Union",
+          "value": 11.666666666666666
+        },
+        {
+          "rank": 3,
+          "team": "CF Montréal",
+          "value": 11.5
+        },
+        {
+          "rank": 4,
+          "team": "Portland Timbers FC",
+          "value": 10.625
+        },
+        {
+          "rank": 5,
+          "team": "St. Louis City SC",
+          "value": 10.375
+        },
+        {
+          "rank": 6,
+          "team": "Colorado Rapids",
+          "value": 10.333333333333334
+        },
+        {
+          "rank": 7,
+          "team": "FC Dallas",
+          "value": 9.777777777777779
+        },
+        {
+          "rank": 8,
+          "team": "Atlanta United FC",
+          "value": 9.666666666666666
+        },
+        {
+          "rank": 9,
+          "team": "Houston Dynamo FC",
+          "value": 9.5
+        },
+        {
+          "rank": 10,
+          "team": "New England Revolution",
+          "value": 9.5
+        },
+        {
+          "rank": 11,
+          "team": "Toronto FC",
+          "value": 9.444444444444445
+        },
+        {
+          "rank": 12,
+          "team": "Minnesota United FC",
+          "value": 9.333333333333334
+        },
+        {
+          "rank": 13,
+          "team": "Seattle Sounders FC",
+          "value": 9.142857142857142
+        },
+        {
+          "rank": 14,
+          "team": "FC Cincinnati",
+          "value": 9.11111111111111
+        },
+        {
+          "rank": 15,
+          "team": "Columbus Crew",
+          "value": 9.11111111111111
+        },
+        {
+          "rank": 16,
+          "team": "Sporting Kansas City",
+          "value": 8.875
+        },
+        {
+          "rank": 17,
+          "team": "LA Galaxy",
+          "value": 8.777777777777779
+        },
+        {
+          "rank": 18,
+          "team": "San Diego FC",
+          "value": 8.666666666666666
+        },
+        {
+          "rank": 19,
+          "team": "Inter Miami CF",
+          "value": 8.444444444444445
+        },
+        {
+          "rank": 20,
+          "team": "Chicago Fire FC",
+          "value": 8.25
+        },
+        {
+          "rank": 21,
+          "team": "Los Angeles FC",
+          "value": 8.222222222222221
+        },
+        {
+          "rank": 22,
+          "team": "New York Red Bulls",
+          "value": 8.11111111111111
+        },
+        {
+          "rank": 23,
+          "team": "Real Salt Lake",
+          "value": 8
+        },
+        {
+          "rank": 24,
+          "team": "New York City FC",
+          "value": 8
+        },
+        {
+          "rank": 25,
+          "team": "Austin FC",
+          "value": 7.888888888888889
+        },
+        {
+          "rank": 26,
+          "team": "Orlando City SC",
+          "value": 7.666666666666667
+        },
+        {
+          "rank": 27,
+          "team": "Charlotte FC",
+          "value": 7.111111111111111
+        },
+        {
+          "rank": 28,
+          "team": "San Jose Earthquakes",
+          "value": 7
+        },
+        {
+          "rank": 29,
+          "team": "Vancouver Whitecaps FC",
+          "value": 6.75
+        },
+        {
+          "rank": 30,
+          "team": "Nashville SC",
+          "value": 6.75
+        }
+      ],
+      "austinRank": 25,
+      "austinValue": 7.888888888888889,
+      "leagueMean": 9.023743386243385
+    },
+    {
+      "metric": "challengesPerMatch",
+      "description": "Challenges per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "New York Red Bulls",
+          "value": 8.555555555555555
+        },
+        {
+          "rank": 2,
+          "team": "Philadelphia Union",
+          "value": 7.555555555555555
+        },
+        {
+          "rank": 3,
+          "team": "Houston Dynamo FC",
+          "value": 7.5
+        },
+        {
+          "rank": 4,
+          "team": "Los Angeles FC",
+          "value": 7.222222222222222
+        },
+        {
+          "rank": 5,
+          "team": "FC Cincinnati",
+          "value": 7.222222222222222
+        },
+        {
+          "rank": 6,
+          "team": "Orlando City SC",
+          "value": 7
+        },
+        {
+          "rank": 7,
+          "team": "New York City FC",
+          "value": 6.888888888888889
+        },
+        {
+          "rank": 8,
+          "team": "D.C. United",
+          "value": 6.666666666666667
+        },
+        {
+          "rank": 9,
+          "team": "LA Galaxy",
+          "value": 6.444444444444445
+        },
+        {
+          "rank": 10,
+          "team": "FC Dallas",
+          "value": 6.444444444444445
+        },
+        {
+          "rank": 11,
+          "team": "Minnesota United FC",
+          "value": 6.444444444444445
+        },
+        {
+          "rank": 12,
+          "team": "Portland Timbers FC",
+          "value": 6.375
+        },
+        {
+          "rank": 13,
+          "team": "New England Revolution",
+          "value": 6.125
+        },
+        {
+          "rank": 14,
+          "team": "Vancouver Whitecaps FC",
+          "value": 6
+        },
+        {
+          "rank": 15,
+          "team": "Austin FC",
+          "value": 6
+        },
+        {
+          "rank": 16,
+          "team": "Inter Miami CF",
+          "value": 5.888888888888889
+        },
+        {
+          "rank": 17,
+          "team": "Real Salt Lake",
+          "value": 5.875
+        },
+        {
+          "rank": 18,
+          "team": "Sporting Kansas City",
+          "value": 5.875
+        },
+        {
+          "rank": 19,
+          "team": "Seattle Sounders FC",
+          "value": 5.857142857142857
+        },
+        {
+          "rank": 20,
+          "team": "Toronto FC",
+          "value": 5.666666666666667
+        },
+        {
+          "rank": 21,
+          "team": "San Diego FC",
+          "value": 5.666666666666667
+        },
+        {
+          "rank": 22,
+          "team": "Colorado Rapids",
+          "value": 5.444444444444445
+        },
+        {
+          "rank": 23,
+          "team": "Chicago Fire FC",
+          "value": 5.375
+        },
+        {
+          "rank": 24,
+          "team": "Nashville SC",
+          "value": 5
+        },
+        {
+          "rank": 25,
+          "team": "San Jose Earthquakes",
+          "value": 4.777777777777778
+        },
+        {
+          "rank": 26,
+          "team": "St. Louis City SC",
+          "value": 4.75
+        },
+        {
+          "rank": 27,
+          "team": "Charlotte FC",
+          "value": 4.666666666666667
+        },
+        {
+          "rank": 28,
+          "team": "Atlanta United FC",
+          "value": 4.555555555555555
+        },
+        {
+          "rank": 29,
+          "team": "Columbus Crew",
+          "value": 4.222222222222222
+        },
+        {
+          "rank": 30,
+          "team": "CF Montréal",
+          "value": 3.375
+        }
+      ],
+      "austinRank": 15,
+      "austinValue": 6,
+      "leagueMean": 5.981349206349206
+    },
+    {
+      "metric": "clearancesPerMatch",
+      "description": "Clearances per match",
+      "direction": "lower-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "San Diego FC",
+          "value": 12.777777777777779
+        },
+        {
+          "rank": 2,
+          "team": "Vancouver Whitecaps FC",
+          "value": 15.5
+        },
+        {
+          "rank": 3,
+          "team": "Inter Miami CF",
+          "value": 15.88888888888889
+        },
+        {
+          "rank": 4,
+          "team": "Columbus Crew",
+          "value": 19.88888888888889
+        },
+        {
+          "rank": 5,
+          "team": "New York Red Bulls",
+          "value": 20.444444444444443
+        },
+        {
+          "rank": 6,
+          "team": "Colorado Rapids",
+          "value": 20.555555555555557
+        },
+        {
+          "rank": 7,
+          "team": "New York City FC",
+          "value": 20.88888888888889
+        },
+        {
+          "rank": 8,
+          "team": "Los Angeles FC",
+          "value": 21.555555555555557
+        },
+        {
+          "rank": 9,
+          "team": "Philadelphia Union",
+          "value": 21.555555555555557
+        },
+        {
+          "rank": 10,
+          "team": "Nashville SC",
+          "value": 21.75
+        },
+        {
+          "rank": 11,
+          "team": "St. Louis City SC",
+          "value": 21.75
+        },
+        {
+          "rank": 12,
+          "team": "Atlanta United FC",
+          "value": 22.333333333333332
+        },
+        {
+          "rank": 13,
+          "team": "LA Galaxy",
+          "value": 23.22222222222222
+        },
+        {
+          "rank": 14,
+          "team": "San Jose Earthquakes",
+          "value": 23.444444444444443
+        },
+        {
+          "rank": 15,
+          "team": "Charlotte FC",
+          "value": 23.77777777777778
+        },
+        {
+          "rank": 16,
+          "team": "Toronto FC",
+          "value": 23.77777777777778
+        },
+        {
+          "rank": 17,
+          "team": "CF Montréal",
+          "value": 24.25
+        },
+        {
+          "rank": 18,
+          "team": "Orlando City SC",
+          "value": 24.88888888888889
+        },
+        {
+          "rank": 19,
+          "team": "FC Cincinnati",
+          "value": 25.333333333333332
+        },
+        {
+          "rank": 20,
+          "team": "Austin FC",
+          "value": 25.555555555555557
+        },
+        {
+          "rank": 21,
+          "team": "Houston Dynamo FC",
+          "value": 26.625
+        },
+        {
+          "rank": 22,
+          "team": "FC Dallas",
+          "value": 27.88888888888889
+        },
+        {
+          "rank": 23,
+          "team": "Portland Timbers FC",
+          "value": 28.375
+        },
+        {
+          "rank": 24,
+          "team": "Real Salt Lake",
+          "value": 28.5
+        },
+        {
+          "rank": 25,
+          "team": "D.C. United",
+          "value": 28.555555555555557
+        },
+        {
+          "rank": 26,
+          "team": "Chicago Fire FC",
+          "value": 28.875
+        },
+        {
+          "rank": 27,
+          "team": "Sporting Kansas City",
+          "value": 29.125
+        },
+        {
+          "rank": 28,
+          "team": "Seattle Sounders FC",
+          "value": 30
+        },
+        {
+          "rank": 29,
+          "team": "Minnesota United FC",
+          "value": 31.333333333333332
+        },
+        {
+          "rank": 30,
+          "team": "New England Revolution",
+          "value": 32.375
+        }
+      ],
+      "austinRank": 20,
+      "austinValue": 25.555555555555557,
+      "leagueMean": 24.026388888888892
+    },
+    {
+      "metric": "recoveriesPerMatch",
+      "description": "Recoveries per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Philadelphia Union",
+          "value": 47.333333333333336
+        },
+        {
+          "rank": 2,
+          "team": "New York City FC",
+          "value": 46.44444444444444
+        },
+        {
+          "rank": 3,
+          "team": "D.C. United",
+          "value": 45.55555555555556
+        },
+        {
+          "rank": 4,
+          "team": "New York Red Bulls",
+          "value": 45.55555555555556
+        },
+        {
+          "rank": 5,
+          "team": "Minnesota United FC",
+          "value": 45.333333333333336
+        },
+        {
+          "rank": 6,
+          "team": "FC Cincinnati",
+          "value": 45
+        },
+        {
+          "rank": 7,
+          "team": "Columbus Crew",
+          "value": 45
+        },
+        {
+          "rank": 8,
+          "team": "Vancouver Whitecaps FC",
+          "value": 44.75
+        },
+        {
+          "rank": 9,
+          "team": "FC Dallas",
+          "value": 44.111111111111114
+        },
+        {
+          "rank": 10,
+          "team": "Real Salt Lake",
+          "value": 43.5
+        },
+        {
+          "rank": 11,
+          "team": "San Diego FC",
+          "value": 43.44444444444444
+        },
+        {
+          "rank": 12,
+          "team": "San Jose Earthquakes",
+          "value": 43.22222222222222
+        },
+        {
+          "rank": 13,
+          "team": "Seattle Sounders FC",
+          "value": 43.142857142857146
+        },
+        {
+          "rank": 14,
+          "team": "Portland Timbers FC",
+          "value": 43.125
+        },
+        {
+          "rank": 15,
+          "team": "Toronto FC",
+          "value": 43
+        },
+        {
+          "rank": 16,
+          "team": "Chicago Fire FC",
+          "value": 42.125
+        },
+        {
+          "rank": 17,
+          "team": "Inter Miami CF",
+          "value": 41.888888888888886
+        },
+        {
+          "rank": 18,
+          "team": "Sporting Kansas City",
+          "value": 41.75
+        },
+        {
+          "rank": 19,
+          "team": "St. Louis City SC",
+          "value": 41.625
+        },
+        {
+          "rank": 20,
+          "team": "CF Montréal",
+          "value": 40.75
+        },
+        {
+          "rank": 21,
+          "team": "Los Angeles FC",
+          "value": 40.44444444444444
+        },
+        {
+          "rank": 22,
+          "team": "Atlanta United FC",
+          "value": 39.666666666666664
+        },
+        {
+          "rank": 23,
+          "team": "New England Revolution",
+          "value": 38.625
+        },
+        {
+          "rank": 24,
+          "team": "Colorado Rapids",
+          "value": 37
+        },
+        {
+          "rank": 25,
+          "team": "LA Galaxy",
+          "value": 36.333333333333336
+        },
+        {
+          "rank": 26,
+          "team": "Orlando City SC",
+          "value": 36.111111111111114
+        },
+        {
+          "rank": 27,
+          "team": "Nashville SC",
+          "value": 35.75
+        },
+        {
+          "rank": 28,
+          "team": "Houston Dynamo FC",
+          "value": 34.875
+        },
+        {
+          "rank": 29,
+          "team": "Charlotte FC",
+          "value": 34.44444444444444
+        },
+        {
+          "rank": 30,
+          "team": "Austin FC",
+          "value": 32
+        }
+      ],
+      "austinRank": 30,
+      "austinValue": 32,
+      "leagueMean": 41.39689153439152
+    },
+    {
+      "metric": "blockedPassesPerMatch",
+      "description": "Blocked passes per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Philadelphia Union",
+          "value": 11
+        },
+        {
+          "rank": 2,
+          "team": "Minnesota United FC",
+          "value": 9.222222222222221
+        },
+        {
+          "rank": 3,
+          "team": "Chicago Fire FC",
+          "value": 8.625
+        },
+        {
+          "rank": 4,
+          "team": "New York City FC",
+          "value": 8.555555555555555
+        },
+        {
+          "rank": 5,
+          "team": "D.C. United",
+          "value": 8.555555555555555
+        },
+        {
+          "rank": 6,
+          "team": "Colorado Rapids",
+          "value": 8.444444444444445
+        },
+        {
+          "rank": 7,
+          "team": "FC Dallas",
+          "value": 8.333333333333334
+        },
+        {
+          "rank": 8,
+          "team": "New York Red Bulls",
+          "value": 8.222222222222221
+        },
+        {
+          "rank": 9,
+          "team": "CF Montréal",
+          "value": 8.125
+        },
+        {
+          "rank": 10,
+          "team": "FC Cincinnati",
+          "value": 7.888888888888889
+        },
+        {
+          "rank": 11,
+          "team": "Houston Dynamo FC",
+          "value": 7.875
+        },
+        {
+          "rank": 12,
+          "team": "Real Salt Lake",
+          "value": 7.75
+        },
+        {
+          "rank": 13,
+          "team": "Vancouver Whitecaps FC",
+          "value": 7.625
+        },
+        {
+          "rank": 14,
+          "team": "St. Louis City SC",
+          "value": 7.25
+        },
+        {
+          "rank": 15,
+          "team": "Inter Miami CF",
+          "value": 7.222222222222222
+        },
+        {
+          "rank": 16,
+          "team": "Sporting Kansas City",
+          "value": 7.125
+        },
+        {
+          "rank": 17,
+          "team": "San Jose Earthquakes",
+          "value": 7.111111111111111
+        },
+        {
+          "rank": 18,
+          "team": "LA Galaxy",
+          "value": 7.111111111111111
+        },
+        {
+          "rank": 19,
+          "team": "Los Angeles FC",
+          "value": 7.111111111111111
+        },
+        {
+          "rank": 20,
+          "team": "Columbus Crew",
+          "value": 7.111111111111111
+        },
+        {
+          "rank": 21,
+          "team": "San Diego FC",
+          "value": 7
+        },
+        {
+          "rank": 22,
+          "team": "Toronto FC",
+          "value": 6.666666666666667
+        },
+        {
+          "rank": 23,
+          "team": "Charlotte FC",
+          "value": 6.444444444444445
+        },
+        {
+          "rank": 24,
+          "team": "New England Revolution",
+          "value": 6.375
+        },
+        {
+          "rank": 25,
+          "team": "Austin FC",
+          "value": 5.888888888888889
+        },
+        {
+          "rank": 26,
+          "team": "Portland Timbers FC",
+          "value": 5.875
+        },
+        {
+          "rank": 27,
+          "team": "Seattle Sounders FC",
+          "value": 5.857142857142857
+        },
+        {
+          "rank": 28,
+          "team": "Orlando City SC",
+          "value": 5.666666666666667
+        },
+        {
+          "rank": 29,
+          "team": "Nashville SC",
+          "value": 5.625
+        },
+        {
+          "rank": 30,
+          "team": "Atlanta United FC",
+          "value": 5.222222222222222
+        }
+      ],
+      "austinRank": 25,
+      "austinValue": 5.888888888888889,
+      "leagueMean": 7.362830687830689
+    },
+    {
+      "metric": "tacklesPerMatch",
+      "description": "Tackles per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "D.C. United",
+          "value": 20.666666666666668
+        },
+        {
+          "rank": 2,
+          "team": "New York City FC",
+          "value": 18.88888888888889
+        },
+        {
+          "rank": 3,
+          "team": "Vancouver Whitecaps FC",
+          "value": 18
+        },
+        {
+          "rank": 4,
+          "team": "Columbus Crew",
+          "value": 17.444444444444443
+        },
+        {
+          "rank": 5,
+          "team": "Sporting Kansas City",
+          "value": 17
+        },
+        {
+          "rank": 6,
+          "team": "Philadelphia Union",
+          "value": 16.88888888888889
+        },
+        {
+          "rank": 7,
+          "team": "Seattle Sounders FC",
+          "value": 16.571428571428573
+        },
+        {
+          "rank": 8,
+          "team": "Los Angeles FC",
+          "value": 16.555555555555557
+        },
+        {
+          "rank": 9,
+          "team": "Toronto FC",
+          "value": 16.444444444444443
+        },
+        {
+          "rank": 10,
+          "team": "FC Cincinnati",
+          "value": 16.333333333333332
+        },
+        {
+          "rank": 11,
+          "team": "Chicago Fire FC",
+          "value": 16.125
+        },
+        {
+          "rank": 12,
+          "team": "Atlanta United FC",
+          "value": 16.11111111111111
+        },
+        {
+          "rank": 13,
+          "team": "Minnesota United FC",
+          "value": 15.777777777777779
+        },
+        {
+          "rank": 14,
+          "team": "CF Montréal",
+          "value": 15.75
+        },
+        {
+          "rank": 15,
+          "team": "Colorado Rapids",
+          "value": 15.222222222222221
+        },
+        {
+          "rank": 16,
+          "team": "Nashville SC",
+          "value": 15.125
+        },
+        {
+          "rank": 17,
+          "team": "St. Louis City SC",
+          "value": 15.125
+        },
+        {
+          "rank": 18,
+          "team": "Portland Timbers FC",
+          "value": 15.125
+        },
+        {
+          "rank": 19,
+          "team": "San Jose Earthquakes",
+          "value": 15
+        },
+        {
+          "rank": 20,
+          "team": "Houston Dynamo FC",
+          "value": 15
+        },
+        {
+          "rank": 21,
+          "team": "LA Galaxy",
+          "value": 14.666666666666666
+        },
+        {
+          "rank": 22,
+          "team": "Real Salt Lake",
+          "value": 14.5
+        },
+        {
+          "rank": 23,
+          "team": "New York Red Bulls",
+          "value": 14.333333333333334
+        },
+        {
+          "rank": 24,
+          "team": "Inter Miami CF",
+          "value": 14.11111111111111
+        },
+        {
+          "rank": 25,
+          "team": "FC Dallas",
+          "value": 13.88888888888889
+        },
+        {
+          "rank": 26,
+          "team": "New England Revolution",
+          "value": 13.875
+        },
+        {
+          "rank": 27,
+          "team": "Orlando City SC",
+          "value": 12.777777777777779
+        },
+        {
+          "rank": 28,
+          "team": "Austin FC",
+          "value": 12.777777777777779
+        },
+        {
+          "rank": 29,
+          "team": "San Diego FC",
+          "value": 12.333333333333334
+        },
+        {
+          "rank": 30,
+          "team": "Charlotte FC",
+          "value": 11
+        }
+      ],
+      "austinRank": 28,
+      "austinValue": 12.777777777777779,
+      "leagueMean": 15.44728835978836
+    },
+    {
+      "metric": "avgFieldTiltPct",
+      "description": "Average field tilt %",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "New York Red Bulls",
+          "value": 76.5
+        },
+        {
+          "rank": 2,
+          "team": "Inter Miami CF",
+          "value": 72.66666666666667
+        },
+        {
+          "rank": 3,
+          "team": "Columbus Crew",
+          "value": 71
+        },
+        {
+          "rank": 4,
+          "team": "Vancouver Whitecaps FC",
+          "value": 70
+        },
+        {
+          "rank": 5,
+          "team": "San Diego FC",
+          "value": 67.66666666666667
+        },
+        {
+          "rank": 6,
+          "team": "Charlotte FC",
+          "value": 64.66666666666667
+        },
+        {
+          "rank": 7,
+          "team": "Philadelphia Union",
+          "value": 60.333333333333336
+        },
+        {
+          "rank": 8,
+          "team": "Atlanta United FC",
+          "value": 59.666666666666664
+        },
+        {
+          "rank": 9,
+          "team": "Toronto FC",
+          "value": 59
+        },
+        {
+          "rank": 10,
+          "team": "Seattle Sounders FC",
+          "value": 57.5
+        },
+        {
+          "rank": 11,
+          "team": "LA Galaxy",
+          "value": 56
+        },
+        {
+          "rank": 12,
+          "team": "FC Cincinnati",
+          "value": 55.5
+        },
+        {
+          "rank": 13,
+          "team": "Chicago Fire FC",
+          "value": 55
+        },
+        {
+          "rank": 14,
+          "team": "Colorado Rapids",
+          "value": 55
+        },
+        {
+          "rank": 15,
+          "team": "Los Angeles FC",
+          "value": 50.5
+        },
+        {
+          "rank": 16,
+          "team": "FC Dallas",
+          "value": 50.5
+        },
+        {
+          "rank": 17,
+          "team": "Nashville SC",
+          "value": 47
+        },
+        {
+          "rank": 18,
+          "team": "D.C. United",
+          "value": 45.333333333333336
+        },
+        {
+          "rank": 19,
+          "team": "San Jose Earthquakes",
+          "value": 44.666666666666664
+        },
+        {
+          "rank": 20,
+          "team": "St. Louis City SC",
+          "value": 44
+        },
+        {
+          "rank": 21,
+          "team": "Orlando City SC",
+          "value": 43.666666666666664
+        },
+        {
+          "rank": 22,
+          "team": "Austin FC",
+          "value": 41.333333333333336
+        },
+        {
+          "rank": 23,
+          "team": "Minnesota United FC",
+          "value": 40.333333333333336
+        },
+        {
+          "rank": 24,
+          "team": "New England Revolution",
+          "value": 39
+        },
+        {
+          "rank": 25,
+          "team": "CF Montréal",
+          "value": 38.5
+        },
+        {
+          "rank": 26,
+          "team": "Sporting Kansas City",
+          "value": 34.333333333333336
+        },
+        {
+          "rank": 27,
+          "team": "Portland Timbers FC",
+          "value": 33.5
+        },
+        {
+          "rank": 28,
+          "team": "Real Salt Lake",
+          "value": 30.333333333333332
+        },
+        {
+          "rank": 29,
+          "team": "New York City FC",
+          "value": 27.333333333333332
+        },
+        {
+          "rank": 30,
+          "team": "Houston Dynamo FC",
+          "value": 21
+        }
+      ],
+      "austinRank": 22,
+      "austinValue": 41.333333333333336,
+      "leagueMean": 50.39444444444443
+    },
+    {
+      "metric": "avgDefActionHeightMeters",
+      "description": "Avg height of defensive actions (m)",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Seattle Sounders FC",
+          "value": 50.31
+        },
+        {
+          "rank": 2,
+          "team": "Philadelphia Union",
+          "value": 46.91
+        },
+        {
+          "rank": 3,
+          "team": "San Diego FC",
+          "value": 45.92333333333334
+        },
+        {
+          "rank": 4,
+          "team": "LA Galaxy",
+          "value": 45.26
+        },
+        {
+          "rank": 5,
+          "team": "New York Red Bulls",
+          "value": 45.11
+        },
+        {
+          "rank": 6,
+          "team": "Vancouver Whitecaps FC",
+          "value": 44.1
+        },
+        {
+          "rank": 7,
+          "team": "Orlando City SC",
+          "value": 43.63
+        },
+        {
+          "rank": 8,
+          "team": "FC Cincinnati",
+          "value": 42.765
+        },
+        {
+          "rank": 9,
+          "team": "Los Angeles FC",
+          "value": 42.425
+        },
+        {
+          "rank": 10,
+          "team": "St. Louis City SC",
+          "value": 42.31
+        },
+        {
+          "rank": 11,
+          "team": "San Jose Earthquakes",
+          "value": 42.276666666666664
+        },
+        {
+          "rank": 12,
+          "team": "CF Montréal",
+          "value": 41.81
+        },
+        {
+          "rank": 13,
+          "team": "Columbus Crew",
+          "value": 41.61
+        },
+        {
+          "rank": 14,
+          "team": "Inter Miami CF",
+          "value": 41.553333333333335
+        },
+        {
+          "rank": 15,
+          "team": "Toronto FC",
+          "value": 39.93
+        },
+        {
+          "rank": 16,
+          "team": "Chicago Fire FC",
+          "value": 39.653333333333336
+        },
+        {
+          "rank": 17,
+          "team": "Charlotte FC",
+          "value": 38.70333333333333
+        },
+        {
+          "rank": 18,
+          "team": "Atlanta United FC",
+          "value": 38.29666666666667
+        },
+        {
+          "rank": 19,
+          "team": "Sporting Kansas City",
+          "value": 38.06333333333333
+        },
+        {
+          "rank": 20,
+          "team": "Portland Timbers FC",
+          "value": 37.644999999999996
+        },
+        {
+          "rank": 21,
+          "team": "Houston Dynamo FC",
+          "value": 37.445
+        },
+        {
+          "rank": 22,
+          "team": "D.C. United",
+          "value": 36.953333333333326
+        },
+        {
+          "rank": 23,
+          "team": "Nashville SC",
+          "value": 36.875
+        },
+        {
+          "rank": 24,
+          "team": "Real Salt Lake",
+          "value": 36.77666666666667
+        },
+        {
+          "rank": 25,
+          "team": "New England Revolution",
+          "value": 36.365
+        },
+        {
+          "rank": 26,
+          "team": "FC Dallas",
+          "value": 36.13
+        },
+        {
+          "rank": 27,
+          "team": "Minnesota United FC",
+          "value": 35.535000000000004
+        },
+        {
+          "rank": 28,
+          "team": "Austin FC",
+          "value": 34.56666666666666
+        },
+        {
+          "rank": 29,
+          "team": "Colorado Rapids",
+          "value": 34.504999999999995
+        },
+        {
+          "rank": 30,
+          "team": "New York City FC",
+          "value": 33.70666666666667
+        }
+      ],
+      "austinRank": 28,
+      "austinValue": 34.56666666666666,
+      "leagueMean": 40.23811111111111
+    },
+    {
+      "metric": "shotsPerMatch",
+      "description": "Shots per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "Charlotte FC",
+          "value": 17
+        },
+        {
+          "rank": 2,
+          "team": "New York Red Bulls",
+          "value": 17
+        },
+        {
+          "rank": 3,
+          "team": "Los Angeles FC",
+          "value": 16.5
+        },
+        {
+          "rank": 4,
+          "team": "Colorado Rapids",
+          "value": 16
+        },
+        {
+          "rank": 5,
+          "team": "Seattle Sounders FC",
+          "value": 15.5
+        },
+        {
+          "rank": 6,
+          "team": "Minnesota United FC",
+          "value": 13.666666666666666
+        },
+        {
+          "rank": 7,
+          "team": "Philadelphia Union",
+          "value": 13.333333333333334
+        },
+        {
+          "rank": 8,
+          "team": "Vancouver Whitecaps FC",
+          "value": 13
+        },
+        {
+          "rank": 9,
+          "team": "Columbus Crew",
+          "value": 12.666666666666666
+        },
+        {
+          "rank": 10,
+          "team": "San Jose Earthquakes",
+          "value": 12
+        },
+        {
+          "rank": 11,
+          "team": "New York City FC",
+          "value": 12
+        },
+        {
+          "rank": 12,
+          "team": "Toronto FC",
+          "value": 12
+        },
+        {
+          "rank": 13,
+          "team": "San Diego FC",
+          "value": 12
+        },
+        {
+          "rank": 14,
+          "team": "Portland Timbers FC",
+          "value": 12
+        },
+        {
+          "rank": 15,
+          "team": "Nashville SC",
+          "value": 11.666666666666666
+        },
+        {
+          "rank": 16,
+          "team": "Real Salt Lake",
+          "value": 11.666666666666666
+        },
+        {
+          "rank": 17,
+          "team": "Inter Miami CF",
+          "value": 11.666666666666666
+        },
+        {
+          "rank": 18,
+          "team": "FC Cincinnati",
+          "value": 11.5
+        },
+        {
+          "rank": 19,
+          "team": "Austin FC",
+          "value": 11.333333333333334
+        },
+        {
+          "rank": 20,
+          "team": "LA Galaxy",
+          "value": 11
+        },
+        {
+          "rank": 21,
+          "team": "Houston Dynamo FC",
+          "value": 11
+        },
+        {
+          "rank": 22,
+          "team": "Orlando City SC",
+          "value": 10.333333333333334
+        },
+        {
+          "rank": 23,
+          "team": "Chicago Fire FC",
+          "value": 10
+        },
+        {
+          "rank": 24,
+          "team": "FC Dallas",
+          "value": 10
+        },
+        {
+          "rank": 25,
+          "team": "D.C. United",
+          "value": 9.666666666666666
+        },
+        {
+          "rank": 26,
+          "team": "Atlanta United FC",
+          "value": 9
+        },
+        {
+          "rank": 27,
+          "team": "St. Louis City SC",
+          "value": 7
+        },
+        {
+          "rank": 28,
+          "team": "Sporting Kansas City",
+          "value": 6.666666666666667
+        },
+        {
+          "rank": 29,
+          "team": "CF Montréal",
+          "value": 5
+        },
+        {
+          "rank": 30,
+          "team": "New England Revolution",
+          "value": 4.5
+        }
+      ],
+      "austinRank": 19,
+      "austinValue": 11.333333333333334,
+      "leagueMean": 11.555555555555555
+    },
+    {
+      "metric": "shotsOnTargetPerMatch",
+      "description": "Shots on target per match",
+      "direction": "higher-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "New York Red Bulls",
+          "value": 12
+        },
+        {
+          "rank": 2,
+          "team": "Charlotte FC",
+          "value": 11.666666666666666
+        },
+        {
+          "rank": 3,
+          "team": "Los Angeles FC",
+          "value": 10.5
+        },
+        {
+          "rank": 4,
+          "team": "Seattle Sounders FC",
+          "value": 10
+        },
+        {
+          "rank": 5,
+          "team": "Colorado Rapids",
+          "value": 9.5
+        },
+        {
+          "rank": 6,
+          "team": "Columbus Crew",
+          "value": 9.333333333333334
+        },
+        {
+          "rank": 7,
+          "team": "LA Galaxy",
+          "value": 9
+        },
+        {
+          "rank": 8,
+          "team": "Inter Miami CF",
+          "value": 8.666666666666666
+        },
+        {
+          "rank": 9,
+          "team": "San Diego FC",
+          "value": 8.666666666666666
+        },
+        {
+          "rank": 10,
+          "team": "Minnesota United FC",
+          "value": 8.333333333333334
+        },
+        {
+          "rank": 11,
+          "team": "Vancouver Whitecaps FC",
+          "value": 8
+        },
+        {
+          "rank": 12,
+          "team": "Nashville SC",
+          "value": 8
+        },
+        {
+          "rank": 13,
+          "team": "Toronto FC",
+          "value": 8
+        },
+        {
+          "rank": 14,
+          "team": "New York City FC",
+          "value": 7.666666666666667
+        },
+        {
+          "rank": 15,
+          "team": "Philadelphia Union",
+          "value": 7.666666666666667
+        },
+        {
+          "rank": 16,
+          "team": "Austin FC",
+          "value": 7.666666666666667
+        },
+        {
+          "rank": 17,
+          "team": "Houston Dynamo FC",
+          "value": 7.5
+        },
+        {
+          "rank": 18,
+          "team": "San Jose Earthquakes",
+          "value": 7.333333333333333
+        },
+        {
+          "rank": 19,
+          "team": "Chicago Fire FC",
+          "value": 7.333333333333333
+        },
+        {
+          "rank": 20,
+          "team": "Orlando City SC",
+          "value": 7.333333333333333
+        },
+        {
+          "rank": 21,
+          "team": "FC Dallas",
+          "value": 7
+        },
+        {
+          "rank": 22,
+          "team": "FC Cincinnati",
+          "value": 7
+        },
+        {
+          "rank": 23,
+          "team": "Real Salt Lake",
+          "value": 6.666666666666667
+        },
+        {
+          "rank": 24,
+          "team": "Portland Timbers FC",
+          "value": 6.5
+        },
+        {
+          "rank": 25,
+          "team": "Atlanta United FC",
+          "value": 6.333333333333333
+        },
+        {
+          "rank": 26,
+          "team": "D.C. United",
+          "value": 4.666666666666667
+        },
+        {
+          "rank": 27,
+          "team": "Sporting Kansas City",
+          "value": 4.666666666666667
+        },
+        {
+          "rank": 28,
+          "team": "CF Montréal",
+          "value": 4.5
+        },
+        {
+          "rank": 29,
+          "team": "St. Louis City SC",
+          "value": 3
+        },
+        {
+          "rank": 30,
+          "team": "New England Revolution",
+          "value": 2.5
+        }
+      ],
+      "austinRank": 16,
+      "austinValue": 7.666666666666667,
+      "leagueMean": 7.566666666666666
+    },
+    {
+      "metric": "shotsAgainstPerMatch",
+      "description": "Shots against per match",
+      "direction": "lower-better",
+      "ranking": [
+        {
+          "rank": 1,
+          "team": "San Diego FC",
+          "value": 5.666666666666667
+        },
+        {
+          "rank": 2,
+          "team": "LA Galaxy",
+          "value": 7
+        },
+        {
+          "rank": 3,
+          "team": "Nashville SC",
+          "value": 8.333333333333334
+        },
+        {
+          "rank": 4,
+          "team": "Chicago Fire FC",
+          "value": 9
+        },
+        {
+          "rank": 5,
+          "team": "FC Dallas",
+          "value": 9
+        },
+        {
+          "rank": 6,
+          "team": "Columbus Crew",
+          "value": 9
+        },
+        {
+          "rank": 7,
+          "team": "San Jose Earthquakes",
+          "value": 9.333333333333334
+        },
+        {
+          "rank": 8,
+          "team": "New York City FC",
+          "value": 9.333333333333334
+        },
+        {
+          "rank": 9,
+          "team": "Charlotte FC",
+          "value": 9.333333333333334
+        },
+        {
+          "rank": 10,
+          "team": "Philadelphia Union",
+          "value": 9.333333333333334
+        },
+        {
+          "rank": 11,
+          "team": "FC Cincinnati",
+          "value": 9.5
+        },
+        {
+          "rank": 12,
+          "team": "Vancouver Whitecaps FC",
+          "value": 10
+        },
+        {
+          "rank": 13,
+          "team": "Seattle Sounders FC",
+          "value": 10.5
+        },
+        {
+          "rank": 14,
+          "team": "Atlanta United FC",
+          "value": 10.666666666666666
+        },
+        {
+          "rank": 15,
+          "team": "New York Red Bulls",
+          "value": 11
+        },
+        {
+          "rank": 16,
+          "team": "Los Angeles FC",
+          "value": 12
+        },
+        {
+          "rank": 17,
+          "team": "Houston Dynamo FC",
+          "value": 12
+        },
+        {
+          "rank": 18,
+          "team": "D.C. United",
+          "value": 12.333333333333334
+        },
+        {
+          "rank": 19,
+          "team": "Minnesota United FC",
+          "value": 12.666666666666666
+        },
+        {
+          "rank": 20,
+          "team": "Toronto FC",
+          "value": 13
+        },
+        {
+          "rank": 21,
+          "team": "New England Revolution",
+          "value": 13
+        },
+        {
+          "rank": 22,
+          "team": "Inter Miami CF",
+          "value": 13.333333333333334
+        },
+        {
+          "rank": 23,
+          "team": "Colorado Rapids",
+          "value": 13.5
+        },
+        {
+          "rank": 24,
+          "team": "CF Montréal",
+          "value": 14
+        },
+        {
+          "rank": 25,
+          "team": "Sporting Kansas City",
+          "value": 14
+        },
+        {
+          "rank": 26,
+          "team": "Austin FC",
+          "value": 14.333333333333334
+        },
+        {
+          "rank": 27,
+          "team": "Real Salt Lake",
+          "value": 15
+        },
+        {
+          "rank": 28,
+          "team": "St. Louis City SC",
+          "value": 16
+        },
+        {
+          "rank": 29,
+          "team": "Orlando City SC",
+          "value": 16.666666666666668
+        },
+        {
+          "rank": 30,
+          "team": "Portland Timbers FC",
+          "value": 20
+        }
+      ],
+      "austinRank": 26,
+      "austinValue": 14.333333333333334,
+      "leagueMean": 11.627777777777778
+    }
+  ]
+}
