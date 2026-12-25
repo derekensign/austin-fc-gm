@@ -1,4 +1,4 @@
-import { austinFCRoster, calculateRosterCapSummary, MLS_2026_RULES } from './austin-fc-roster';
+import { austinFCRoster, AUSTIN_FC_INTL_SLOTS_TOTAL, calculateRosterCapSummary, MLS_2026_RULES } from './austin-fc-roster';
 import { formatSalary } from './austin-fc-roster';
 import {
   MLS_2026_WESTERN_STANDINGS,
@@ -21,6 +21,8 @@ export interface Player {
   budgetChargeFormatted: string;
   /** Salary/cap figures are an estimate, not an MLSPA-published number. Shown with an asterisk. */
   salaryEstimated: boolean;
+  arrives?: string;
+  loanedFrom?: string;
   designation?: 'DP' | 'TAM' | 'U22' | 'GA' | 'HG' | 'Senior' | 'Supplemental';
   stats: {
     goals: number;
@@ -81,6 +83,8 @@ export const roster: Player[] = austinFCRoster.map((p) => ({
   budgetCharge: p.budgetCharge,
   budgetChargeFormatted: formatSalary(p.budgetCharge),
   salaryEstimated: p.salaryEstimated ?? false,
+  arrives: p.arrives,
+  loanedFrom: p.loanedFrom,
   designation: getDisplayDesignation(p),
   stats: {
     // 2025 season stats - to be updated with actual 2026 data
@@ -138,7 +142,7 @@ export const salaryCap = {
   u22Slots: { used: capSummary.u22Count, total: 4 }, // U22 model has 4 slots
   seniorRosterSpots: { used: capSummary.seniorRosterCount, total: MLS_2026_RULES.maxSeniorRoster },
   supplementalSpots: { used: capSummary.supplementalRosterCount, total: MLS_2026_RULES.maxSupplementalRoster },
-  internationalSlots: { used: capSummary.internationalCount, total: MLS_2026_RULES.maxInternationalSlots },
+  internationalSlots: { used: capSummary.internationalCount, total: AUSTIN_FC_INTL_SLOTS_TOTAL },
 };
 
 // Helper functions

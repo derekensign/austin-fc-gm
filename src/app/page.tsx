@@ -9,7 +9,8 @@ import {
   austinFCRoster, 
   calculateRosterCapSummary, 
   formatSalary,
-  MLS_2026_RULES 
+  MLS_2026_RULES,
+  AUSTIN_FC_INTL_SLOTS_TOTAL,
 } from '@/data/austin-fc-roster';
 
 export default function Dashboard() {
@@ -71,7 +72,7 @@ export default function Dashboard() {
         />
         <StatCard
           title="International"
-          value={`${cap.internationalSlotsUsed}/${MLS_2026_RULES.maxInternationalSlots}`}
+          value={`${cap.internationalSlotsUsed}/${AUSTIN_FC_INTL_SLOTS_TOTAL}`}
           subtitle={`${cap.internationalSlotsAvailable} slots available`}
           icon={Globe}
           delay={0.25}

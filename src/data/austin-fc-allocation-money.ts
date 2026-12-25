@@ -154,6 +154,8 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     bukariSaleGAM: 0,               // $0! Sold at LOSS (€5.5M vs €8M acquisition)
     laGalaxyIntlSlot: 240_000,      // +$240K from LA Galaxy international slot trade (Feb 2026)
     rslIntlSlot: 235_000,           // +$235K from Real Salt Lake international slot trade (Jul 1, 2026)
+    charlotteIntlSlot: 155_000,     // +$155K from Charlotte FC international slot trade (Sep 3, 2026)
+    applewhiteLoan2026: -50_000,    // -$50K to Nashville SC for the Applewhite loan (Sep 2, 2026)
     pereiraTradeGAM2026: 1_400_000, // +$1.4M from CF Montréal in the Dani Pereira trade (Jul 2, 2026)
 
     // 2026 Debits (already committed)
@@ -162,7 +164,7 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     // Current available GAM (2026)
     // Note: deficit includes Nelson ($700K), but Taylor ($250K) is separate
     taylorTrade2026: -250_000,
-    available2026: 3_280_000 + 0 + 0 + 240_000 + 235_000 + 1_400_000 - 605_364 - 250_000, // = $4,299,636
+    available2026: 3_280_000 + 0 + 0 + 240_000 + 235_000 + 155_000 + 1_400_000 - 605_364 - 250_000 - 50_000, // = $4,404,636
 
     // Reserved for cap compliance.
     // After the August window the pre-buydown senior charge is $8.12M against a $6.425M
@@ -171,7 +173,7 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     estimatedBuydownsNeeded: 0,     // GAM portion after TAM applied
 
     // Free GAM after compliance
-    freeGAM: 3_280_000 + 0 + 0 + 240_000 + 235_000 + 1_400_000 - 605_364 - 250_000, // = $4,299,636
+    freeGAM: 3_280_000 + 0 + 0 + 240_000 + 235_000 + 155_000 + 1_400_000 - 605_364 - 250_000 - 50_000, // = $4,404,636
   },
 
   // =====================================================
@@ -209,13 +211,13 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
   // =====================================================
   combined: {
     // For new signings (after cap compliance)
-    // GAM: $3.28M + $0.24M LA Galaxy + $0.235M RSL + $1.4M Pereira - $0.6M deficit - $0.25M Taylor = $4.30M
-    freeGAM: 4_299_636,
+    // GAM: $3.28M + $0.24M LA Galaxy + $0.235M RSL + $0.155M Charlotte + $1.4M Pereira - $0.6M deficit - $0.25M Taylor - $0.05M Applewhite = $4.40M
+    freeGAM: 4_404_636,
     freeTAM: 425_000,
-    totalFlexibility: 4_299_636 + 425_000, // = $4,724,636
+    totalFlexibility: 4_404_636 + 425_000, // = $4,829,636
 
     // For trades
-    tradeableGAM: 4_299_636,  // GAM is tradeable
+    tradeableGAM: 4_404_636,  // GAM is tradeable
     tradeableTAM: 0,          // TAM cannot be traded
   },
 
@@ -227,6 +229,8 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
       // Survives the Bolton sale - Austin owes this from the original Vancouver acquisition
       nelsonGAMToVancouver: 550_000,
       taylorConditionalToMiami: 50_000,
+      elliottGAMToChicago: 500_000,      // $250K in January + $250K in July
+      intlSlotsGAMToNewEngland: 600_000,
     },
   },
 
@@ -245,7 +249,7 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     'Only 1 U22 slot is filled after the Wolff sale and the Dubersarsky loan',
   ],
 
-  lastUpdated: '2026-08-26',
+  lastUpdated: '2026-12-25',
   sources: [
     'https://tacticsfreezone.substack.com/p/figuring-out-roughly-how-much-gam',
     'https://www.austinfc.com/news/',
@@ -268,8 +272,8 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
 
     // Carried over from 2026. GAM rolls over year to year (unlike TAM), and with the
     // secondary window closed there is little left to spend it on in 2026, so nearly all of
-    // the $4.30M of free 2026 GAM should carry.
-    estimatedCarryover: 4_299_636,
+    // the $4.40M of free 2026 GAM should carry.
+    estimatedCarryover: 4_404_636,
 
     // 2027 Credits from prior trades
     pereiraTradeGAM2027: 700_000,   // +$700K from CF Montréal in the Dani Pereira trade
@@ -277,15 +281,17 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     // 2027 Debits (already committed from previous trades)
     nelsonGAMToVancouver: -550_000,
     taylorConditionalToMiami: -50_000,
+    elliottGAMToChicago: -500_000,
+    intlSlotsGAMToNewEngland: -600_000,
 
     // Gross available (before buydowns)
-    grossAvailable: 3_921_000 + 250_000 + 4_299_636 + 700_000 - 550_000 - 50_000, // = $8,570,636
+    grossAvailable: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000, // = $7,575,636
 
     // Estimated for cap compliance (will vary based on roster)
     estimatedBuydownsNeeded: 1_500_000,
 
     // Free GAM after compliance
-    freeGAM: 3_921_000 + 250_000 + 4_299_636 + 700_000 - 550_000 - 50_000 - 1_500_000, // = $7,070,636
+    freeGAM: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 1_500_000, // = $6,075,636
   },
   
   // =====================================================
@@ -304,11 +310,11 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
   // COMBINED FLEXIBILITY (PROJECTED)
   // =====================================================
   combined: {
-    freeGAM: 7_070_636,
+    freeGAM: 6_075_636,
     freeTAM: 525_000,
-    totalFlexibility: 7_070_636 + 525_000, // = $7,595,636
+    totalFlexibility: 6_075_636 + 525_000, // = $6,600,636
 
-    tradeableGAM: 7_070_636,
+    tradeableGAM: 6_075_636,
     tradeableTAM: 0,
   },
 
@@ -321,11 +327,13 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     'Receives $700K GAM from CF Montréal (Pereira trade)',
     'Must pay $550K GAM to Vancouver (Nelson trade) - the Bolton sale does not cancel this',
     'Must pay $50K conditional GAM to Miami (Taylor trade)',
+    'Must pay $500K GAM to Chicago (Elliott trade): $250K in January, $250K in July',
+    'Must pay $600K GAM to New England for two international slots',
     'Separate from GAM: up to $4.325M of conditional CASH from the Wolff and Nelson sales',
     'CBA expires Jan 31, 2028 - 2027 is final full year under current rules',
   ],
 
-  lastUpdated: '2026-08-26',
+  lastUpdated: '2026-12-25',
 };
 
 // ============================================================================
@@ -1038,6 +1046,78 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
       'in GAM in December 2025 and the guaranteed fee is $1.1M, so this is booked at $0 GAM - ' +
       'the same treatment as the Osman Bukari sale. Conditionals (up to $2.325M total) could ' +
       'flip that. Austin still owes Vancouver $550K in 2027 GAM from the original acquisition.',
+    verified: true,
+  },
+
+  // ============================================================================
+  // SEPTEMBER 2026 AND 2026-27 OFFSEASON
+  // ============================================================================
+  {
+    id: '2026-applewhite-nashville-loan',
+    date: '2026-09-02',
+    tradeDate: '2026-09-02',
+    type: 'GAM_TRADED_OUT',
+    amount: 50_000,
+    amountEstimated: false,
+    description: 'GAM sent (2026) to Nashville SC for the loan of Chris Applewhite',
+    relatedPlayer: 'Chris Applewhite',
+    counterparty: 'Nashville SC',
+    source: 'https://www.austinfc.com/news/austin-fc-acquires-chris-applewhite-on-loan',
+    notes: 'Loan runs through June 2027 and includes a purchase option.',
+    verified: true,
+  },
+  {
+    id: '2026-charlotte-intl-slot',
+    date: '2026-09-03',
+    tradeDate: '2026-09-03',
+    type: 'GAM_TRADED_IN',
+    amount: 155_000,
+    amountEstimated: false,
+    description: 'GAM received from Charlotte FC in exchange for a 2026 international roster slot',
+    counterparty: 'Charlotte FC',
+    source: 'https://www.austinfc.com/news/austin-fc-receives-155-000-in-general-allocation-money-in-trade-with-charlotte-fc',
+    notes: 'The slot returned to Austin at the conclusion of the 2026 season.',
+    verified: true,
+  },
+  {
+    id: '2027-elliott-chicago-january',
+    date: '2027-01-01',
+    tradeDate: '2026-12-22',
+    type: 'GAM_TRADED_OUT',
+    amount: 250_000,
+    amountEstimated: false,
+    description: 'GAM sent (January 2027) to Chicago Fire in Jack Elliott trade',
+    relatedPlayer: 'Jack Elliott',
+    counterparty: 'Chicago Fire FC',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-for-defender-jack-elliott',
+    notes: 'First half of $500K in total 2027 GAM.',
+    verified: true,
+  },
+  {
+    id: '2027-elliott-chicago-july',
+    date: '2027-07-01',
+    tradeDate: '2026-12-22',
+    type: 'GAM_TRADED_OUT',
+    amount: 250_000,
+    amountEstimated: false,
+    description: 'GAM sent (July 2027) to Chicago Fire in Jack Elliott trade',
+    relatedPlayer: 'Jack Elliott',
+    counterparty: 'Chicago Fire FC',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-for-defender-jack-elliott',
+    notes: 'Second half of $500K in total 2027 GAM.',
+    verified: true,
+  },
+  {
+    id: '2027-new-england-intl-slots',
+    date: '2027-03-01',
+    tradeDate: '2026-12-23',
+    type: 'GAM_TRADED_OUT',
+    amount: 600_000,
+    amountEstimated: false,
+    description: 'GAM sent (2027) to New England for two international roster slots',
+    counterparty: 'New England Revolution',
+    source: 'https://www.austinfc.com/news/austin-fc-acquires-two-international-slots-in-trade-with-new-england',
+    notes: 'Slots are for the 2027 MLS Sprint Season and bring Austin to 10.',
     verified: true,
   },
 ];

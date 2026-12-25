@@ -303,7 +303,11 @@ Refresh with:
 source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/fetch-mls-standings.ts
 ```
 
-Austin FC as of Aug 26, 2026: **14th West**, 5-10-6, 21 pts, 26 GF / 40 GA (−14), form LLLWD.
+Austin FC final 2026 regular season: **14th West**, 8-16-10, 34 pts, 42 GF / 65 GA (−23), form LWLLL.
+
+**Offseason state (Dec 25, 2026):** `austinFCRoster` is the 2027 Sprint Season squad, but cap math still
+uses `MLS_2026_RULES`. `arrives` marks signings who join in January and `loanedFrom` marks loans in.
+International slots come from `AUSTIN_FC_INTL_SLOTS_TOTAL` (10 for the 2027 Sprint Season).
 
 ## Estimated-salary asterisks
 

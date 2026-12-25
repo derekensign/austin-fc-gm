@@ -148,11 +148,14 @@ export default function RosterPage() {
         className="mb-6"
       >
         <h1 className="font-display text-3xl text-white tracking-wide">
-          2026 <span className="text-[var(--verde)]">ROSTER</span>
+          2027 <span className="text-[var(--verde)]">ROSTER</span>
         </h1>
         <p className="text-white/60 text-sm mt-1">
           {roster.length} players • {dps.length} DPs • {u22s.length} U22s • {internationals.length} International slots
           {austinFCLoanedOut.length > 0 && ` • ${austinFCLoanedOut.length} out on loan`}
+        </p>
+        <p className="text-white/40 text-xs mt-1">
+          Sprint Season squad as of Dec 25, 2026. Cap figures use 2026 limits.
         </p>
       </motion.div>
 
@@ -346,7 +349,11 @@ export default function RosterPage() {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-white/40">{player.nationality}</p>
+                        <p className="text-xs text-white/40">
+                          {player.nationality}
+                          {player.arrives && ` · joins ${player.arrives}`}
+                          {player.loanedFrom && ` · on loan from ${player.loanedFrom}`}
+                        </p>
                       </div>
                     </div>
                   </td>
