@@ -21,6 +21,8 @@ export interface Player {
   budgetChargeFormatted: string;
   /** Salary/cap figures are an estimate, not an MLSPA-published number. Shown with an asterisk. */
   salaryEstimated: boolean;
+  /** Market value is our own guess. Shown with an asterisk. */
+  marketValueEstimated: boolean;
   arrives?: string;
   loanedFrom?: string;
   designation?: 'DP' | 'TAM' | 'U22' | 'GA' | 'HG' | 'Senior' | 'Supplemental';
@@ -83,6 +85,7 @@ export const roster: Player[] = austinFCRoster.map((p) => ({
   budgetCharge: p.budgetCharge,
   budgetChargeFormatted: formatSalary(p.budgetCharge),
   salaryEstimated: p.salaryEstimated ?? false,
+  marketValueEstimated: p.marketValueEstimated ?? false,
   arrives: p.arrives,
   loanedFrom: p.loanedFrom,
   designation: getDisplayDesignation(p),

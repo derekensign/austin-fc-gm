@@ -167,6 +167,8 @@ export interface AustinFCPlayer {
   
   // Market Value (estimated)
   marketValue: number;
+  // True when the value is our own guess with no published valuation behind it
+  marketValueEstimated?: boolean;
   
   // Acquisition info
   acquisitionDate?: string;
@@ -515,12 +517,12 @@ export const austinFCRoster: AustinFCPlayer[] = [
     age: 31,
     nationality: 'England',
     countryCode: 'GB-ENG',
-    photo: '', // No club headshot published yet,
+    photo: '', // No club headshot published yet
     baseSalary: 960_511,  // MLSPA Oct 2025 (with Chicago)
     guaranteedCompensation: 1_054_275,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 1_054_275, // Above the max charge, so it needs a TAM/GAM buydown,
+    budgetCharge: 1_054_275, // Above the max charge, so it needs a TAM/GAM buydown
     contractEnd: 'Jun 2028',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -530,6 +532,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 1_000_000,
+    marketValueEstimated: true,
     acquisitionDate: 'Dec 22, 2026',
     previousClub: 'Chicago Fire FC',
   },
@@ -550,7 +553,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 113_400, // ESTIMATED,
+    budgetCharge: 113_400, // ESTIMATED
     contractEnd: 'Jun 2030',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -560,6 +563,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 500_000,
+    marketValueEstimated: true,
     acquisitionDate: 'Dec 7, 2026',
     previousClub: 'FC Motagua',
     arrives: 'January 2027',
@@ -580,7 +584,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     guaranteedCompensation: 97_470,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 0, // Supplemental,
+    budgetCharge: 0, // Supplemental
     contractEnd: 'Jun 2027',
     designation: 'Supplemental',
     rosterSlot: 'Supplemental',
@@ -590,6 +594,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 300_000,
+    marketValueEstimated: true,
     acquisitionDate: 'Sep 2, 2026',
     previousClub: 'Nashville SC',
     loanedFrom: 'Nashville SC',
@@ -613,7 +618,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 200_000, // U22 fixed charge,
+    budgetCharge: 200_000, // U22 fixed charge
     contractEnd: 'Jun 2030',
     designation: 'U22',
     rosterSlot: 'Senior',
@@ -623,6 +628,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 500_000,
+    marketValueEstimated: true,
     acquisitionDate: 'Nov 2, 2026',
     previousClub: 'SJK Seinäjoki',
     arrives: 'January 2027',

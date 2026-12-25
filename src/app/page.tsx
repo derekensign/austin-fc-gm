@@ -35,6 +35,9 @@ export default function Dashboard() {
         <p className="text-white/60 text-xs md:text-sm">
           Analyze roster composition, salary cap, and player performance
         </p>
+        <p className="text-white/40 text-xs mt-1">
+          2027 Sprint Season squad. Cap figures use 2026 limits until MLS publishes Sprint Season rules.
+        </p>
       </motion.div>
 
       {/* Quick Stats Row */}
@@ -62,7 +65,7 @@ export default function Dashboard() {
         <StatCard
           title="Total Salary"
           value={formatSalary(cap.totalGuaranteedComp)}
-          subtitle="Actual player salaries (MLSPA)"
+          subtitle="MLSPA salaries plus our estimates"
           icon={DollarSign}
           trend={{ 
             value: `${formatSalary(cap.totalGuaranteedComp - cap.totalBudgetCharge)} bought down`, 

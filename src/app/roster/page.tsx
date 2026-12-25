@@ -40,16 +40,18 @@ const ESTIMATED_SALARY_TOOLTIP =
   'Estimated salary — this player has no entry in the published MLSPA salary guide yet, so the ' +
   'figure and the resulting cap charge are our best guess.';
 
+const ESTIMATED_VALUE_TOOLTIP = 'Estimated market value — our best guess for this player.';
+
 /**
- * Asterisk shown beside any salary or cap figure we estimated rather than sourced from MLSPA,
+ * Asterisk shown beside any salary, cap or market value figure we estimated ourselves,
  * so viewers can tell guessed numbers apart from published ones.
  */
-function EstimatedSalaryMarker() {
+function EstimatedMarker({ tooltip = ESTIMATED_SALARY_TOOLTIP }: { tooltip?: string }) {
   return (
     <sup
       className="ml-0.5 text-amber-400 cursor-help font-bold"
-      title={ESTIMATED_SALARY_TOOLTIP}
-      aria-label={ESTIMATED_SALARY_TOOLTIP}
+      title={tooltip}
+      aria-label={tooltip}
     >
       *
     </sup>
@@ -76,6 +78,7 @@ export default function RosterPage() {
   // Derived from the roster rather than hardcoded, so the footnote can never drift from the
   // asterisks actually rendered in the table.
   const estimatedSalaryPlayers = roster.filter((player) => player.salaryEstimated);
+  const estimatedValuePlayers = roster.filter((player) => player.marketValueEstimated);
 
   const filteredRoster = roster
     .filter(player => {
@@ -155,7 +158,8 @@ export default function RosterPage() {
           {austinFCLoanedOut.length > 0 && ` • ${austinFCLoanedOut.length} out on loan`}
         </p>
         <p className="text-white/40 text-xs mt-1">
-          Sprint Season squad as of Dec 25, 2026. Cap figures use 2026 limits.
+          Sprint Season squad as of Dec 25, 2026. Cap figures use 2026 limits until MLS
+          publishes Sprint Season rules.
         </p>
       </motion.div>
 
@@ -409,14 +413,15 @@ export default function RosterPage() {
                     <span className={`font-semibold ${player.budgetCharge === 0 ? 'text-white/40 italic' : 'text-[var(--verde)]'}`}>
                       {player.budgetCharge === 0 ? 'Off-cap' : player.budgetChargeFormatted}
                     </span>
-                    {player.salaryEstimated && <EstimatedSalaryMarker />}
+                    {player.salaryEstimated && <EstimatedMarker />}
                   </td>
                   <td className="px-4 py-3 hidden md:table-cell">
                     <span className="text-amber-400/80">{player.salaryFormatted}</span>
-                    {player.salaryEstimated && <EstimatedSalaryMarker />}
+                    {player.salaryEstimated && <EstimatedMarker />}
                   </td>
                   <td className="px-4 py-3 hidden lg:table-cell">
                     <span className="text-blue-400">{formatSalary(player.marketValue)}</span>
+                    {player.marketValueEstimated && <EstimatedMarker tooltip={ESTIMATED_VALUE_TOOLTIP} />}
                   </td>
                   <td className="px-4 py-3 hidden lg:table-cell text-white/50 text-sm">{player.contractEnd}</td>
                 </motion.tr>
@@ -525,7 +530,7 @@ export default function RosterPage() {
           </div>
           <div className="flex items-center gap-1.5">
             <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">*</span>
-            <span className="text-white/60">Estimated salary (not in the MLSPA salary guide)</span>
+            <span className="text-white/60">Our estimate, not a published figure</span>
           </div>
         </div>
 
@@ -537,8 +542,17 @@ export default function RosterPage() {
             <span className="text-white/60">
               {estimatedSalaryPlayers.map((player) => player.name).join(', ')}
             </span>
-            . These signings post-date the October 2025 MLSPA salary guide, so every other figure on
-            this page is sourced and these are not.
+            . Their current deals are not in the October 2025 MLSPA salary guide.
+          </p>
+        )}
+        {estimatedValuePlayers.length > 0 && (
+          <p className="mt-1 text-xs text-white/40">
+            <span className="text-amber-400 font-bold">*</span>{' '}
+            Market value is our estimate for{' '}
+            <span className="text-white/60">
+              {estimatedValuePlayers.map((player) => player.name).join(', ')}
+            </span>
+            .
           </p>
         )}
       </motion.div>

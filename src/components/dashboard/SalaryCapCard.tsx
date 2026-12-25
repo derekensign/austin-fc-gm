@@ -41,7 +41,7 @@ export function SalaryCapCard() {
     >
       <div className="border-b border-[var(--obsidian-lighter)] px-3 py-2 flex items-center justify-between">
         <h2 className="font-display text-sm text-white tracking-wide">SALARY CAP</h2>
-        <span className="text-[9px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">2026</span>
+        <span className="text-[9px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">2026 LIMITS</span>
       </div>
 
       <div className="p-3 space-y-3">

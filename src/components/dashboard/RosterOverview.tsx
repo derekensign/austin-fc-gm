@@ -166,11 +166,13 @@ const PlayerRow = React.memo(function PlayerRow({
             )}
             <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--verde)] ml-auto">
               {showValues ? formatSalary(player.marketValue) : formatSalary(player.guaranteedCompensation)}
-              {/* Asterisk only applies to the salary figure, not the market value */}
-              {!showValues && player.salaryEstimated && (
+              {/* Asterisk follows whichever figure is showing */}
+              {(showValues ? player.marketValueEstimated : player.salaryEstimated) && (
                 <sup
                   className="ml-0.5 text-amber-400 cursor-help"
-                  title="Estimated salary — no MLSPA salary-guide entry for this player yet"
+                  title={showValues
+                    ? 'Estimated market value — our best guess for this player'
+                    : 'Estimated salary — no MLSPA salary-guide entry for this player yet'}
                 >
                   *
                 </sup>
