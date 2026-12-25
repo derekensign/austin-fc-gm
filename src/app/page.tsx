@@ -9,7 +9,8 @@ import {
   austinFCRoster, 
   calculateRosterCapSummary, 
   formatSalary,
-  MLS_2026_RULES 
+  MLS_2026_RULES,
+  AUSTIN_FC_INTL_SLOTS_TOTAL,
 } from '@/data/austin-fc-roster';
 
 export default function Dashboard() {
@@ -33,6 +34,9 @@ export default function Dashboard() {
         </h1>
         <p className="text-white/60 text-xs md:text-sm">
           Analyze roster composition, salary cap, and player performance
+        </p>
+        <p className="text-white/40 text-xs mt-1">
+          2027 Sprint Season squad. Cap figures use 2026 limits until MLS publishes Sprint Season rules.
         </p>
       </motion.div>
 
@@ -61,7 +65,7 @@ export default function Dashboard() {
         <StatCard
           title="Total Salary"
           value={formatSalary(cap.totalGuaranteedComp)}
-          subtitle="Actual player salaries (MLSPA)"
+          subtitle="MLSPA salaries plus our estimates"
           icon={DollarSign}
           trend={{ 
             value: `${formatSalary(cap.totalGuaranteedComp - cap.totalBudgetCharge)} bought down`, 
@@ -71,7 +75,7 @@ export default function Dashboard() {
         />
         <StatCard
           title="International"
-          value={`${cap.internationalSlotsUsed}/${MLS_2026_RULES.maxInternationalSlots}`}
+          value={`${cap.internationalSlotsUsed}/${AUSTIN_FC_INTL_SLOTS_TOTAL}`}
           subtitle={`${cap.internationalSlotsAvailable} slots available`}
           icon={Globe}
           delay={0.25}

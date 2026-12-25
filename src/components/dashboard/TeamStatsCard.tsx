@@ -54,7 +54,7 @@ export function TeamStatsCard() {
         <h2 className="font-display text-lg text-white tracking-wide">STANDINGS</h2>
           <p className="text-xs text-white/50">2026 Western Conference</p>
         </div>
-        <span className="text-[10px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">LIVE</span>
+        <span className="text-[10px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">FINAL</span>
       </div>
 
       <div className="p-4 space-y-4">

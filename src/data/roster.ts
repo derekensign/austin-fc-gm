@@ -1,5 +1,10 @@
-import { austinFCRoster, calculateRosterCapSummary, MLS_2026_RULES } from './austin-fc-roster';
+import { austinFCRoster, AUSTIN_FC_INTL_SLOTS_TOTAL, calculateRosterCapSummary, MLS_2026_RULES } from './austin-fc-roster';
 import { formatSalary } from './austin-fc-roster';
+import {
+  MLS_2026_WESTERN_STANDINGS,
+  MLS_STANDINGS_LAST_UPDATED,
+  MLS_STANDINGS_SEASON,
+} from './mls-standings-2026';
 
 export interface Player {
   id: string;
@@ -14,6 +19,12 @@ export interface Player {
   salaryFormatted: string;
   budgetCharge: number;
   budgetChargeFormatted: string;
+  /** Salary/cap figures are an estimate, not an MLSPA-published number. Shown with an asterisk. */
+  salaryEstimated: boolean;
+  /** Market value is our own guess. Shown with an asterisk. */
+  marketValueEstimated: boolean;
+  arrives?: string;
+  loanedFrom?: string;
   designation?: 'DP' | 'TAM' | 'U22' | 'GA' | 'HG' | 'Senior' | 'Supplemental';
   stats: {
     goals: number;
@@ -73,6 +84,10 @@ export const roster: Player[] = austinFCRoster.map((p) => ({
   salaryFormatted: formatSalary(p.guaranteedCompensation),
   budgetCharge: p.budgetCharge,
   budgetChargeFormatted: formatSalary(p.budgetCharge),
+  salaryEstimated: p.salaryEstimated ?? false,
+  marketValueEstimated: p.marketValueEstimated ?? false,
+  arrives: p.arrives,
+  loanedFrom: p.loanedFrom,
   designation: getDisplayDesignation(p),
   stats: {
     // 2025 season stats - to be updated with actual 2026 data
@@ -88,26 +103,29 @@ export const roster: Player[] = austinFCRoster.map((p) => ({
 }));
 
 // Team Stats Summary - 2026 Season
+// Derived from the generated standings snapshot instead of hardcoded, so it cannot go stale
+// independently of the standings the UI shows. Refresh with:
+//   source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/fetch-mls-standings.ts
+const austinStanding = MLS_2026_WESTERN_STANDINGS.find(
+  (standing) => standing.team.abbreviation === 'ATX',
+);
+
 export const teamStats = {
-  season: 2026,
-  position: null, // Season not started
+  season: MLS_STANDINGS_SEASON,
+  position: austinStanding?.rank ?? null,
   conference: 'Western',
-  points: 0,
-  wins: 0,
-  draws: 0,
-  losses: 0,
-  goalsFor: 0,
-  goalsAgainst: 0,
-  goalDifference: 0,
-  homeRecord: '0-0-0',
-  awayRecord: '0-0-0',
-  form: [] as string[],
-  nextMatch: {
-    opponent: 'TBD',
-    date: '2026-02-22', // MLS 2026 season start
-    venue: 'Q2 Stadium',
-    isHome: true,
-  },
+  points: austinStanding?.points ?? 0,
+  wins: austinStanding?.wins ?? 0,
+  draws: austinStanding?.draws ?? 0,
+  losses: austinStanding?.losses ?? 0,
+  goalsFor: austinStanding?.goalsFor ?? 0,
+  goalsAgainst: austinStanding?.goalsAgainst ?? 0,
+  goalDifference: austinStanding?.goalDiff ?? 0,
+  gamesPlayed: austinStanding?.gamesPlayed ?? 0,
+  // Home/away splits are not in the standings feed, so they are intentionally omitted
+  // rather than reported as 0-0-0.
+  form: (austinStanding?.lastFive ?? '').split('') as string[],
+  lastUpdated: MLS_STANDINGS_LAST_UPDATED,
 };
 
 // Get salary cap info from the comprehensive calculation
@@ -127,7 +145,7 @@ export const salaryCap = {
   u22Slots: { used: capSummary.u22Count, total: 4 }, // U22 model has 4 slots
   seniorRosterSpots: { used: capSummary.seniorRosterCount, total: MLS_2026_RULES.maxSeniorRoster },
   supplementalSpots: { used: capSummary.supplementalRosterCount, total: MLS_2026_RULES.maxSupplementalRoster },
-  internationalSlots: { used: capSummary.internationalCount, total: MLS_2026_RULES.maxInternationalSlots },
+  internationalSlots: { used: capSummary.internationalCount, total: AUSTIN_FC_INTL_SLOTS_TOTAL },
 };
 
 // Helper functions

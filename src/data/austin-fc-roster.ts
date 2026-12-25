@@ -7,7 +7,23 @@
  * - Cap Hit Calculations: The North End Podcast Spreadsheet (HIGH CONFIDENCE)
  * - Transactions: Official Austin FC press releases
  * 
- * Last Updated: August 26, 2026
+ * Last Updated: December 25, 2026
+ *
+ * 2026-27 OFFSEASON MOVES REFLECTED HERE (roster is now the 2027 Sprint Season squad):
+ * - LOAN IN: Chris Applewhite (#22) — from Nashville SC through June 2027 for $50K 2026 GAM,
+ *        purchase option (Sep 2, 2026)
+ * - Christian Ramirez — new contract through the 2027-28 season; Senior slot from 2027 (Oct 16, 2026)
+ * - IN:  Eze Onuoha — transfer from SJK Seinäjoki, U22 Initiative (Nov 2, 2026). Joins January 2027.
+ * - OUT: Brendan Hines-Ike (out of contract), Ilie Sánchez and Riley Thomas (options declined)
+ *        (Nov 10, 2026)
+ * - OUT: Žan Kolmanič — option declined, talks on a new contract ongoing (Nov 25, 2026)
+ * - Jorge Alastuey — options exercised, guaranteed through June 2028 (Nov 25, 2026)
+ * - IN:  Giancarlo Sacaza — transfer from FC Motagua (Dec 7, 2026). Joins January 2027.
+ * - IN:  Jack Elliott — trade with Chicago Fire for $500K 2027 GAM (Dec 22, 2026)
+ * - Two international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)
+ * SuperDraft 2027 picks (Possu, Garcia, Evans) are unsigned and are not listed.
+ *
+ * ⚠️ Cap figures still use the 2026 budget and charges in MLS_2026_RULES.
  *
  * SUMMER 2026 WINDOW MOVES REFLECTED HERE:
  * - OUT: Robert Taylor (#16) — contract buyout exercised (June 16, 2026)
@@ -127,7 +143,12 @@ export interface AustinFCPlayer {
   // Salary (from MLSPA)
   baseSalary: number;
   guaranteedCompensation: number;  // What player actually earns
-  
+
+  // True when the salary/budget charge above is an ESTIMATE rather than an MLSPA figure —
+  // typically a recent signing with no entry in the published salary guide yet. Surfaced in
+  // the UI with an asterisk so viewers can tell guessed numbers from sourced ones.
+  salaryEstimated?: boolean;
+
   // Cap Mechanisms
   tamApplied: number;              // TAM used to buy down
   gamApplied: number;              // GAM used to buy down
@@ -146,6 +167,8 @@ export interface AustinFCPlayer {
   
   // Market Value (estimated)
   marketValue: number;
+  // True when the value is our own guess with no published valuation behind it
+  marketValueEstimated?: boolean;
   
   // Acquisition info
   acquisitionDate?: string;
@@ -169,6 +192,12 @@ export interface AustinFCPlayer {
   
   // True budget charge before TAM/GAM buydowns (for analytics)
   trueBudgetCharge?: number;         // Salary + amortized fee (what it would cost without buydowns)
+
+  // Set when a signed player has not officially joined yet, e.g. 'January 2027'
+  arrives?: string;
+
+  // Parent club when the player is here on loan
+  loanedFrom?: string;
 
   // Outgoing loan details. Present only on players in `austinFCLoanedOut` — they remain
   // under Austin FC contract but are unavailable for selection and (per the club's
@@ -203,11 +232,11 @@ export const MLS_2026_RULES = {
   maxCashTransfersPerWindow: 2,   // Cash transfers per trade window
 };
 
-// International slots traded away in 2026
-// These reduce the available slots but not the base max (8)
-// Both slots are out for the full 2026 season: the Real Salt Lake deal (Jul 1, 2026) states
-// Austin regains that slot only "at the conclusion of the 2026 season".
-export const AUSTIN_FC_2026_INTL_SLOTS_TRADED = 2; // LA Galaxy + Real Salt Lake (both season-long)
+// International slots for the 2027 Sprint Season. The slots traded to LA Galaxy, Real Salt Lake
+// and Charlotte were for 2026 only and have come back; two more came from New England
+// (Dec 23, 2026). The club confirmed the total of 10.
+export const AUSTIN_FC_INTL_SLOTS_ACQUIRED = 2;
+export const AUSTIN_FC_INTL_SLOTS_TOTAL = MLS_2026_RULES.maxInternationalSlots + AUSTIN_FC_INTL_SLOTS_ACQUIRED;
 
 // Austin FC 2026 Transaction Usage Tracking
 export const AUSTIN_FC_2026_TRANSACTIONS = {
@@ -236,6 +265,17 @@ export const AUSTIN_FC_2026_TRANSACTIONS = {
     'Jayden Nelson transferred to Bolton Wanderers for $1.1M guaranteed + up to $1.225M conditional, sell-on retained (Aug 26, 2026)',
     'CJ Fodrey loaned to Falkirk FC through Jun 2027, recall option Jan 2027, no purchase option (Aug 26, 2026)',
     'Owen Wolff traded to Sporting KC for $4.5M cash + up to $3.1M conditional, sell-on retained (Aug 26, 2026)',
+    'Chris Applewhite acquired on loan from Nashville SC through Jun 2027 for $50K 2026 GAM, purchase option (Sep 2, 2026)',
+    'International slot traded to Charlotte FC for $155K 2026 GAM, returned after the 2026 season (Sep 3, 2026)',
+    'Christian Ramirez signed a new contract through the 2027-28 season (Oct 16, 2026)',
+    'Eze Onuoha signed from SJK Seinäjoki as a U22 Initiative player, joins Jan 2027 (Nov 2, 2026)',
+    'Brendan Hines-Ike out of contract; Ilie Sánchez and Riley Thomas options declined (Nov 10, 2026)',
+    'Žan Kolmanič option declined, talks on a new contract ongoing; Jorge Alastuey options exercised (Nov 25, 2026)',
+    'Giancarlo Sacaza signed from FC Motagua, joins Jan 2027 (Dec 7, 2026)',
+    'Jim Curtin is head coach; Oka Nikolov and Eric Laurie joined as assistant coaches (Dec 17, 2026)',
+    'SuperDraft 2027 picks, not yet signed: Santi Possu (5th), Ronnie Garcia (35th), Jonathan Evans (65th) (Dec 21, 2026)',
+    'Jack Elliott acquired from Chicago Fire for $500K 2027 GAM, half in January and half in July (Dec 22, 2026)',
+    'Two 2027 Sprint Season international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)',
   ],
 };
 
@@ -303,33 +343,6 @@ export const austinFCRoster: AustinFCPlayer[] = [
 
   // ============ DEFENDERS ============
   {
-    id: 3,
-    name: 'Riley Thomas',
-    firstName: 'Riley',
-    lastName: 'Thomas',
-    number: 2,
-    position: 'DEF',
-    positionGroup: 'DEF',
-    age: 23,
-    nationality: 'United States',
-    countryCode: 'US',
-    photo: playerImg('xkzjcxi1c6yruluud3od.jpg'),
-    baseSalary: 88_025,  // Reserve minimum per North End
-    guaranteedCompensation: 88_025,  // Reserve minimum per North End
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 0, // Supplemental
-    contractEnd: 'Dec 2026',
-    designation: 'Supplemental',
-    rosterSlot: 'Supplemental',
-    isInternational: false,
-    isHomegrown: false,
-    isU22: false,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 150_000,
-  },
-  {
     id: 4,
     name: 'Mikkel Desler',
     firstName: 'Mikkel',
@@ -355,33 +368,6 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 600_000,
-  },
-  {
-    id: 5,
-    name: 'Brendan Hines-Ike',
-    firstName: 'Brendan',
-    lastName: 'Hines-Ike',
-    number: 4,
-    position: 'CB',
-    positionGroup: 'DEF',
-    age: 27,
-    nationality: 'United States',
-    countryCode: 'US',
-    photo: playerImg('p1vfe7mknq8ygqqpih3r.jpg'),
-    baseSalary: 325_000,  // MLSPA Oct 2025
-    guaranteedCompensation: 325_000,  // MLSPA Oct 2025
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 325_000,
-    contractEnd: 'Dec 2026',  // 2026 option exercised
-    designation: 'Senior',
-    rosterSlot: 'Senior',
-    isInternational: false,
-    isHomegrown: false,
-    isU22: false,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 500_000,
   },
   {
     id: 6,
@@ -436,33 +422,6 @@ export const austinFCRoster: AustinFCPlayer[] = [
     isDP: false,
     isGenerationAdidas: false,
     marketValue: 500_000,
-  },
-  {
-    id: 8,
-    name: 'Žan Kolmanič',
-    firstName: 'Žan',
-    lastName: 'Kolmanič',
-    number: 23,
-    position: 'LB',
-    positionGroup: 'DEF',
-    age: 26,
-    nationality: 'Slovenia',
-    countryCode: 'SI',
-    photo: playerImg('l42yvcsudflv4jyw51rp.jpg'),
-    baseSalary: 350_000,  // MLSPA Oct 2025
-    guaranteedCompensation: 350_000,  // MLSPA Oct 2025
-    tamApplied: 0,
-    gamApplied: 0,
-    budgetCharge: 350_000,
-    contractEnd: 'Dec 2026',
-    designation: 'Senior',
-    rosterSlot: 'Senior',
-    isInternational: false, // Green card
-    isHomegrown: false,
-    isU22: false,
-    isDP: false,
-    isGenerationAdidas: false,
-    marketValue: 800_000,
   },
   {
     id: 9,
@@ -547,34 +506,132 @@ export const austinFCRoster: AustinFCPlayer[] = [
     acquisitionDate: 'Dec 16, 2025',
     previousClub: 'Seattle Sounders FC',
   },
-
-  // ============ MIDFIELDERS ============
   {
-    id: 12,
-    name: 'Ilie Sánchez',
-    firstName: 'Ilie',
-    lastName: 'Sánchez',
-    number: 6,
-    position: 'CDM',
-    positionGroup: 'MID',
-    age: 35,
-    nationality: 'Spain',
-    countryCode: 'ES',
-    photo: playerImg('weuxcdph1vxiwpezd5fq.jpg'),
-    baseSalary: 600_000,  // New contract Nov 2025, salary from 2025 pending new MLSPA
-    guaranteedCompensation: 600_000,  // MLSPA via North End
+    id: 29,
+    name: 'Jack Elliott',
+    firstName: 'Jack',
+    lastName: 'Elliott',
+    number: null,
+    position: 'CB',
+    positionGroup: 'DEF',
+    age: 31,
+    nationality: 'England',
+    countryCode: 'GB-ENG',
+    photo: '', // No club headshot published yet
+    baseSalary: 960_511,  // MLSPA Oct 2025 (with Chicago)
+    guaranteedCompensation: 1_054_275,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 600_000,
-    contractEnd: 'Dec 2026',
+    budgetCharge: 1_054_275, // Above the max charge, so it needs a TAM/GAM buydown
+    contractEnd: 'Jun 2028',
     designation: 'Senior',
     rosterSlot: 'Senior',
-    isInternational: false, // Green card
+    isInternational: false,
     isHomegrown: false,
     isU22: false,
     isDP: false,
     isGenerationAdidas: false,
-    marketValue: 400_000,
+    marketValue: 1_000_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Dec 22, 2026',
+    previousClub: 'Chicago Fire FC',
+  },
+  {
+    id: 30,
+    name: 'Giancarlo Sacaza',
+    firstName: 'Giancarlo',
+    lastName: 'Sacaza',
+    number: null,
+    position: 'CB',
+    positionGroup: 'DEF',
+    age: 22,
+    nationality: 'Honduras',
+    countryCode: 'HN',
+    photo: playerImg('le1iqfp1tuvnlzkbzqix.png'),
+    baseSalary: 113_400,  // ESTIMATED: senior minimum placeholder; salary and transfer fee undisclosed
+    guaranteedCompensation: 113_400,
+    salaryEstimated: true,
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 113_400, // ESTIMATED
+    contractEnd: 'Jun 2030',
+    designation: 'Senior',
+    rosterSlot: 'Senior',
+    isInternational: true,
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 500_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Dec 7, 2026',
+    previousClub: 'FC Motagua',
+    arrives: 'January 2027',
+  },
+  {
+    id: 31,
+    name: 'Chris Applewhite',
+    firstName: 'Chris',
+    lastName: 'Applewhite',
+    number: 22,
+    position: 'CB',
+    positionGroup: 'DEF',
+    age: 19,
+    nationality: 'United States',
+    countryCode: 'US',
+    photo: playerImg('hzn74gi1vavc4damdoqq.jpg'),
+    baseSalary: 88_025,  // MLSPA Oct 2025 (with Nashville); contractEnd is the end of the loan
+    guaranteedCompensation: 97_470,
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 0, // Supplemental
+    contractEnd: 'Jun 2027',
+    designation: 'Supplemental',
+    rosterSlot: 'Supplemental',
+    isInternational: false,
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 300_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Sep 2, 2026',
+    previousClub: 'Nashville SC',
+    loanedFrom: 'Nashville SC',
+  },
+
+  // ============ MIDFIELDERS ============
+  {
+    id: 32,
+    name: 'Eze Onuoha',
+    firstName: 'Eze',
+    lastName: 'Onuoha',
+    number: null,
+    position: 'CM',
+    positionGroup: 'MID',
+    age: 18,
+    nationality: 'Finland',
+    countryCode: 'FI',
+    photo: playerImg('jzv2pum1d8smpi2g29rk.png'),
+    baseSalary: 113_400,  // ESTIMATED: senior minimum placeholder; salary and transfer fee undisclosed
+    guaranteedCompensation: 113_400,
+    salaryEstimated: true,
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 200_000, // U22 fixed charge
+    contractEnd: 'Jun 2030',
+    designation: 'U22',
+    rosterSlot: 'Senior',
+    isInternational: true,
+    isHomegrown: false,
+    isU22: true,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 500_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Nov 2, 2026',
+    previousClub: 'SJK Seinäjoki',
+    arrives: 'January 2027',
   },
   // Dani Pereira (#8) traded to CF Montréal on July 2, 2026 for
   // $1.4M (2026 GAM) + $700K (2027 GAM) + up to $250K conditional GAM,
@@ -683,12 +740,12 @@ export const austinFCRoster: AustinFCPlayer[] = [
     photo: playerImg('tt1aio3rjfwvwv2om3j4.png'),
     baseSalary: 88_025,  // ESTIMATED: reserve minimum (supplemental roster, no MLSPA entry yet)
     guaranteedCompensation: 88_025,  // ESTIMATED: reserve minimum
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental roster - does not count against the salary budget
-    // Guaranteed through the 2026 season; club options for the 2027 sprint season and the
-    // 2027-28 full season (per the Jul 31, 2026 press release).
-    contractEnd: 'Dec 2026',
+    // 2027 Sprint and 2027-28 options both exercised Nov 25, 2026
+    contractEnd: 'Jun 2028',
     designation: 'Supplemental',
     rosterSlot: 'Supplemental',
     isInternational: true,  // Spanish passport, listed as International on the club roster
@@ -760,6 +817,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     photo: playerImg('lcaq4vr21i5jecdxxdq1.jpg'),
     baseSalary: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
     guaranteedCompensation: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 803_125, // 2026 DP max cap charge
@@ -843,14 +901,15 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('bkrs1fmm2spnzoyn8jb2.jpg'),
-    baseSalary: 88_025,  // Estimated: reserve minimum (waiver pickup, supplemental)
-    guaranteedCompensation: 88_025,  // Estimated: reserve minimum
+    baseSalary: 113_400,  // ESTIMATED: senior minimum, new contract salary undisclosed
+    guaranteedCompensation: 113_400,  // ESTIMATED: senior minimum
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 0, // Supplemental
-    contractEnd: 'Dec 2026',
-    designation: 'Supplemental',
-    rosterSlot: 'Supplemental',
+    budgetCharge: 113_400, // ESTIMATED: moves to a Senior slot for 2027
+    contractEnd: 'Jun 2028',
+    designation: 'Senior',
+    rosterSlot: 'Senior',
     isInternational: false,
     isHomegrown: false,
     isU22: false,
@@ -874,6 +933,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     photo: playerImg('ma4hwcgktjwvwf9tkui3.png'),
     baseSalary: 500_000,  // ESTIMATED — free agent signing, pending MLSPA salary guide
     guaranteedCompensation: 500_000,  // ESTIMATED — pending MLSPA salary guide
+    salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 500_000,  // ESTIMATED — Senior roster charge, no buydown confirmed yet
@@ -1117,7 +1177,7 @@ export function calculateRosterCapSummary(): RosterCapSummary {
     u22SlotsUsed: u22s.length,
     u22SlotsAvailable: 3 - u22s.length,
     internationalSlotsUsed: intl.length,
-    internationalSlotsAvailable: MLS_2026_RULES.maxInternationalSlots - AUSTIN_FC_2026_INTL_SLOTS_TRADED - intl.length,
+    internationalSlotsAvailable: AUSTIN_FC_INTL_SLOTS_TOTAL - intl.length,
     seniorSlotsAvailable: MLS_2026_RULES.maxSeniorRoster - senior.length,
     supplementalSlotsAvailable: MLS_2026_RULES.maxSupplementalRoster - supplemental.length,
   };

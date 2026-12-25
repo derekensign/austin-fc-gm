@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { DollarSign, TrendingUp, ArrowUp, ArrowDown, AlertTriangle, Info } from 'lucide-react';
-import { calculateRosterCapSummary, formatSalary, MLS_2026_RULES, AUSTIN_FC_2026_TRANSACTIONS } from '@/data/austin-fc-roster';
+import { calculateRosterCapSummary, formatSalary, MLS_2026_RULES, AUSTIN_FC_2026_TRANSACTIONS, AUSTIN_FC_INTL_SLOTS_TOTAL } from '@/data/austin-fc-roster';
 import { AUSTIN_FC_2026_ALLOCATION_POSITION } from '@/data/austin-fc-allocation-money';
 import { useAllocation } from '@/context/AllocationContext';
 
@@ -41,7 +41,7 @@ export function SalaryCapCard() {
     >
       <div className="border-b border-[var(--obsidian-lighter)] px-3 py-2 flex items-center justify-between">
         <h2 className="font-display text-sm text-white tracking-wide">SALARY CAP</h2>
-        <span className="text-[9px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">2026</span>
+        <span className="text-[9px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">2026 LIMITS</span>
       </div>
 
       <div className="p-3 space-y-3">
@@ -239,7 +239,7 @@ export function SalaryCapCard() {
                     {/* GAM bought in by trading away international roster slots */}
                     <div className="flex items-center justify-between">
                       <span className="text-white/50">Intl Slot Trades</span>
-                      <span className="text-green-400">+{formatSalary(allocPosition.gam.laGalaxyIntlSlot + allocPosition.gam.rslIntlSlot)}</span>
+                      <span className="text-green-400">+{formatSalary(allocPosition.gam.laGalaxyIntlSlot + allocPosition.gam.rslIntlSlot + allocPosition.gam.charlotteIntlSlot)}</span>
                     </div>
                     {/* Pereira sale to CF Montréal (Jul 2026) */}
                     {allocPosition.gam.pereiraTradeGAM2026 !== 0 && (
@@ -255,6 +255,11 @@ export function SalaryCapCard() {
                         <span className="text-red-400">{formatSalary(allocPosition.gam.taylorTrade2026)}</span>
                       </div>
                     )}
+                    {/* Loan of Chris Applewhite from Nashville SC */}
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/50">Applewhite Loan</span>
+                      <span className="text-red-400">{formatSalary(allocPosition.gam.applewhiteLoan2026)}</span>
+                    </div>
                     {/* 2025 carryover, net of the Nelson acquisition GAM */}
                     {allocPosition.gam.rolledOverDeficit !== 0 && (
                       <div className="flex items-center justify-between">
@@ -334,10 +339,10 @@ export function SalaryCapCard() {
           <div className="flex items-center justify-between">
             <span className="text-white/50">INT</span>
             <div className="flex items-center gap-1">
-              {[...Array(8)].map((_, i) => (
+              {[...Array(AUSTIN_FC_INTL_SLOTS_TOTAL)].map((_, i) => (
                 <div key={i} className={`h-2 w-2 rounded-full ${i < cap.internationalSlotsUsed ? 'bg-orange-500' : 'bg-white/10'}`} />
               ))}
-              <span className="text-white/40 ml-1">{cap.internationalSlotsUsed}/8</span>
+              <span className="text-white/40 ml-1">{cap.internationalSlotsUsed}/{AUSTIN_FC_INTL_SLOTS_TOTAL}</span>
             </div>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-white/5">

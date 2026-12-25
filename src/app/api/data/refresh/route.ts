@@ -36,7 +36,9 @@ function transformStandings(standings: MLSStanding[]) {
     },
     points: s.points,
     goalsDiff: s.goalDiff,
-    form: '', // Form data not available from scraper
+    // Recent form only exists on the generated static snapshot (derived from completed fixtures);
+    // the live table scrape has no form column, so it comes through empty and the UI hides it.
+    form: s.lastFive ?? '',
     all: {
       played: s.gamesPlayed,
       win: s.wins,
@@ -115,7 +117,7 @@ export async function GET(request: Request) {
         return NextResponse.json({
           success: true,
           availableSources: [
-            'standings - MLS 2025 standings from mlssoccer.com',
+            'standings - MLS 2026 standings (scrape locally; static real-data snapshot in prod)',
             'squad - Austin FC squad from API-Football',
             'fixtures - Austin FC fixtures from API-Football',
             'topscorers - MLS top scorers from API-Football',

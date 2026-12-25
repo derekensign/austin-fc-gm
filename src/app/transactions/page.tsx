@@ -288,7 +288,7 @@ export default function TransactionsPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-white/50">Intl Slot Trades</span>
-                <span className="text-green-400">+{formatSalary(allocPosition.gam.laGalaxyIntlSlot + allocPosition.gam.rslIntlSlot)}</span>
+                <span className="text-green-400">+{formatSalary(allocPosition.gam.laGalaxyIntlSlot + allocPosition.gam.rslIntlSlot + allocPosition.gam.charlotteIntlSlot)}</span>
               </div>
               {allocPosition.gam.pereiraTradeGAM2026 !== 0 && (
                 <div className="flex justify-between">
@@ -308,6 +308,11 @@ export default function TransactionsPage() {
                   <span className="text-red-400">{formatSalary(allocPosition.gam.taylorTrade2026)}</span>
                 </div>
               )}
+              {/* Loan of Chris Applewhite from Nashville SC */}
+              <div className="flex justify-between">
+                <span className="text-white/50">Applewhite Loan</span>
+                <span className="text-red-400">{formatSalary(allocPosition.gam.applewhiteLoan2026)}</span>
+              </div>
               {/* Only worth a row when TAM alone can't cover the buydowns */}
               {allocPosition.gam.estimatedBuydownsNeeded > 0 && (
                 <div className="flex justify-between">
@@ -360,7 +365,7 @@ export default function TransactionsPage() {
             {allocPosition.futureObligations['2027'] && (
               <div className="text-[10px] text-amber-400/70 flex items-center gap-1">
                 <AlertCircle className="h-3 w-3" />
-                2027 owes: {formatSalary(allocPosition.futureObligations['2027'].nelsonGAMToVancouver + allocPosition.futureObligations['2027'].taylorConditionalToMiami)}
+                2027 owes: {formatSalary(Object.values(allocPosition.futureObligations['2027']).reduce((sum, owed) => sum + owed, 0))}
               </div>
             )}
           </div>

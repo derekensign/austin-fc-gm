@@ -3,6 +3,7 @@
 
 import { 
   MLS_2026_RULES, 
+  AUSTIN_FC_INTL_SLOTS_TOTAL,
   calculateRosterCapSummary, 
   getDPs,
   getU22Players,
@@ -132,7 +133,7 @@ export function getAustinFCCompliance(): RosterCompliance {
     },
     internationalSlots: { 
       used: intl.length, 
-      max: MLS_2026_RULES.maxInternationalSlots, 
+      max: AUSTIN_FC_INTL_SLOTS_TOTAL, 
       available: cap.internationalSlotsAvailable 
     },
     salaryCapStatus: {

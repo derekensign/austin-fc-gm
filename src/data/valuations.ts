@@ -29,6 +29,8 @@ export interface Transfer {
   from: string;
   to: string;
   fee: number;
+  /** True when the clubs did not publish the fee, so `fee: 0` does not mean free. */
+  feeUndisclosed?: boolean;
   type: 'Transfer' | 'Free Transfer' | 'Loan';
   date: string;
 }
@@ -72,6 +74,10 @@ export const playerValuations: PlayerValuation[] = [
 ];
 
 export const recentTransfers: Transfer[] = [
+  { player: 'Jack Elliott', from: 'Chicago Fire FC', to: 'Austin FC', fee: 500000, type: 'Transfer', date: '2026-12-22' },
+  { player: 'Giancarlo Sacaza', from: 'FC Motagua', to: 'Austin FC', fee: 0, feeUndisclosed: true, type: 'Transfer', date: '2026-12-07' },
+  { player: 'Eze Onuoha', from: 'SJK Seinäjoki', to: 'Austin FC', fee: 0, feeUndisclosed: true, type: 'Transfer', date: '2026-11-02' },
+  { player: 'Chris Applewhite', from: 'Nashville SC', to: 'Austin FC', fee: 50000, type: 'Loan', date: '2026-09-02' },
   { player: 'Owen Wolff', from: 'Austin FC', to: 'Sporting Kansas City', fee: 4500000, type: 'Transfer', date: '2026-08-26' },
   { player: 'Jayden Nelson', from: 'Austin FC', to: 'Bolton Wanderers', fee: 1100000, type: 'Transfer', date: '2026-08-26' },
   { player: 'CJ Fodrey', from: 'Austin FC', to: 'Falkirk FC', fee: 0, type: 'Loan', date: '2026-08-26' },

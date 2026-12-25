@@ -2,7 +2,7 @@ import { anthropic } from '@ai-sdk/anthropic';
 import { streamText } from 'ai';
 import { headers } from 'next/headers';
 import { getRulesContext, rosterConstructionModels, designatedPlayerRules, u22InitiativeRules, allocationMoney, internationalSlots, freeAgencyRules, homegrownRules, tradeRules } from '@/data/mls-rules-2025';
-import { austinFCRoster, austinFCLoanedOut, MLS_2026_RULES, AUSTIN_FC_2026_TRANSACTIONS, AUSTIN_FC_2026_INTL_SLOTS_TRADED } from '@/data/austin-fc-roster';
+import { austinFCRoster, austinFCLoanedOut, MLS_2026_RULES, AUSTIN_FC_2026_TRANSACTIONS, AUSTIN_FC_INTL_SLOTS_ACQUIRED, AUSTIN_FC_INTL_SLOTS_TOTAL } from '@/data/austin-fc-roster';
 import { getMergedRosters, generateMergedRosterSummaryForAI, getMLSPASalariesCount } from '@/lib/data-sources/mls-merged-rosters';
 import { ALL_TRANSFERS, getTransferStats, getMLSTeams } from '@/data/mls-transfers-all';
 
@@ -67,12 +67,13 @@ function generateRosterContext() {
   const totalSalary = austinFCRoster.reduce((sum, p) => sum + p.guaranteedCompensation, 0);
   const capSpace = MLS_2026_RULES.salaryBudget - totalBudgetCharge;
 
-  const rosterList = austinFCRoster.map(p => 
+  const rosterList = austinFCRoster.map(p =>
     `- ${p.name} (${p.position}, ${p.age}yo, ${p.nationality}${p.isInternational ? ' [INT]' : ''}): ` +
-    `Salary ${formatMoney(p.guaranteedCompensation)}, ` +
+    `Salary ${formatMoney(p.guaranteedCompensation)}${p.salaryEstimated ? ' [ESTIMATED]' : ''}, ` +
     `Budget Charge ${formatMoney(p.budgetCharge)}, ` +
     `${p.designation}${p.isDP ? ' [DP]' : ''}${p.isU22 ? ' [U22]' : ''}${p.isHomegrown ? ' [HG]' : ''}, ` +
-    `Contract ends ${p.contractEnd}`
+    `Contract ends ${p.contractEnd}` +
+    `${p.loanedFrom ? `, on loan from ${p.loanedFrom}` : ''}${p.arrives ? `, officially joins ${p.arrives}` : ''}`
   ).join('\n');
 
   // Loaned-out players are excluded from every total above (they are not in austinFCRoster),
@@ -86,18 +87,27 @@ function generateRosterContext() {
     `Salary ${formatMoney(p.guaranteedCompensation)}, contract ends ${p.contractEnd}`
   ).join('\n');
 
-  // Slots traded away in 2026 still reduce what Austin can actually use
-  const intlSlotsTotal = MLS_2026_RULES.maxInternationalSlots - AUSTIN_FC_2026_INTL_SLOTS_TRADED;
+  const intlSlotsTotal = AUSTIN_FC_INTL_SLOTS_TOTAL;
+
+  // Called out explicitly so the assistant can never pass an estimate off as an MLSPA figure
+  const estimatedSalaryNames = austinFCRoster
+    .filter(p => p.salaryEstimated)
+    .map(p => p.name)
+    .join(', ');
 
   return `
 ==============================================================================
-AUSTIN FC 2026 ROSTER (ACTUAL DATA - SOURCE OF TRUTH)
-Source: MLSPA Salary Guide (Oct 2025) + austinfc.com/roster (Last Updated: August 26, 2026,
-after the secondary transfer window closed)
+AUSTIN FC 2027 SPRINT SEASON ROSTER (ACTUAL DATA - SOURCE OF TRUTH)
+Source: MLSPA Salary Guide (Oct 2025) + austinfc.com/roster + club press releases (Last Updated: December 25, 2026).
+The cap math below still uses the 2026 budget and charges, so say so when you cite it for 2027.
 ==============================================================================
 
 CURRENT ROSTER (${austinFCRoster.length} players):
 ${rosterList}
+
+⚠️ Salaries tagged [ESTIMATED] are NOT from the MLSPA salary guide - they are our own estimate for
+players signed after the October 2025 release (${estimatedSalaryNames || 'none currently'}). Always
+say the figure is an estimate when you cite one, and never present it as a published number.
 
 OUT ON LOAN (${austinFCLoanedOut.length} players - under contract, NOT available for selection,
 NOT counted in any total below):
@@ -106,7 +116,7 @@ ${loanedOutList}
 SLOT USAGE:
 - Designated Players: ${dps.length}/3 used [${dps.map(p => p.name).join(', ')}]
 - U22 Initiative: ${u22s.length}/3 used [${u22s.map(p => p.name).join(', ')}]
-- International Slots: ${internationals.length}/${intlSlotsTotal} used [${internationals.map(p => p.name).join(', ')}] (${AUSTIN_FC_2026_INTL_SLOTS_TRADED} of the 8 base slots traded away for 2026)
+- International Slots: ${internationals.length}/${intlSlotsTotal} used [${internationals.map(p => p.name).join(', ')}] (8 base slots plus ${AUSTIN_FC_INTL_SLOTS_ACQUIRED} acquired for the 2027 Sprint Season)
 - Senior Roster: ${seniors.length + dps.length}/20 used
 - Supplemental Roster: ${supplementals.length}/10 used
 - Homegrown Players: ${homegrowns.map(p => p.name).join(', ')}
