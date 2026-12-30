@@ -1,10 +1,10 @@
 import { austinFCRoster, AUSTIN_FC_INTL_SLOTS_TOTAL, calculateRosterCapSummary, MLS_2026_RULES } from './austin-fc-roster';
 import { formatSalary } from './austin-fc-roster';
 import {
-  MLS_2026_WESTERN_STANDINGS,
+  MLS_WESTERN_STANDINGS,
   MLS_STANDINGS_LAST_UPDATED,
   MLS_STANDINGS_SEASON,
-} from './mls-standings-2026';
+} from './mls-standings';
 
 export interface Player {
   id: string;
@@ -102,11 +102,10 @@ export const roster: Player[] = austinFCRoster.map((p) => ({
   photo: p.photo,
 }));
 
-// Team Stats Summary - 2026 Season
+// Team Stats Summary
 // Derived from the generated standings snapshot instead of hardcoded, so it cannot go stale
-// independently of the standings the UI shows. Refresh with:
-//   source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/fetch-mls-standings.ts
-const austinStanding = MLS_2026_WESTERN_STANDINGS.find(
+// independently of the standings the UI shows. Refreshed by .github/workflows/standings.yml.
+const austinStanding = MLS_WESTERN_STANDINGS.find(
   (standing) => standing.team.abbreviation === 'ATX',
 );
 

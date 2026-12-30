@@ -279,8 +279,8 @@ through to the static snapshot. Before this change that fallback was a hand-writ
 
 Now:
 
-- `scripts/fetch-mls-standings.ts` pulls real standings from ESPN's public JSON endpoints
-  (no browser required) and writes `src/data/mls-standings-2026.ts`.
+- `.github/scripts/update-standings.mjs` pulls real standings from ESPN's public JSON endpoints
+  (no browser required) and writes `src/data/mls-standings.ts`.
   - Standings: `site.api.espn.com/apis/v2/sports/soccer/usa.1/standings?season=2026`
   - Schedule:  `site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/<id>/schedule?season=2026`
   - ESPN returns stats as a flat `{name, value}` array, not named fields — look each up by name.
@@ -297,11 +297,9 @@ Now:
 - `teamStats` in `src/data/roster.ts` was an **unused** export frozen at `points: 0` /
   "Season not started". Now derived from the standings snapshot so it can't drift.
 
-Refresh with:
-
-```bash
-source ~/.nvm/nvm.sh && nvm use 22.22.2 && npx --yes tsx@4 scripts/fetch-mls-standings.ts
-```
+The file is now `src/data/mls-standings.ts`, refreshed daily by `.github/workflows/standings.yml`, which pushes
+to main only when the table changed and its checks pass. By hand: `node .github/scripts/update-standings.mjs`.
+The script only knows the seasons it lists: add the next to its `SEASONS` map before it starts.
 
 Austin FC final 2026 regular season: **14th West**, 8-16-10, 34 pts, 42 GF / 65 GA (−23), form LWLLL.
 
