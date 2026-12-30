@@ -1,5 +1,5 @@
 /**
- * Austin FC Roster Data (2026 Season)
+ * Austin FC Roster Data (2027 Sprint Season)
  * 
  * DATA SOURCES:
  * - Salaries: MLSPA Salary Guide (mlsplayers.org/salary-guide), October 9, 2026 release - SOURCE OF TRUTH
