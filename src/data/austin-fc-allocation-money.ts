@@ -232,6 +232,7 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
       elliottGAMToChicago: 500_000,      // $250K in January + $250K in July
       intlSlotsGAMToNewEngland: 600_000,
       vanHornGAMToColorado: 100_000,
+      nwobodoGAMToCincinnati: 400_000,  // $250K Sprint Season + $150K 2027-28 season
     },
     '2028': {
       vanHornGAMToColorado: 100_000,
@@ -288,15 +289,16 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     elliottGAMToChicago: -500_000,
     intlSlotsGAMToNewEngland: -600_000,
     vanHornGAMToColorado: -100_000,
+    nwobodoGAMToCincinnati: -400_000,
 
     // Gross available (before buydowns)
-    grossAvailable: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 100_000, // = $7,475,636
+    grossAvailable: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 100_000 - 400_000, // = $7,075,636
 
     // Estimated for cap compliance (will vary based on roster)
     estimatedBuydownsNeeded: 1_500_000,
 
     // Free GAM after compliance
-    freeGAM: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 100_000 - 1_500_000, // = $5,975,636
+    freeGAM: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 100_000 - 400_000 - 1_500_000, // = $5,575,636
   },
   
   // =====================================================
@@ -315,11 +317,11 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
   // COMBINED FLEXIBILITY (PROJECTED)
   // =====================================================
   combined: {
-    freeGAM: 5_975_636,
+    freeGAM: 5_575_636,
     freeTAM: 525_000,
-    totalFlexibility: 5_975_636 + 525_000, // = $6,500,636
+    totalFlexibility: 5_575_636 + 525_000, // = $6,100,636
 
-    tradeableGAM: 5_975_636,
+    tradeableGAM: 5_575_636,
     tradeableTAM: 0,
   },
 
@@ -335,6 +337,7 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     'Must pay $500K GAM to Chicago (Elliott trade): $250K in January, $250K in July',
     'Must pay $600K GAM to New England for two international slots',
     'Must pay $100K GAM to Colorado (Van Horn trade), plus $100K in 2028 and up to $125K conditional',
+    'Must pay $400K GAM to Cincinnati (Nwobodo trade): $250K in the 2027 Sprint Season, $150K in 2027-28, plus up to $500K conditional',
     'Separate from GAM: up to $4.325M of conditional CASH from the Wolff and Nelson sales',
     'CBA expires Jan 31, 2028 - 2027 is final full year under current rules',
   ],
@@ -1152,6 +1155,34 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
     counterparty: 'Colorado Rapids',
     source: 'https://www.austinfc.com/news/austin-fc-signs-top-collegiate-talent-matthew-van-horn',
     notes: 'Second half of $200K in guaranteed GAM.',
+    verified: true,
+  },
+  {
+    id: '2027-nwobodo-cincinnati-sprint',
+    date: '2027-01-01',
+    tradeDate: '2026-12-30',
+    type: 'GAM_TRADED_OUT',
+    amount: 250_000,
+    amountEstimated: false,
+    description: 'GAM sent (2027 Sprint Season) to FC Cincinnati in Obinna Nwobodo trade',
+    relatedPlayer: 'Obinna Nwobodo',
+    counterparty: 'FC Cincinnati',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-for-midfielder-obinna-nwobodo',
+    notes: 'Cincinnati can also receive up to $500K in conditional GAM if performance incentives are met.',
+    verified: true,
+  },
+  {
+    id: '2027-nwobodo-cincinnati-2027-28',
+    date: '2027-07-01',
+    tradeDate: '2026-12-30',
+    type: 'GAM_TRADED_OUT',
+    amount: 150_000,
+    amountEstimated: false,
+    description: 'GAM sent (2027-28 season) to FC Cincinnati in Obinna Nwobodo trade',
+    relatedPlayer: 'Obinna Nwobodo',
+    counterparty: 'FC Cincinnati',
+    source: 'https://www.austinfc.com/news/austin-fc-trades-for-midfielder-obinna-nwobodo',
+    notes: 'Second part of $400K in guaranteed GAM.',
     verified: true,
   },
 ];
