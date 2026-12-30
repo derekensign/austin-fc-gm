@@ -10,7 +10,7 @@
 import type { MLSStanding } from '@/lib/data-sources/mls-scraper';
 
 /** ISO timestamp of the last refresh. */
-export const MLS_STANDINGS_LAST_UPDATED = '2026-12-30T16:49:08.547Z';
+export const MLS_STANDINGS_LAST_UPDATED = '2026-12-30T20:13:14.274Z';
 
 /** Season these standings describe. */
 export const MLS_STANDINGS_SEASON = 2026;
