@@ -23,6 +23,8 @@
  * - Two international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)
  * - IN:  Matthew Van Horn — rights from Colorado for $100K 2027 GAM + $100K 2028 GAM + up to $125K
  *        conditional GAM, then signed to a Supplemental contract (Dec 26, 2026)
+ * - IN:  Obinna Nwobodo — trade with FC Cincinnati for $250K 2027 Sprint Season GAM + $150K
+ *        2027-28 season GAM + up to $500K conditional GAM (Dec 30, 2026)
  * SuperDraft 2027 picks (Possu, Garcia, Evans) are unsigned and are not listed.
  *
  * ⚠️ Cap figures still use the 2026 budget and charges in MLS_2026_RULES.
@@ -112,6 +114,7 @@ export const countryFlags: Record<string, string> = {
   'Portugal': '🇵🇹',
   'Italy': '🇮🇹',
   'Jamaica': '🇯🇲',
+  'Nigeria': '🇳🇬',
   'Ecuador': '🇪🇨',
   'Peru': '🇵🇪',
   'Chile': '🇨🇱',
@@ -281,6 +284,7 @@ export const AUSTIN_FC_2026_TRANSACTIONS = {
     'Jack Elliott acquired from Chicago Fire for $500K 2027 GAM, half in January and half in July (Dec 22, 2026)',
     'Two 2027 Sprint Season international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)',
     'Matthew Van Horn signed after his rights came from Colorado for $100K 2027 GAM + $100K 2028 GAM + up to $125K conditional GAM (Dec 26, 2026)',
+    'Obinna Nwobodo acquired from FC Cincinnati for $250K 2027 Sprint Season GAM + $150K 2027-28 season GAM + up to $500K conditional GAM (Dec 30, 2026)',
   ],
 };
 
@@ -793,6 +797,37 @@ export const austinFCRoster: AustinFCPlayer[] = [
     acquisitionDate: 'Dec 26, 2026',
     previousClub: 'Georgetown University',
     gamTransferFee: 200_000,
+  },
+  {
+    id: 35,
+    name: 'Obinna Nwobodo',
+    firstName: 'Obinna',
+    lastName: 'Nwobodo',
+    number: null,
+    position: 'CDM',
+    positionGroup: 'MID',
+    age: 30,  // Born November 29, 1996
+    nationality: 'Nigeria',
+    countryCode: 'NG',
+    photo: '', // No club headshot published yet
+    baseSalary: 1_500_000,  // MLSPA Oct 2026 (with Cincinnati)
+    guaranteedCompensation: 1_849_724,
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 1_849_724, // Above the max charge, so it needs a TAM/GAM buydown
+    contractEnd: 'Dec 2027',  // Club option for 2028
+    designation: 'Senior',
+    rosterSlot: 'Senior',
+    isInternational: false, // Counts as a domestic player
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 1_500_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Dec 30, 2026',
+    previousClub: 'FC Cincinnati',
+    gamTransferFee: 400_000,  // Guaranteed GAM
   },
   {
     id: 20,
