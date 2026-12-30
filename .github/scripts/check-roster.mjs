@@ -1,4 +1,4 @@
-/** Checks a roster update before it is published by .github/workflows/publish-roster-news.yml. */
+/** Checks a roster update. Run by .github/workflows/check-roster-update.yml before it is published. */
 import {
   austinFCRoster as roster,
   austinFCLoanedOut as loaned,
