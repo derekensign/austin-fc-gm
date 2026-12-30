@@ -2,71 +2,52 @@ name: Publish roster news
 
 # Merges a roster update without a person approving it, but only when it comes from a
 # claude/roster-news-* branch in this repository, changes nothing except the roster data files
-# below, and passes every check. Anything else stays open for a person.
+# below, and passed "Check roster update". Anything else stays open for a person.
 #
-# pull_request_target runs this file as it is on main, so a pull request cannot change these rules.
+# workflow_run uses this file as it is on main, so a pull request cannot change these rules. A pull
+# request that edits the checks themselves fails the file list. No pull request code runs here.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: [Check roster update]
+    types: [completed]
 
 permissions: {}
 
 concurrency:
-  group: publish-roster-news-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: publish-roster-news
 
 jobs:
-  check:
-    if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.base.ref == 'main' &&
-      startsWith(github.event.pull_request.head.ref, 'claude/roster-news-') &&
-      !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - name: Only roster data files changed
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | "\(.status) \(.filename)"' > changed.txt
-          cat changed.txt
-          test -s changed.txt
-          if grep -vxE 'modified src/data/(austin-fc-roster|austin-fc-allocation-money|valuations)\.ts' changed.txt; then
-            echo '::error::This changes something other than the roster data, so a person has to review it.'
-            exit 1
-          fi
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - run: node .github/scripts/check-roster.mjs
-      - env:
-          PUPPETEER_SKIP_DOWNLOAD: 'true'
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-        run: |
-          npm ci --no-audit --no-fund
-          npx tsc --noEmit
-          npx next build
-
-  # Pushing to main makes Vercel publish the site.
   publish:
-    needs: check
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'claude/roster-news-')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
     steps:
+      # Pushing to main makes Vercel publish the site.
       - env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          CHECKED: ${{ github.event.pull_request.head.sha }}
-        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$CHECKED"
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CHECKED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number,headRefOid,isDraft,isCrossRepository \
+            --jq ".[] | select(.headRefOid == \"$CHECKED\" and (.isDraft or .isCrossRepository | not)) | .number")
+          if ! [[ "$pr" =~ ^[0-9]+$ ]]; then
+            echo "::error::No single open pull request matches the version that was checked."
+            exit 1
+          fi
+          gh api --paginate "repos/$GH_REPO/pulls/$pr/files" --jq '.[] | "\(.status) \(.filename)"' > changed.txt
+          cat changed.txt
+          test -s changed.txt
+          if grep -vxE 'modified src/data/(austin-fc-roster|austin-fc-allocation-money|valuations)\.ts' changed.txt; then
+            echo '::error::This changes something other than the roster data, so a person has to review it.'
+            exit 1
+          fi
+          gh pr merge "$pr" --squash --match-head-commit "$CHECKED"
