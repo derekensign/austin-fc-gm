@@ -13,7 +13,7 @@ import {
   getSupplementalRoster,
   formatSalary
 } from './austin-fc-roster';
-import { AUSTIN_FC_2026_ALLOCATION_POSITION } from './austin-fc-allocation-money';
+import { getAllocationPosition } from './allocation-calculator';
 
 export interface SalaryCapRules {
   salaryBudget: number;
@@ -106,7 +106,7 @@ export function getAustinFCCompliance(): RosterCompliance {
   const supplemental = getSupplementalRoster();
   const intl = getInternationalPlayers();
   const homegrown = getHomegrownPlayers();
-  const allocPosition = AUSTIN_FC_2026_ALLOCATION_POSITION;
+  const allocPosition = getAllocationPosition();
   
   return {
     seniorRoster: { 

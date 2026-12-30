@@ -86,7 +86,7 @@ export function SalaryCapCard() {
         <div>
           {(() => {
             // Calculate dynamic values based on slider state
-            const preBuydownCharge = cap.totalBudgetCharge;
+            const preBuydownCharge = cap.preBuydownCharge;
             const buydownsNeeded = Math.max(0, preBuydownCharge - MLS_2026_RULES.salaryBudget);
             const buydownsApplied = dynamicAlloc.tam.used + dynamicAlloc.gam.used;
             const finalBudgetCharge = Math.max(0, preBuydownCharge - buydownsApplied);
@@ -217,7 +217,7 @@ export function SalaryCapCard() {
             <div className="space-y-1 text-[11px]">
               {(() => {
                 // Calculate only GAM NEEDED for compliance (not max applied)
-                const preBuydownCharge = cap.totalBudgetCharge;
+                const preBuydownCharge = cap.preBuydownCharge;
                 const totalBuydownNeeded = Math.max(0, preBuydownCharge - MLS_2026_RULES.salaryBudget);
                 const gamNeededForCompliance = Math.max(0, totalBuydownNeeded - dynamicAlloc.tam.used);
                 const freeGAM = dynamicAlloc.gam.total - gamNeededForCompliance;
@@ -293,7 +293,7 @@ export function SalaryCapCard() {
           <div className="bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20 rounded p-2.5">
             {(() => {
               // Calculate free GAM (only needed for compliance)
-              const preBuydownCharge = cap.totalBudgetCharge;
+              const preBuydownCharge = cap.preBuydownCharge;
               const totalBuydownNeeded = Math.max(0, preBuydownCharge - MLS_2026_RULES.salaryBudget);
               const gamNeededForCompliance = Math.max(0, totalBuydownNeeded - dynamicAlloc.tam.used);
               const freeGAM = dynamicAlloc.gam.total - gamNeededForCompliance;

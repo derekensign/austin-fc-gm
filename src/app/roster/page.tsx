@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Search, ArrowUpDown, Globe, Star, Users, DollarSign, Trophy, Calendar } from 'lucide-react';
 import { roster, salaryCap, getDPs, getU22Players, getInternationalPlayers } from '@/data/roster';
-import { austinFCLoanedOut, formatSalary } from '@/data/austin-fc-roster';
+import { AUSTIN_FC_ROSTER_UPDATED, austinFCLoanedOut, formatSalary } from '@/data/austin-fc-roster';
 
 type SortField = 'name' | 'position' | 'salary' | 'budgetCharge' | 'age' | 'marketValue';
 type SortOrder = 'asc' | 'desc';
@@ -158,7 +158,7 @@ export default function RosterPage() {
           {austinFCLoanedOut.length > 0 && ` • ${austinFCLoanedOut.length} out on loan`}
         </p>
         <p className="text-white/40 text-xs mt-1">
-          Sprint Season squad as of Dec 25, 2026. Cap figures use 2026 limits until MLS
+          Sprint Season squad as of {AUSTIN_FC_ROSTER_UPDATED}. Cap figures use 2026 limits until MLS
           publishes Sprint Season rules.
         </p>
       </motion.div>
@@ -542,7 +542,7 @@ export default function RosterPage() {
             <span className="text-white/60">
               {estimatedSalaryPlayers.map((player) => player.name).join(', ')}
             </span>
-            . Their current deals are not in the October 2025 MLSPA salary guide.
+            . Their current deals were not in the October 2026 MLSPA salary guide.
           </p>
         )}
         {estimatedValuePlayers.length > 0 && (

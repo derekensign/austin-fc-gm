@@ -309,9 +309,11 @@ International slots come from `AUSTIN_FC_INTL_SLOTS_TOTAL` (10 for the 2027 Spri
 
 ## Estimated-salary asterisks
 
-Three players have **no entry in the October 2025 MLSPA salary guide** because they signed after it
-published, so their salary and resulting budget charge are our own estimates: **Jorge Alastuey**
-($88,025 reserve min), **Facundo Torres** ($2.0M), **Przemysław Płacheta** ($500K).
+Salaries come from the MLSPA guide at https://www.mlsplayers.org/salary-guide (plain HTML table, latest release:
+October 9, 2026). It covers everyone under MLS contract, so look up new arrivals from other MLS clubs there. Guilherme
+Biro is listed as "Guilherme da Trindade Dubas". Four players still carry estimates: **Giancarlo Sacaza**,
+**Eze Onuoha** and **Matthew Van Horn** joined later (league minimums), and **Christian Ramirez** signed a new deal
+on October 16, so the published figure is for the old one.
 
 A `salaryEstimated?: boolean` flag on `AustinFCPlayer` marks them, and it is surfaced everywhere a
 figure appears so a viewer can tell a guess from a sourced number:

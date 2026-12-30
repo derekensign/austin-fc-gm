@@ -139,12 +139,12 @@ export interface MergedLeagueRosters {
 // ============================================================================
 // MLSPA SALARY DATA
 // 
-// Comprehensive salary data imported from @/data/mlspa-salaries-2025.ts
-// Source: https://mlsplayers.org/resources/salary-guide
-// Release Date: October 2025
+// Comprehensive salary data imported from @/data/mlspa-salaries-scraped.ts
+// Source: https://www.mlsplayers.org/salary-guide
+// Release Date: October 9, 2026
 // ============================================================================
 
-// Use the comprehensive scraped salary data (944 players from mlsplayers.org)
+// Use the comprehensive scraped salary data (players from mlsplayers.org)
 // Note: The scraped data uses full team names, so we normalize them to abbreviations
 const MLSPA_SALARIES_NORMALIZED: MLSPASalaryEntry[] = MLSPA_SALARIES.map(s => ({
   ...s,
@@ -320,7 +320,7 @@ export async function getMergedRosters(forceRefresh = false): Promise<MergedLeag
     lastUpdated: new Date().toISOString(),
     sources: {
       rosters: rosters.source,
-      salaries: 'MLSPA Salary Guide (October 2025)',
+      salaries: 'MLSPA Salary Guide (October 2026)',
     },
   };
   

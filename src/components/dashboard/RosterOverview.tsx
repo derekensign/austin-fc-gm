@@ -386,14 +386,14 @@ export function RosterOverview() {
           ) : (
             <span>💰{' '}
               <a 
-                href="https://mlsplayers.org/resources/salary-guide" 
+                href="https://www.mlsplayers.org/salary-guide" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-green-400 hover:text-green-300 underline"
               >
                 MLSPA
               </a>
-              <span className="hidden sm:inline"> (Oct 2025)</span>
+              <span className="hidden sm:inline"> (Oct 2026)</span>
             </span>
           )}
         </div>

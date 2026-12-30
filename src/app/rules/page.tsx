@@ -14,7 +14,7 @@ import {
   getCapSpaceWithAllocation,
   calculateTransferGAM
 } from '@/data/rules';
-import { AUSTIN_FC_2026_ALLOCATION_POSITION } from '@/data/austin-fc-allocation-money';
+import { getAllocationPosition } from '@/data/allocation-calculator';
 
 export default function TransferCalculatorPage() {
   const [signingCalc, setSigningCalc] = useState({
@@ -74,7 +74,7 @@ export default function TransferCalculatorPage() {
   const signingResult = canSignPlayer(signingCalc);
   const saleResult = calculateTransferGAM(saleCalc);
   const totalCapSpace = getCapSpaceWithAllocation();
-  const allocPosition = AUSTIN_FC_2026_ALLOCATION_POSITION;
+  const allocPosition = getAllocationPosition();
 
   return (
     <div className="p-4 md:p-6 stripe-pattern min-h-screen">

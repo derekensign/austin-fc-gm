@@ -127,6 +127,15 @@
       "releaseSeason": "spring",
       "totalPlayers": 916,
       "source": "https://web.archive.org/web/20260512205327/https://mlsplayers.org/resources/salary-guide"
+    },
+    {
+      "label": "2026-10-09",
+      "caption": "2026 MLS Player Salaries As of October 9, 2026",
+      "releaseDate": "October 9, 2026",
+      "releaseYear": 2026,
+      "releaseSeason": "fall",
+      "totalPlayers": 970,
+      "source": "https://www.mlsplayers.org/salary-guide"
     }
   ],
   "definitiveByYear": {
@@ -137,6 +146,6 @@
     "2023": "2023-09-15",
     "2024": "2024-09-13",
     "2025": "2025-10-01",
-    "2026": "2026-04-16"
+    "2026": "2026-10-09"
   }
 }

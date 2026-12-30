@@ -51,11 +51,11 @@ export default function Dashboard() {
         />
         <StatCard
           title="Budget Charge"
-          value={formatSalary(cap.totalBudgetCharge)}
-          subtitle={`needs ${formatSalary(Math.max(0, cap.totalBudgetCharge - MLS_2026_RULES.salaryBudget))} TAM/GAM`}
+          value={formatSalary(cap.preBuydownCharge)}
+          subtitle={`needs ${formatSalary(Math.max(0, cap.preBuydownCharge - MLS_2026_RULES.salaryBudget))} TAM/GAM`}
           icon={DollarSign}
           trend={{ 
-            value: cap.totalBudgetCharge <= MLS_2026_RULES.salaryBudget 
+            value: cap.preBuydownCharge <= MLS_2026_RULES.salaryBudget 
               ? `${formatSalary(cap.capSpaceRemaining)} under cap` 
               : `Compliant after buydowns`, 
             isPositive: true 

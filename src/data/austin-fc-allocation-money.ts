@@ -247,7 +247,7 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     'Wolff sale to Sporting KC: $0 GAM - intra-MLS cash trade, proceeds go to ownership',
     'Driussi sale: $0 GAM (DP not eligible to be bought down)',
     'TAM used first for buydowns before GAM',
-    'Pre-buydown senior charge $8.12M needs ~$1.70M buydown to fit $6.425M budget',
+    'Buydowns needed are calculated from the current roster in allocation-calculator.ts',
     'Third DP distribution: $0 (using all 3 DP slots)',
     'Model A (3 DPs + 3 U22) assumed - no $2M U22 model bonus',
     'Only 1 U22 slot is filled after the Wolff sale and the Dubersarsky loan',

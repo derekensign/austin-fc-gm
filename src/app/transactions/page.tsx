@@ -22,9 +22,9 @@ import {
   getGAMBalanceByYear,
   getTAMBalanceByYear,
   AllocationTransaction,
-  MLS_ALLOCATION_BY_YEAR,
-  AUSTIN_FC_2026_ALLOCATION_POSITION
+  MLS_ALLOCATION_BY_YEAR
 } from '@/data/austin-fc-allocation-money';
+import { getAllocationPosition } from '@/data/allocation-calculator';
 import { formatSalary } from '@/data/austin-fc-roster';
 
 function TransactionCard({ transaction }: { transaction: AllocationTransaction }) {
@@ -223,7 +223,7 @@ export default function TransactionsPage() {
     .filter(y => y >= MIN_DISPLAY_YEAR)
     .sort((a, b) => b - a);
   
-  const allocPosition = AUSTIN_FC_2026_ALLOCATION_POSITION;
+  const allocPosition = getAllocationPosition();
   
   // Get non-annual transactions sorted by date, filtered to 2024+
   const allTransactions = austinFCAllocationHistory
@@ -507,7 +507,7 @@ export default function TransactionsPage() {
               </li>
               <li>
                 <a 
-                  href="https://mlsplayers.org/resources/salary-guide" 
+                  href="https://www.mlsplayers.org/salary-guide" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-[var(--verde)] hover:text-[var(--verde-light)] flex items-center gap-1"
