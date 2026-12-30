@@ -2,7 +2,7 @@ import { anthropic } from '@ai-sdk/anthropic';
 import { streamText } from 'ai';
 import { headers } from 'next/headers';
 import { getRulesContext, rosterConstructionModels, designatedPlayerRules, u22InitiativeRules, allocationMoney, internationalSlots, freeAgencyRules, homegrownRules, tradeRules } from '@/data/mls-rules-2025';
-import { austinFCRoster, austinFCLoanedOut, MLS_2026_RULES, AUSTIN_FC_2026_TRANSACTIONS, AUSTIN_FC_INTL_SLOTS_ACQUIRED, AUSTIN_FC_INTL_SLOTS_TOTAL } from '@/data/austin-fc-roster';
+import { austinFCRoster, austinFCLoanedOut, MLS_2026_RULES, AUSTIN_FC_2026_TRANSACTIONS, AUSTIN_FC_INTL_SLOTS_ACQUIRED, AUSTIN_FC_INTL_SLOTS_TOTAL, AUSTIN_FC_ROSTER_UPDATED } from '@/data/austin-fc-roster';
 import { getMergedRosters, generateMergedRosterSummaryForAI, getMLSPASalariesCount } from '@/lib/data-sources/mls-merged-rosters';
 import { ALL_TRANSFERS, getTransferStats, getMLSTeams } from '@/data/mls-transfers-all';
 
@@ -98,7 +98,7 @@ function generateRosterContext() {
   return `
 ==============================================================================
 AUSTIN FC 2027 SPRINT SEASON ROSTER (ACTUAL DATA - SOURCE OF TRUTH)
-Source: MLSPA Salary Guide (Oct 2025) + austinfc.com/roster + club press releases (Last Updated: December 30, 2026).
+Source: MLSPA Salary Guide (Oct 2026) + austinfc.com/roster + club press releases (Last Updated: ${AUSTIN_FC_ROSTER_UPDATED}).
 The cap math below still uses the 2026 budget and charges, so say so when you cite it for 2027.
 ==============================================================================
 
@@ -106,7 +106,7 @@ CURRENT ROSTER (${austinFCRoster.length} players):
 ${rosterList}
 
 ⚠️ Salaries tagged [ESTIMATED] are NOT from the MLSPA salary guide - they are our own estimate for
-players signed after the October 2025 release (${estimatedSalaryNames || 'none currently'}). Always
+players signed after the October 9, 2026 release (${estimatedSalaryNames || 'none currently'}). Always
 say the figure is an estimate when you cite one, and never present it as a published number.
 
 OUT ON LOAN (${austinFCLoanedOut.length} players - under contract, NOT available for selection,
@@ -199,7 +199,7 @@ INSTRUCTIONS FOR ANSWERING QUESTIONS
 6. For TRANSFER FEE questions: Use the Transfermarkt data to discuss market values, source leagues, and comparable signings.
 7. When discussing potential signings from abroad, reference similar transfers from the database for fee benchmarks.
 8. For market analysis: The transfer data shows where MLS clubs are buying from (England, Argentina, Brazil are top sources).
-9. If a player isn't in our data (very recent signing), note that salary data is from the MLSPA October 2025 release and may not include 2026 signings.
+9. If a player isn't in our data (very recent signing), note that salary data is from the MLSPA October 2026 release and may not include signings after October 9, 2026.
 
 REMEMBER: You are a GM assistant with REAL Austin FC data and MLS-wide salary data. Be accurate, not creative with numbers.`;
 
@@ -288,14 +288,14 @@ async function generateMLSContext(): Promise<string> {
 MLS LEAGUE-WIDE ROSTER & SALARY DATA (SOURCE: MLSPA + mlssoccer.com)
 Total Players in Database: ${totalPlayers}
 Data Sources: 
-- Salaries: MLSPA Salary Guide (October 2025 release)
+- Salaries: MLSPA Salary Guide (October 2026 release)
 - Rosters: mlssoccer.com (current as of January 2026)
 ==============================================================================
 
 ${summary}
 
 ⚠️ NOTES ON MLS-WIDE DATA:
-- Salary data is from MLSPA October 2025 release - some transfers have occurred since
+- Salary data is from MLSPA October 2026 release - some transfers have occurred since
 - Use this data for general comparisons and trade value discussions
 - For Austin FC specifics, always defer to the Austin FC roster section above
 `;

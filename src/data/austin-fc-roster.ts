@@ -2,7 +2,7 @@
  * Austin FC Roster Data (2026 Season)
  * 
  * DATA SOURCES:
- * - Salaries: MLSPA Salary Guide (mlsplayers.org/resources/salary-guide) - SOURCE OF TRUTH
+ * - Salaries: MLSPA Salary Guide (mlsplayers.org/salary-guide), October 9, 2026 release - SOURCE OF TRUTH
  * - Roster/Designations: https://www.austinfc.com/roster/
  * - Cap Hit Calculations: The North End Podcast Spreadsheet (HIGH CONFIDENCE)
  * - Transactions: Official Austin FC press releases
@@ -30,7 +30,6 @@
  * SUMMER 2026 WINDOW MOVES REFLECTED HERE:
  * - OUT: Robert Taylor (#16) — contract buyout exercised (June 16, 2026)
  * - IN:  Przemysław Płacheta (#77) — signed as free agent from Oxford United (June 30, 2026)
- *        ⚠️ Salary/budget charge are ESTIMATES pending updated MLSPA data.
  * - OUT: Intl roster slot traded to Real Salt Lake for $235K 2026 GAM (July 1, 2026).
  *        Austin regains the slot at the conclusion of the 2026 season.
  * - OUT: Dani Pereira (#8) — traded to CF Montréal for $1.4M 2026 GAM, $700K 2027 GAM
@@ -216,6 +215,9 @@ export interface AustinFCPlayer {
   };
 }
 
+/** Date of the last roster, contract or salary change. Shown on the roster page. */
+export const AUSTIN_FC_ROSTER_UPDATED = 'December 30, 2026';
+
 // MLS 2026 Constants (from CBA via North End Podcast)
 export const MLS_2026_RULES = {
   salaryBudget: 6_425_000,        // Up from $5.95M in 2025
@@ -301,11 +303,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('f2ypm06gn5w2f4iirxtc.jpg'),
-    baseSalary: 484_500,  // MLSPA Oct 2025
-    guaranteedCompensation: 507_313,  // MLSPA Oct 2025
+    baseSalary: 600_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 631_667,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 507_313,
+    budgetCharge: 631_667,
     contractEnd: 'Dec 2027',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -328,8 +330,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Poland',
     countryCode: 'PL',
     photo: playerImg('nhqhzjqc3vqolxha9l3u.jpg'),
-    baseSalary: 125_000,  // MLSPA via North End
-    guaranteedCompensation: 125_000,  // MLSPA via North End
+    baseSalary: 175_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 175_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental / On Loan
@@ -357,8 +359,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Denmark',
     countryCode: 'DK',
     photo: playerImg('cwzhp2i50frbonlbvdte.jpg'),
-    baseSalary: 550_000,  // MLSPA Oct 2025
-    guaranteedCompensation: 550_000,  // MLSPA Oct 2025
+    baseSalary: 550_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 550_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 550_000,
@@ -384,11 +386,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Ukraine',
     countryCode: 'UA',
     photo: playerImg('w63e9eh5uia35poif8xl.jpg'),
-    baseSalary: 500_000,  // MLSPA Oct 2025
-    guaranteedCompensation: 505_000,  // MLSPA Oct 2025
+    baseSalary: 575_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 580_000,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 505_000,
+    budgetCharge: 580_000,
     contractEnd: 'Dec 2027',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -411,11 +413,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Ireland',
     countryCode: 'IE',
     photo: playerImg('igebxuczvarhlmfcv8ql.jpg'),
-    baseSalary: 375_000,  // MLSPA Oct 2025
-    guaranteedCompensation: 375_000,  // MLSPA Oct 2025
+    baseSalary: 400_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 400_000,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 375_000,
+    budgetCharge: 400_000,
     contractEnd: 'Dec 2028',  // Extended Jan 2026
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -438,11 +440,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Brazil',
     countryCode: 'BR',
     photo: playerImg('awozbyayezep4xhyt38l.jpg'),
-    baseSalary: 275_000,  // MLSPA Oct 2025
-    guaranteedCompensation: 275_000,  // MLSPA Oct 2025
+    baseSalary: 325_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 325_000,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 275_000,
+    budgetCharge: 325_000,
     contractEnd: 'Dec 2027',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -465,8 +467,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Serbia',
     countryCode: 'RS',
     photo: playerImg('ltbltnisldc52exelynm.jpg'),
-    baseSalary: 337_500,  // MLSPA via North End
-    guaranteedCompensation: 347_500,  // MLSPA via North End
+    baseSalary: 325_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 335_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 200_000, // U22 fixed charge
@@ -492,11 +494,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('wcclruzpsgwzppyokrav.jpg'),
-    baseSalary: 150_000,
-    guaranteedCompensation: 175_000,
+    baseSalary: 225_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 225_000,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 175_000,
+    budgetCharge: 225_000,
     contractEnd: 'Dec 2027',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -521,7 +523,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'England',
     countryCode: 'GB-ENG',
     photo: '', // No club headshot published yet
-    baseSalary: 960_511,  // MLSPA Oct 2025 (with Chicago)
+    baseSalary: 960_511,  // MLSPA Oct 2026 (with Chicago)
     guaranteedCompensation: 1_054_275,
     tamApplied: 0,
     gamApplied: 0,
@@ -583,7 +585,7 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('hzn74gi1vavc4damdoqq.jpg'),
-    baseSalary: 88_025,  // MLSPA Oct 2025 (with Nashville); contractEnd is the end of the loan
+    baseSalary: 88_025,  // MLSPA Oct 2026
     guaranteedCompensation: 97_470,
     tamApplied: 0,
     gamApplied: 0,
@@ -651,11 +653,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Sweden',
     countryCode: 'SE',
     photo: playerImg('ggsjiamsopn1arakfbaq.jpg'),
-    baseSalary: 550_000,  // MLSPA via North End
-    guaranteedCompensation: 550_000,  // MLSPA via North End
+    baseSalary: 650_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 650_000,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 550_000,
+    budgetCharge: 650_000,
     contractEnd: 'Dec 2027',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -683,8 +685,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('cfsrvw93xwexvcqmfg6q.jpg'),
-    baseSalary: 113_400,  // MLSPA via North End (senior min)
-    guaranteedCompensation: 115_000,  // MLSPA via North End
+    baseSalary: 125_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 136_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental
@@ -714,8 +716,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('tfqgoraytsufazgfujqo.jpg'),
-    baseSalary: 88_025,  // Reserve minimum per North End
-    guaranteedCompensation: 88_025,  // Reserve minimum per North End
+    baseSalary: 88_025,  // MLSPA Oct 2026
+    guaranteedCompensation: 90_025,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental
@@ -741,9 +743,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Spain',
     countryCode: 'ES',
     photo: playerImg('tt1aio3rjfwvwv2om3j4.png'),
-    baseSalary: 88_025,  // ESTIMATED: reserve minimum (supplemental roster, no MLSPA entry yet)
-    guaranteedCompensation: 88_025,  // ESTIMATED: reserve minimum
-    salaryEstimated: true,
+    baseSalary: 88_025,  // MLSPA Oct 2026
+    guaranteedCompensation: 88_025,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental roster - does not count against the salary budget
@@ -805,15 +806,15 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Honduras',
     countryCode: 'HN',
     photo: playerImg('hjh17xntrzmyvzcfof1d.jpg'),
-    baseSalary: 325_000,
-    guaranteedCompensation: 375_000,
+    baseSalary: 500_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 528_625,
     // ⚠️ CRITICAL: Cash trade fee IS amortized and added to budget charge per MLS CBA rules!
     // $1.5M cash / 3.5 years guaranteed = ~$428K/year amortized
-    // TAM Strategy: MAX OUT to $150K minimum per MLS rules ($803K - $150K = $653K TAM)
-    tamApplied: 653_000,  // MAX TAM: Buy down to $150K minimum (was $428K, now maxed out)
+    // Assumes a maximum TAM buydown to the $150K minimum ($957K - $150K = $807K TAM)
+    tamApplied: 806_625,  // ASSUMED: buys down to the $150K minimum
     gamApplied: 0,
     budgetCharge: 150_000, // After MAX TAM buydown - minimal cap hit!
-    trueBudgetCharge: 803_000, // $375K salary + $428K amortized = $803K (at TAM threshold)
+    trueBudgetCharge: 956_625, // $529K salary + $428K amortized
     contractEnd: 'Dec 2029',
     designation: 'TAM',  // TAM player - maxed out buydown to $150K
     rosterSlot: 'Senior',
@@ -851,9 +852,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Uruguay',
     countryCode: 'UY',
     photo: playerImg('lcaq4vr21i5jecdxxdq1.jpg'),
-    baseSalary: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
-    guaranteedCompensation: 2_000_000,  // ESTIMATE - actual salary TBD until MLSPA Spring 2026 release
-    salaryEstimated: true,
+    baseSalary: 3_360_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 4_405_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 803_125, // 2026 DP max cap charge
@@ -881,8 +881,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('c8srsrempb1uh8xppfgd.jpg'),
-    baseSalary: 3_200_000,  // MLSPA via North End
-    guaranteedCompensation: 3_551_778,  // MLSPA via North End
+    baseSalary: 3_350_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 3_701_778,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 803_125, // 2026 DP max cap charge
@@ -908,8 +908,8 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Albania',
     countryCode: 'AL',
     photo: playerImg('ed5ks5n9r4cz4yiufpgt.jpg'),
-    baseSalary: 1_520_000,  // MLSPA via North End
-    guaranteedCompensation: 2_225_000,  // MLSPA via North End
+    baseSalary: 1_600_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 2_305_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 803_125, // 2026 DP max cap charge
@@ -937,12 +937,12 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('bkrs1fmm2spnzoyn8jb2.jpg'),
-    baseSalary: 113_400,  // ESTIMATED: senior minimum, new contract salary undisclosed
-    guaranteedCompensation: 113_400,  // ESTIMATED: senior minimum
+    baseSalary: 525_000,  // ESTIMATED: MLSPA Oct 2026 figure for the old deal; new contract undisclosed
+    guaranteedCompensation: 575_000,
     salaryEstimated: true,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 113_400, // ESTIMATED: moves to a Senior slot for 2027
+    budgetCharge: 575_000, // ESTIMATED: moves to a Senior slot for 2027
     contractEnd: 'Jun 2028',
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -967,12 +967,11 @@ export const austinFCRoster: AustinFCPlayer[] = [
     nationality: 'Poland',
     countryCode: 'PL',
     photo: playerImg('ma4hwcgktjwvwf9tkui3.png'),
-    baseSalary: 500_000,  // ESTIMATED — free agent signing, pending MLSPA salary guide
-    guaranteedCompensation: 500_000,  // ESTIMATED — pending MLSPA salary guide
-    salaryEstimated: true,
+    baseSalary: 600_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 681_000,
     tamApplied: 0,
     gamApplied: 0,
-    budgetCharge: 500_000,  // ESTIMATED — Senior roster charge, no buydown confirmed yet
+    budgetCharge: 681_000,  // Senior roster charge, no buydown confirmed yet
     contractEnd: 'Dec 2029',  // Through 2028-29 season with 2029-30 option
     designation: 'Senior',
     rosterSlot: 'Senior',
@@ -1008,8 +1007,8 @@ export const austinFCLoanedOut: AustinFCPlayer[] = [
     nationality: 'Argentina',
     countryCode: 'AR',
     photo: playerImg('utfax9yd1fqcnvxebrpv.jpg'),
-    baseSalary: 275_000,  // MLSPA via North End
-    guaranteedCompensation: 297_986,  // MLSPA via North End
+    baseSalary: 325_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 347_986,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // On loan - U22 slot and budget charge freed for the loan duration
@@ -1044,8 +1043,8 @@ export const austinFCLoanedOut: AustinFCPlayer[] = [
     nationality: 'United States',
     countryCode: 'US',
     photo: playerImg('jffcxwhnikqc6rc60keg.jpg'),
-    baseSalary: 113_400,  // MLSPA via North End (senior min)
-    guaranteedCompensation: 113_400,  // MLSPA via North End
+    baseSalary: 120_000,  // MLSPA Oct 2026
+    guaranteedCompensation: 120_000,
     tamApplied: 0,
     gamApplied: 0,
     budgetCharge: 0, // Supplemental / GA - no budget charge either way
@@ -1122,6 +1121,8 @@ export interface RosterCapSummary {
   // Salary/Budget
   totalGuaranteedComp: number;  // What players actually earn
   totalBudgetCharge: number;   // What counts against cap
+  /** Charge before any TAM/GAM, so buydowns are not counted twice against the budget. */
+  preBuydownCharge: number;
   capSpaceRemaining: number;
   capUsagePercent: number;
   
@@ -1194,6 +1195,7 @@ export function calculateRosterCapSummary(): RosterCapSummary {
     
     totalGuaranteedComp,
     totalBudgetCharge,
+    preBuydownCharge: totalBudgetCharge + tamGamBuydowns,
     capSpaceRemaining,
     capUsagePercent: Math.round((totalBudgetCharge / MLS_2026_RULES.salaryBudget) * 100),
     

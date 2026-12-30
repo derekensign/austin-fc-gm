@@ -5,7 +5,7 @@
  *   - Fall release if available
  *   - Otherwise the most recent earlier release in that year (typically spring)
  *
- * The full set of all 14 releases is still archived at
+ * The full set of all 15 releases is still archived at
  * data/mlspa-historical/{label}.json — we just import the definitive ones
  * here for the dashboard. Use loadAllReleases() to access them all.
  */
@@ -17,7 +17,7 @@ import release2022 from '../../data/mlspa-historical/2022-09-02.json';
 import release2023 from '../../data/mlspa-historical/2023-09-15.json';
 import release2024 from '../../data/mlspa-historical/2024-09-13.json';
 import release2025 from '../../data/mlspa-historical/2025-10-01.json';
-import release2026 from '../../data/mlspa-historical/2026-04-16.json';
+import release2026 from '../../data/mlspa-historical/2026-10-09.json';
 
 export interface MLSPAHistoricalPlayer {
   firstName: string;

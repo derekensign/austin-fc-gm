@@ -234,3 +234,24 @@ export function getAllocationSummary() {
   };
 }
 
+/**
+ * The 2026 allocation position with buydowns and free GAM/TAM worked out from the current roster.
+ * Pages should use this rather than the estimates typed into AUSTIN_FC_2026_ALLOCATION_POSITION,
+ * which go stale whenever a salary changes.
+ */
+export function getAllocationPosition() {
+  const { tamUsed, gamUsed, tamRemaining, gamRemaining } = calculateAutoAllocation();
+  const position = AUSTIN_FC_2026_ALLOCATION_POSITION;
+  return {
+    ...position,
+    gam: { ...position.gam, estimatedBuydownsNeeded: gamUsed, freeGAM: gamRemaining },
+    tam: { ...position.tam, estimatedBuydownsUsed: tamUsed, available: tamRemaining },
+    combined: {
+      freeGAM: gamRemaining,
+      freeTAM: tamRemaining,
+      totalFlexibility: gamRemaining + tamRemaining,
+      tradeableGAM: gamRemaining,
+      tradeableTAM: 0,
+    },
+  };
+}
