@@ -74,6 +74,7 @@ export const playerValuations: PlayerValuation[] = [
 ];
 
 export const recentTransfers: Transfer[] = [
+  { player: 'Matthew Van Horn', from: 'Colorado Rapids (rights)', to: 'Austin FC', fee: 200000, type: 'Transfer', date: '2026-12-26' },
   { player: 'Jack Elliott', from: 'Chicago Fire FC', to: 'Austin FC', fee: 500000, type: 'Transfer', date: '2026-12-22' },
   { player: 'Giancarlo Sacaza', from: 'FC Motagua', to: 'Austin FC', fee: 0, feeUndisclosed: true, type: 'Transfer', date: '2026-12-07' },
   { player: 'Eze Onuoha', from: 'SJK Seinäjoki', to: 'Austin FC', fee: 0, feeUndisclosed: true, type: 'Transfer', date: '2026-11-02' },

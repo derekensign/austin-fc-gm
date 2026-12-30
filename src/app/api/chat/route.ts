@@ -98,7 +98,7 @@ function generateRosterContext() {
   return `
 ==============================================================================
 AUSTIN FC 2027 SPRINT SEASON ROSTER (ACTUAL DATA - SOURCE OF TRUTH)
-Source: MLSPA Salary Guide (Oct 2025) + austinfc.com/roster + club press releases (Last Updated: December 25, 2026).
+Source: MLSPA Salary Guide (Oct 2025) + austinfc.com/roster + club press releases (Last Updated: December 30, 2026).
 The cap math below still uses the 2026 budget and charges, so say so when you cite it for 2027.
 ==============================================================================
 

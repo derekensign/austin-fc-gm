@@ -7,7 +7,7 @@
  * - Cap Hit Calculations: The North End Podcast Spreadsheet (HIGH CONFIDENCE)
  * - Transactions: Official Austin FC press releases
  * 
- * Last Updated: December 25, 2026
+ * Last Updated: December 30, 2026
  *
  * 2026-27 OFFSEASON MOVES REFLECTED HERE (roster is now the 2027 Sprint Season squad):
  * - LOAN IN: Chris Applewhite (#22) — from Nashville SC through June 2027 for $50K 2026 GAM,
@@ -21,6 +21,8 @@
  * - IN:  Giancarlo Sacaza — transfer from FC Motagua (Dec 7, 2026). Joins January 2027.
  * - IN:  Jack Elliott — trade with Chicago Fire for $500K 2027 GAM (Dec 22, 2026)
  * - Two international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)
+ * - IN:  Matthew Van Horn — rights from Colorado for $100K 2027 GAM + $100K 2028 GAM + up to $125K
+ *        conditional GAM, then signed to a Supplemental contract (Dec 26, 2026)
  * SuperDraft 2027 picks (Possu, Garcia, Evans) are unsigned and are not listed.
  *
  * ⚠️ Cap figures still use the 2026 budget and charges in MLS_2026_RULES.
@@ -276,6 +278,7 @@ export const AUSTIN_FC_2026_TRANSACTIONS = {
     'SuperDraft 2027 picks, not yet signed: Santi Possu (5th), Ronnie Garcia (35th), Jonathan Evans (65th) (Dec 21, 2026)',
     'Jack Elliott acquired from Chicago Fire for $500K 2027 GAM, half in January and half in July (Dec 22, 2026)',
     'Two 2027 Sprint Season international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)',
+    'Matthew Van Horn signed after his rights came from Colorado for $100K 2027 GAM + $100K 2028 GAM + up to $125K conditional GAM (Dec 26, 2026)',
   ],
 };
 
@@ -756,6 +759,39 @@ export const austinFCRoster: AustinFCPlayer[] = [
     marketValue: 300_000,
     acquisitionDate: 'Jul 31, 2026',
     previousClub: 'Austin FC II',
+  },
+  {
+    id: 34,
+    name: 'Matthew Van Horn',
+    firstName: 'Matthew',
+    lastName: 'Van Horn',
+    number: null,
+    position: 'CM',
+    positionGroup: 'MID',
+    age: 22,  // Born September 7, 2004
+    nationality: 'United States',
+    countryCode: 'US',
+    photo: playerImg('cgwubgsibwefruxtqqt6.png'),
+    baseSalary: 88_025,  // ESTIMATED: reserve minimum placeholder; salary undisclosed
+    guaranteedCompensation: 88_025,
+    salaryEstimated: true,
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 0, // Supplemental roster - does not count against the salary budget
+    // Guaranteed through the 2027 Sprint Season, options for 2027-28, 2028-29 and 2029-30
+    contractEnd: 'Jun 2027',
+    designation: 'Supplemental',
+    rosterSlot: 'Supplemental',
+    isInternational: false,
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 200_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Dec 26, 2026',
+    previousClub: 'Georgetown University',
+    gamTransferFee: 200_000,
   },
   {
     id: 20,
