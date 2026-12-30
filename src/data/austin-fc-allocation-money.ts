@@ -231,6 +231,10 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
       taylorConditionalToMiami: 50_000,
       elliottGAMToChicago: 500_000,      // $250K in January + $250K in July
       intlSlotsGAMToNewEngland: 600_000,
+      vanHornGAMToColorado: 100_000,
+    },
+    '2028': {
+      vanHornGAMToColorado: 100_000,
     },
   },
 
@@ -249,7 +253,7 @@ export const AUSTIN_FC_2026_ALLOCATION_POSITION = {
     'Only 1 U22 slot is filled after the Wolff sale and the Dubersarsky loan',
   ],
 
-  lastUpdated: '2026-12-25',
+  lastUpdated: '2026-12-30',
   sources: [
     'https://tacticsfreezone.substack.com/p/figuring-out-roughly-how-much-gam',
     'https://www.austinfc.com/news/',
@@ -283,15 +287,16 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     taylorConditionalToMiami: -50_000,
     elliottGAMToChicago: -500_000,
     intlSlotsGAMToNewEngland: -600_000,
+    vanHornGAMToColorado: -100_000,
 
     // Gross available (before buydowns)
-    grossAvailable: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000, // = $7,575,636
+    grossAvailable: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 100_000, // = $7,475,636
 
     // Estimated for cap compliance (will vary based on roster)
     estimatedBuydownsNeeded: 1_500_000,
 
     // Free GAM after compliance
-    freeGAM: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 1_500_000, // = $6,075,636
+    freeGAM: 3_921_000 + 250_000 + 4_404_636 + 700_000 - 550_000 - 50_000 - 500_000 - 600_000 - 100_000 - 1_500_000, // = $5,975,636
   },
   
   // =====================================================
@@ -310,11 +315,11 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
   // COMBINED FLEXIBILITY (PROJECTED)
   // =====================================================
   combined: {
-    freeGAM: 6_075_636,
+    freeGAM: 5_975_636,
     freeTAM: 525_000,
-    totalFlexibility: 6_075_636 + 525_000, // = $6,600,636
+    totalFlexibility: 5_975_636 + 525_000, // = $6,500,636
 
-    tradeableGAM: 6_075_636,
+    tradeableGAM: 5_975_636,
     tradeableTAM: 0,
   },
 
@@ -329,11 +334,12 @@ export const AUSTIN_FC_2027_ALLOCATION_POSITION = {
     'Must pay $50K conditional GAM to Miami (Taylor trade)',
     'Must pay $500K GAM to Chicago (Elliott trade): $250K in January, $250K in July',
     'Must pay $600K GAM to New England for two international slots',
+    'Must pay $100K GAM to Colorado (Van Horn trade), plus $100K in 2028 and up to $125K conditional',
     'Separate from GAM: up to $4.325M of conditional CASH from the Wolff and Nelson sales',
     'CBA expires Jan 31, 2028 - 2027 is final full year under current rules',
   ],
 
-  lastUpdated: '2026-12-25',
+  lastUpdated: '2026-12-30',
 };
 
 // ============================================================================
@@ -1118,6 +1124,34 @@ export const austinFCAllocationHistory: AllocationTransaction[] = [
     counterparty: 'New England Revolution',
     source: 'https://www.austinfc.com/news/austin-fc-acquires-two-international-slots-in-trade-with-new-england',
     notes: 'Slots are for the 2027 MLS Sprint Season and bring Austin to 10.',
+    verified: true,
+  },
+  {
+    id: '2027-van-horn-colorado',
+    date: '2027-03-01',
+    tradeDate: '2026-12-26',
+    type: 'GAM_TRADED_OUT',
+    amount: 100_000,
+    amountEstimated: false,
+    description: 'GAM sent (2027) to Colorado Rapids for the rights to Matthew Van Horn',
+    relatedPlayer: 'Matthew Van Horn',
+    counterparty: 'Colorado Rapids',
+    source: 'https://www.austinfc.com/news/austin-fc-signs-top-collegiate-talent-matthew-van-horn',
+    notes: 'Colorado can also receive up to $125K in conditional GAM if performance targets are met.',
+    verified: true,
+  },
+  {
+    id: '2028-van-horn-colorado',
+    date: '2028-03-01',
+    tradeDate: '2026-12-26',
+    type: 'GAM_TRADED_OUT',
+    amount: 100_000,
+    amountEstimated: false,
+    description: 'GAM sent (2028) to Colorado Rapids for the rights to Matthew Van Horn',
+    relatedPlayer: 'Matthew Van Horn',
+    counterparty: 'Colorado Rapids',
+    source: 'https://www.austinfc.com/news/austin-fc-signs-top-collegiate-talent-matthew-van-horn',
+    notes: 'Second half of $200K in guaranteed GAM.',
     verified: true,
   },
 ];
