@@ -1,0 +1,53 @@
+name: Refresh standings
+
+on:
+  schedule:
+    # Early morning in Austin, after the last West Coast match.
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_current:
+        description: Republish the season already on the site, even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standings
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Fetch and check the table
+        id: fetch
+        env:
+          REFRESH_CURRENT: ${{ inputs.refresh_current || false }}
+        run: |
+          node .github/scripts/update-standings.mjs
+          git diff --quiet -- src/data/mls-standings.ts || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Type check
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+      # Pushing to main makes Vercel publish the site.
+      - name: Publish
+        if: steps.fetch.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh MLS standings' -- src/data/mls-standings.ts
+          git pull --rebase origin main
+          git push origin HEAD:main

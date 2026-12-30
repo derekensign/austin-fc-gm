@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { useStandings } from '@/hooks/useLiveData';
+import { MLS_STANDINGS_FINAL, MLS_STANDINGS_SEASON_LABEL } from '@/data/mls-standings';
 
 const formColors: Record<string, string> = {
   W: 'bg-[var(--verde)]',
@@ -52,9 +53,9 @@ export function TeamStatsCard() {
       <div className="border-b border-[var(--obsidian-lighter)] px-4 py-3 flex items-center justify-between">
         <div>
         <h2 className="font-display text-lg text-white tracking-wide">STANDINGS</h2>
-          <p className="text-xs text-white/50">2026 Western Conference</p>
+          <p className="text-xs text-white/50">{MLS_STANDINGS_SEASON_LABEL} Western Conference</p>
         </div>
-        <span className="text-[10px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">FINAL</span>
+        <span className="text-[10px] px-1.5 py-0.5 bg-[var(--verde)]/20 text-[var(--verde)] rounded">{MLS_STANDINGS_FINAL ? 'FINAL' : 'UPDATED DAILY'}</span>
       </div>
 
       <div className="p-4 space-y-4">
@@ -129,7 +130,7 @@ export function TeamStatsCard() {
               <p className="text-xs text-[var(--verde)] mb-1">Season Progress</p>
               <p className="font-display text-lg text-white">{all.played} Matches Played</p>
               <p className="text-xs text-white/50">
-                PPG: {(points / all.played).toFixed(2)}
+                PPG: {all.played > 0 ? (points / all.played).toFixed(2) : '–'}
               </p>
             </div>
           </div>
