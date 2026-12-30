@@ -34,3 +34,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(`${roster.length} players and ${loaned.length} on loan checked.`);
+// Publishing test: this change should be refused.
