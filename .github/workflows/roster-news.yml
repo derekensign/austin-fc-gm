@@ -1,0 +1,29 @@
+name: Check roster news
+
+on:
+  schedule:
+    # Weekday afternoons in Austin, after the club's usual announcement times.
+    - cron: '37 22 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: roster-news
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create roster-news --description 'Official news that may change the roster or cap' --color 00B140 2>/dev/null || true
+          node .github/scripts/check-news.mjs
