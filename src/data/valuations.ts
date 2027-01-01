@@ -74,6 +74,7 @@ export const playerValuations: PlayerValuation[] = [
 ];
 
 export const recentTransfers: Transfer[] = [
+  { player: 'Ismael Maiga', from: 'FK Čukarički', to: 'Austin FC', fee: 0, feeUndisclosed: true, type: 'Transfer', date: '2026-12-31' },
   { player: 'Obinna Nwobodo', from: 'FC Cincinnati', to: 'Austin FC', fee: 400000, type: 'Transfer', date: '2026-12-30' },
   { player: 'Matthew Van Horn', from: 'Colorado Rapids (rights)', to: 'Austin FC', fee: 200000, type: 'Transfer', date: '2026-12-26' },
   { player: 'Jack Elliott', from: 'Chicago Fire FC', to: 'Austin FC', fee: 500000, type: 'Transfer', date: '2026-12-22' },

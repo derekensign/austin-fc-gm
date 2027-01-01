@@ -7,7 +7,7 @@
  * - Cap Hit Calculations: The North End Podcast Spreadsheet (HIGH CONFIDENCE)
  * - Transactions: Official Austin FC press releases
  * 
- * Last Updated: December 30, 2026
+ * Last Updated: December 31, 2026
  *
  * 2026-27 OFFSEASON MOVES REFLECTED HERE (roster is now the 2027 Sprint Season squad):
  * - LOAN IN: Chris Applewhite (#22) — from Nashville SC through June 2027 for $50K 2026 GAM,
@@ -25,6 +25,8 @@
  *        conditional GAM, then signed to a Supplemental contract (Dec 26, 2026)
  * - IN:  Obinna Nwobodo — trade with FC Cincinnati for $250K 2027 Sprint Season GAM + $150K
  *        2027-28 season GAM + up to $500K conditional GAM (Dec 30, 2026)
+ * - IN:  Ismael Maiga — transfer from FK Čukarički, guaranteed through 2029-30 with an option for
+ *        2030-31; Senior and International (Dec 31, 2026)
  * SuperDraft 2027 picks (Possu, Garcia, Evans) are unsigned and are not listed.
  *
  * ⚠️ Cap figures still use the 2026 budget and charges in MLS_2026_RULES.
@@ -91,6 +93,7 @@ export const countryFlags: Record<string, string> = {
   'USA': '🇺🇸',
   'Argentina': '🇦🇷',
   'Brazil': '🇧🇷',
+  'Burkina Faso': '🇧🇫',
   'Canada': '🇨🇦',
   'Colombia': '🇨🇴',
   'Denmark': '🇩🇰',
@@ -219,7 +222,7 @@ export interface AustinFCPlayer {
 }
 
 /** Date of the last roster, contract or salary change. Shown on the roster page. */
-export const AUSTIN_FC_ROSTER_UPDATED = 'December 30, 2026';
+export const AUSTIN_FC_ROSTER_UPDATED = 'December 31, 2026';
 
 // MLS 2026 Constants (from CBA via North End Podcast)
 export const MLS_2026_RULES = {
@@ -285,6 +288,7 @@ export const AUSTIN_FC_2026_TRANSACTIONS = {
     'Two 2027 Sprint Season international slots acquired from New England for $600K 2027 GAM (Dec 23, 2026)',
     'Matthew Van Horn signed after his rights came from Colorado for $100K 2027 GAM + $100K 2028 GAM + up to $125K conditional GAM (Dec 26, 2026)',
     'Obinna Nwobodo acquired from FC Cincinnati for $250K 2027 Sprint Season GAM + $150K 2027-28 season GAM + up to $500K conditional GAM (Dec 30, 2026)',
+    'Ismael Maiga signed via transfer from FK Čukarički, guaranteed through 2029-30 with a 2030-31 option (Dec 31, 2026)',
   ],
 };
 
@@ -607,6 +611,37 @@ export const austinFCRoster: AustinFCPlayer[] = [
     acquisitionDate: 'Sep 2, 2026',
     previousClub: 'Nashville SC',
     loanedFrom: 'Nashville SC',
+  },
+  {
+    id: 36,
+    name: 'Ismael Maiga',
+    firstName: 'Ismael',
+    lastName: 'Maiga',
+    number: null,
+    position: 'CB',
+    positionGroup: 'DEF',
+    age: 23,  // Born November 23, 2003
+    nationality: 'Burkina Faso',
+    countryCode: 'BF',
+    photo: '', // No club headshot published yet
+    baseSalary: 113_400,  // ESTIMATED: senior minimum placeholder; salary and transfer fee undisclosed
+    guaranteedCompensation: 113_400,
+    salaryEstimated: true,
+    tamApplied: 0,
+    gamApplied: 0,
+    budgetCharge: 113_400, // ESTIMATED
+    contractEnd: 'Jun 2030',  // Option for 2030-31
+    designation: 'Senior',
+    rosterSlot: 'Senior',
+    isInternational: true,
+    isHomegrown: false,
+    isU22: false,
+    isDP: false,
+    isGenerationAdidas: false,
+    marketValue: 500_000,
+    marketValueEstimated: true,
+    acquisitionDate: 'Dec 31, 2026',
+    previousClub: 'FK Čukarički',
   },
 
   // ============ MIDFIELDERS ============
